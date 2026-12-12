@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classmate Enterprise Study Notebook — Rakesh Kumar Sahu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --line-height: 28px;
+      --paper-bg: #fdfdfb;
+      --paper-line: #c7d8ee;
+      --margin-red: #e57373;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      color: #1e293b;
+      min-height: 100vh;
+      background: #e6f2ff;
+    }
+
+    /* =====================================================================
+       DYNAMIC 3D LUMINOUS COLOR-SHIFTING STUDIO BACKGROUND (LIGHT & AIRY)
+       ===================================================================== */
+    .studio-3d-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(125deg, #dff1ff 0%, #e8f8f5 25%, #f3e8ff 50%, #fff4e4 75%, #e0f2fe 100%);
+      background-size: 350% 350%;
+      animation: ambientColorShift 22s ease-in-out infinite;
+    }
+
+    @keyframes ambientColorShift {
+      0% { background-position: 0% 50%; }
+      33% { background-position: 50% 100%; }
+      66% { background-position: 100% 30%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating 3D Perspective Grid & Crystal Orbs */
+    .studio-3d-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+
+    .studio-floor-plane {
+      position: absolute;
+      bottom: -18%;
+      left: -15%;
+      right: -15%;
+      height: 62%;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: rotateX(64deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 90%);
+    }
+
+    .crystal-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(42px);
+      opacity: 0.65;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      top: -60px;
+      left: 8%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.75), rgba(186, 230, 253, 0));
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 28%;
+      right: 4%;
+      background: radial-gradient(circle, rgba(167, 243, 208, 0.75), rgba(209, 250, 229, 0));
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      bottom: 5%;
+      left: 22%;
+      background: radial-gradient(circle, rgba(221, 214, 254, 0.75), rgba(237, 233, 254, 0));
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(35px, -28px, 40px) scale(1.08); }
+      100% { transform: translate3d(-25px, 22px, -20px) scale(0.95); }
+    }
+
+    /* =====================================================================
+       CLASSMATE RULED PAPER & TWO-LINE COPY STYLING
+       ===================================================================== */
+    .notebook-paper {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, transparent 52px, var(--margin-red) 52px, var(--margin-red) 53.5px, transparent 53.5px, transparent 56.5px, var(--margin-red) 56.5px, var(--margin-red) 58px, transparent 58px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 27px,
+          var(--paper-line) 27px,
+          var(--paper-line) 28px
+        );
+      background-position: 0 70px;
+      position: relative;
+      box-shadow: inset 0 0 36px rgba(148, 163, 184, 0.14);
+    }
+
+    .page-left-shadow {
+      box-shadow:
+        inset -22px 0 32px -14px rgba(15, 23, 42, 0.16),
+        inset 3px 0 8px rgba(255, 255, 255, 0.9),
+        -6px 12px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 12px 2px 2px 12px;
+    }
+
+    .page-right-shadow {
+      box-shadow:
+        inset 22px 0 32px -14px rgba(15, 23, 42, 0.16),
+        inset -3px 0 8px rgba(255, 255, 255, 0.9),
+        6px 12px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 2px 12px 12px 2px;
+    }
+
+    /* Stacked Paper Edge Thickness */
+    .book-stack-left::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: -7px;
+      width: 7px;
+      background: repeating-linear-gradient(to right, #e2e8f0 0px, #ffffff 1.5px, #cbd5e1 3px);
+      border-radius: 7px 0 0 7px;
+      box-shadow: -3px 4px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .book-stack-right::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      right: -7px;
+      width: 7px;
+      background: repeating-linear-gradient(to left, #e2e8f0 0px, #ffffff 1.5px, #cbd5e1 3px);
+      border-radius: 0 7px 7px 0;
+      box-shadow: 3px 4px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* =====================================================================
+       PAGE 1: VIBRANT COLORED CLASSMATE ENTERPRISE COVER PAGE
+       ===================================================================== */
+    .cover-page-surface {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.35) 0%, transparent 50%),
+        linear-gradient(145deg, #0284c7 0%, #0369a1 38%, #1d4ed8 76%, #312e81 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-geometric-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%);
+      background-size: 24px 24px, 120px 120px;
+      pointer-events: none;
+    }
+
+    /* Ruled Content Alignment */
+    .ruled-content-area {
+      padding-left: 68px;
+      padding-right: 20px;
+      padding-top: 0px;
+      line-height: 28px;
+      font-size: 14.5px;
+    }
+
+    .handwriting-font {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 17.5px;
+      letter-spacing: 0.2px;
+    }
+
+    .clean-note-font {
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+    }
+
+    .code-snippet-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(224, 242, 254, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0369a1;
+    }
+
+    /* =====================================================================
+       3D PAGE FLIP ANIMATION & METALLIC SPIRAL RINGS
+       ===================================================================== */
+    .book-perspective {
+      perspective: 2500px;
+    }
+
+    .book-spread {
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flipping-leaf {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .flipping-leaf.flip-forward-start {
+      left: 50%;
+      transform-origin: left center;
+      transform: rotateY(0deg);
+    }
+
+    .flipping-leaf.flip-forward-end {
+      left: 50%;
+      transform-origin: left center;
+      transform: rotateY(-180deg);
+    }
+
+    .flipping-leaf.flip-backward-start {
+      left: 0;
+      transform-origin: right center;
+      transform: rotateY(0deg);
+    }
+
+    .flipping-leaf.flip-backward-end {
+      left: 0;
+      transform-origin: right center;
+      transform: rotateY(180deg);
+    }
+
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .leaf-back {
+      transform: rotateY(180deg);
+    }
+
+    .leaf-shadow-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.14) 0%, rgba(255, 255, 255, 0.3) 40%, rgba(15, 23, 42, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .spiral-ring {
+      width: 34px;
+      height: 10px;
+      background: linear-gradient(180deg, #475569 0%, #cbd5e1 35%, #ffffff 52%, #64748b 82%, #1e293b 100%);
+      border-radius: 999px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.32);
+      position: relative;
+    }
+    .spiral-ring::before,
+    .spiral-ring::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .spiral-ring::before { left: -3px; }
+    .spiral-ring::after { right: -3px; }
+
+    /* Interactive Bottom Page Corners */
+    .corner-flip-zone {
+      position: absolute;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      cursor: pointer;
+      z-index: 25;
+      transition: all 0.25s ease;
+    }
+    .corner-flip-right {
+      right: 0;
+      background: linear-gradient(135deg, transparent 50%, rgba(148, 163, 184, 0.2) 52%, rgba(241, 245, 249, 0.85) 100%);
+      border-bottom-right-radius: 12px;
+    }
+    .corner-flip-right:hover {
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(135deg, transparent 48%, rgba(2, 132, 199, 0.25) 50%, #e0f2fe 100%);
+    }
+
+    .corner-flip-left {
+      left: 0;
+      background: linear-gradient(225deg, transparent 50%, rgba(148, 163, 184, 0.2) 52%, rgba(241, 245, 249, 0.85) 100%);
+      border-bottom-left-radius: 12px;
+    }
+    .corner-flip-left:hover {
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(225deg, transparent 48%, rgba(2, 132, 199, 0.25) 50%, #e0f2fe 100%);
+    }
+
+    /* Custom Slim Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- DYNAMIC 3D LUMINOUS COLOR-SHIFTING STUDIO BACKGROUND -->
+  <div class="studio-3d-bg"></div>
+  <div class="studio-3d-grid">
+    <div class="crystal-orb orb-1"></div>
+    <div class="crystal-orb orb-2"></div>
+    <div class="crystal-orb orb-3"></div>
+    <div class="studio-floor-plane"></div>
+  </div>
+
+  <!-- FLOATING COLLAPSED DRAWER TOGGLE PILL (Visible when Left Sidebar is collapsed) -->
+  <button id="openSidebarPill" onclick="toggleLeftSidebar(true)"
+    class="fixed top-3 left-3 z-50 hidden items-center gap-2 px-3 py-2 rounded-xl bg-white/95 hover:bg-sky-50 text-slate-800 border border-sky-200 shadow-lg backdrop-blur-md text-xs font-extrabold transition cursor-pointer"
+    title="Open Topic & Date Explorer">
+    <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-[11px] font-black">CM</span>
+    <span>Topics & Dates</span>
+    <span class="text-sky-600">▸</span>
+  </button>
+
+  <!-- =====================================================================
+       MINIMAL ENTERPRISE LEFT NAVIGATION SIDEBAR (NO TOP RIBBON!)
+       ===================================================================== -->
+  <aside id="leftNavSidebar"
+    class="fixed top-0 left-0 bottom-0 z-40 w-[240px] bg-white/92 backdrop-blur-xl border-r border-sky-200/80 shadow-xl flex flex-col transition-transform duration-300 ease-in-out">
+
+    <!-- Compact Sidebar Brand Header -->
+    <div class="px-3.5 py-3 border-b border-slate-200/80 flex items-center justify-between bg-gradient-to-r from-sky-50/90 to-indigo-50/70">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white font-black flex items-center justify-center text-xs shadow-sm shrink-0">
+          CM
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-slate-800 truncate">Classmate EUC</div>
+          <div class="text-[10px] font-semibold text-sky-700 truncate">Enterprise Index</div>
+        </div>
+      </div>
+      <button onclick="toggleLeftSidebar(false)" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center text-xs font-bold cursor-pointer" title="Collapse Sidebar for Full-Screen Book">
+        ◂
+      </button>
+    </div>
+
+    <!-- Scrollable Sidebar Body: Topics + Inline Topic Creator + Dates -->
+    <div class="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+
+      <!-- Quick Jump: Cover & All Pages -->
+      <div>
+        <button onclick="jumpToCoverPage()"
+          class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-xs hover:from-sky-600 hover:to-blue-700 transition cursor-pointer">
+          <span class="flex items-center gap-1.5">📘 Page 1: Cover Profile</span>
+          <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">P.1</span>
+        </button>
+      </div>
+
+      <!-- TOPIC EXPLORER & INLINE "+ NEW TOPIC" CREATOR -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Topics Index</span>
+          <button onclick="toggleNewTopicForm()" class="text-[11px] font-extrabold text-sky-600 hover:text-sky-800 flex items-center gap-0.5 cursor-pointer">
+            + New Topic
+          </button>
+        </div>
+
+        <!-- Inline New Topic Creator Box -->
+        <div id="newTopicInlineBox" class="hidden mb-2.5 p-2.5 rounded-xl bg-sky-50/90 border border-sky-200 space-y-2">
+          <input id="sidebarNewTopicInput" type="text" placeholder="e.g., Conditional Access"
+            class="w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <div class="flex items-center justify-between gap-1.5">
+            <select id="sidebarNewTopicColor" class="px-2 py-1 rounded-lg border border-sky-200 bg-white text-[11px] font-semibold text-slate-700">
+              <option value="sky">Sky Blue</option>
+              <option value="emerald">Emerald</option>
+              <option value="indigo">Indigo</option>
+              <option value="amber">Amber Gold</option>
+              <option value="rose">Rose Coral</option>
+            </select>
+            <button onclick="createTopicFromSidebar()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold cursor-pointer">
+              Add Topic
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Topic List with Dates & Page Numbers -->
+        <div id="sidebarTopicList" class="space-y-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- AUTOMATIC DATE TIMELINE EXPLORER -->
+      <div class="pt-2 border-t border-slate-200/80">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Notes by Date</span>
+          <span id="sidebarTotalNotesBadge" class="text-[10px] font-bold text-slate-500">0 notes</span>
+        </div>
+        <div id="sidebarDateList" class="space-y-1 max-h-44 overflow-y-auto pr-0.5">
+          <!-- Populated dynamically with every date a note was written -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Sidebar Footer: Quick Scroll to Composer & DB Status -->
+    <div class="p-3 border-t border-slate-200/80 bg-slate-50/90 space-y-2">
+      <button onclick="scrollToComposerDock()"
+        class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+        <span>✍️ Paste / Add Note</span>
+      </button>
+      <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 px-1">
+        <span id="sidebarSyncStatus" class="flex items-center gap-1 truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span> Local DB Ready
+        </span>
+        <button onclick="scrollToComposerDock()" class="text-sky-600 hover:underline shrink-0 cursor-pointer">Tools ↓</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN CONTENT WRAPPER (SHIFTS CLEANLY WITH LEFT SIDEBAR)
+       ===================================================================== -->
+  <div id="mainViewportWrapper" class="transition-all duration-300 pl-0 lg:pl-[240px]">
+
+    <!-- FULL-VIEWPORT TOP NOTEBOOK STAGE (ZERO TOP RIBBON!) -->
+    <section class="max-w-[1340px] mx-auto px-3 sm:px-6 pt-3 pb-6">
+
+      <!-- Ultra-Slim Floating Page Flipper Bar (Only Page Controls, Right Above Book) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+        <div class="flex items-center gap-1.5 pl-9 lg:pl-0">
+          <button id="prevSpreadBtn" onclick="flipBackward()"
+            class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 font-bold text-xs border border-sky-200/90 shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            ← Flip Left
+          </button>
+          <button id="nextSpreadBtn" onclick="flipForward()"
+            class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 font-bold text-xs border border-sky-200/90 shadow-xs transition cursor-pointer">
+            Flip Right →
+          </button>
+          <button onclick="createBlankPageAndGo()"
+            class="px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-sky-50 text-sky-700 font-bold text-xs border border-sky-200/90 shadow-xs transition cursor-pointer">
+            + Blank Page
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-white/80 backdrop-blur-md px-3 py-1 rounded-xl border border-white/90 shadow-2xs">
+          <span id="activeFilterChip" class="hidden px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[11px]"></span>
+          <span id="spreadIndicator">Page 1 (Cover) & Page 2</span>
+        </div>
+      </div>
+
+      <!-- OPEN TWO-PAGE 3D CLASSMATE NOTEBOOK SPREAD -->
+      <div class="book-perspective w-full select-text">
+        <div id="bookSpread" class="book-spread grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-xl relative">
+
+          <!-- LEFT LEAF (Dynamic: Renders Page 1 Cover when on Spread 0, or Ruled Page 3, 5, 7...) -->
+          <div id="leftPageShell" class="min-h-[670px] h-[670px] flex flex-col justify-between relative overflow-hidden border border-slate-300/80 page-left-shadow book-stack-left">
+            <!-- Populated dynamically by renderLeftLeaf() -->
+          </div>
+
+          <!-- CENTER METALLIC TWIN-WIRE SPIRAL BINDING RINGS -->
+          <div class="hidden lg:flex flex-col justify-evenly items-center absolute left-1/2 top-6 bottom-6 -translate-x-1/2 z-30 pointer-events-none">
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+          </div>
+
+          <!-- RIGHT LEAF (Ruled Page 2, 4, 6, 8...) -->
+          <div id="rightPageShell" class="notebook-paper page-right-shadow book-stack-right min-h-[670px] h-[670px] flex flex-col justify-between relative overflow-hidden border border-slate-300/80 border-t-0 lg:border-t">
+            <!-- Top Classmate Header -->
+            <div class="h-[70px] px-5 pt-2.5 pb-2 border-b-2 border-rose-300/80 flex items-end justify-between bg-[#fdfdfb]/90 z-10">
+              <div class="pl-[48px]">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-500 block">Classmate Enterprise Copy</span>
+                <span id="rightPageTopicHeader" class="text-xs font-bold text-slate-700 truncate max-w-[240px] block">Topic: General Notes</span>
+              </div>
+              <div class="text-right text-[11px] font-semibold text-slate-500 border border-slate-300 rounded-md px-2.5 py-0.5 bg-white/85">
+                <div>Date: <span id="rightPageDate" class="text-slate-800">--</span></div>
+                <div>Page No: <span id="rightPageNumTop" class="text-rose-600 font-bold">2</span></div>
+              </div>
+            </div>
+
+            <!-- Ruled Content Body (20 Lines = 560px) -->
+            <div id="rightPageContent" class="ruled-content-area flex-1 overflow-hidden relative z-10 clean-note-font">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Bottom Page Number Corner -->
+            <div class="h-[40px] px-6 flex items-center justify-between text-xs text-slate-500 z-10 bg-gradient-to-t from-[#fdfdfb] to-transparent">
+              <span class="text-[11px] italic text-slate-400">Auto-Pagination Active</span>
+              <span id="rightPageNumberBottom" class="w-7 h-7 rounded-full border border-slate-300 bg-white flex items-center justify-center font-extrabold text-slate-800 shadow-2xs">
+                2
+              </span>
+            </div>
+
+            <!-- Interactive Bottom-Right Corner Curl -->
+            <div id="rightCornerZone" onclick="flipForward()" class="corner-flip-zone corner-flip-right" title="Flip to next page"></div>
+          </div>
+
+          <!-- DYNAMIC 3D FLIPPING LEAF OVERLAY -->
+          <div id="flippingLeafContainer" class="hidden"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCROLL-DOWN ENTERPRISE COMMAND DOCK & NOTE COMPOSER
+         (All Relocated Top Ribbon Controls + Quick Paste Studio)
+         ===================================================================== -->
+    <section id="composerDockSection" class="max-w-[1340px] mx-auto px-3 sm:px-6 pb-12 space-y-5">
+
+      <!-- ROW 1: ENTERPRISE STATUS BAR (45-Day Job Goal + Live Clock + 10-Yr Local DB + Rearrange) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- 45-Day Job Mastery Goal Card -->
+        <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-md p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="goalTitleDisplay" class="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                Main Goal: Achieve Target Job in 45 Days
+              </span>
+            </div>
+            <button onclick="openGoalModal()" class="text-[11px] font-bold text-sky-700 hover:underline cursor-pointer">
+              Configure
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+            <span id="goalDayCounter">Day 1 of 45 (45 Days Remaining)</span>
+            <span id="goalTargetDate" class="text-slate-500">Target: --</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div id="goalProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-rose-500 transition-all duration-500" style="width: 4%;"></div>
+          </div>
+        </div>
+
+        <!-- Live Date & Time + Font Style Card -->
+        <div class="lg:col-span-3 bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-md p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">System Date & Clock</span>
+            <button onclick="toggleFontStyle()" id="fontToggleBtn"
+              class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition cursor-pointer">
+              ✍️ Style: Clean
+            </button>
+          </div>
+          <div id="liveClock" class="text-sm font-extrabold text-slate-800 mt-2 leading-snug">
+            Loading date & time...
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">Auto-stamped on every new note</div>
+        </div>
+
+        <!-- 10-Year Local Folder Database & Topic Organizer Card -->
+        <div class="lg:col-span-4 bg-white/95 backdrop-blur-md rounded-2xl border border-emerald-200/90 shadow-md p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">10-Year Local Folder Database</span>
+            <button onclick="openHelpModal()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+              How it works?
+            </button>
+          </div>
+          <p id="folderPathDetail" class="text-[11px] text-slate-600 my-1.5 line-clamp-2">
+            Link your PC folder (e.g., <code>D:\HTML page for in tune</code>) to auto-save <code>notebook_database.json</code> forever.
+          </p>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button onclick="connectLocalFolder()"
+              class="flex-1 py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-2xs transition cursor-pointer truncate">
+              📁 <span id="folderStatusText">Link Local Folder</span>
+            </button>
+            <button onclick="openOrganizerModal()"
+              class="py-1.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-2xs transition cursor-pointer">
+              ⇅ Rearrange
+            </button>
+            <button onclick="exportDatabaseFile()" title="Download JSON Backup"
+              class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-300 cursor-pointer">
+              ⬇ JSON
+            </button>
+            <label title="Load JSON Database"
+              class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold border border-slate-300 cursor-pointer">
+              ⬆ Load
+              <input type="file" accept=".json" onchange="importDatabaseFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 2: QUICK COPY-PASTE & WRITE STUDIO -->
+      <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-sky-200/90 shadow-lg p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800 mb-1">
+              ✨ Smart Copy-Paste & Auto-Pagination Studio
+            </span>
+            <h2 class="text-lg font-extrabold text-slate-800">Paste or Write Daily Study Notes</h2>
+            <p class="text-xs text-slate-500">
+              Paste copied articles, Intune/Autopilot steps, or interview Q&A below. Notes automatically write onto the ruled pages and overflow cleanly to Page 2, 3, 4...
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="pasteFromClipboardDirect()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              📋 1-Click Paste Clipboard
+            </button>
+            <button onclick="clearAllNotesPrompt()"
+              class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">
+              Clear Notes
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+          <!-- Left Controls -->
+          <div class="lg:col-span-4 space-y-3 bg-sky-50/60 p-4 rounded-xl border border-sky-200/80">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Topic Category (Synced with Left Sidebar)</label>
+              <input id="noteTopicInput" type="text" list="existingTopicsList" placeholder="e.g., Intune, Autopilot..." value="Intune"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <datalist id="existingTopicsList"></datalist>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Note Date (Auto-Filled Today)</label>
+              <input id="noteCustomDateInput" type="date"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Placement Rule</label>
+              <select id="insertPositionSelect"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option value="end">Append at End of Notebook</option>
+                <option value="after_same_topic">Group Right After Same Topic (Smart Merge)</option>
+                <option value="start">Insert at Beginning (Page 2)</option>
+              </select>
+            </div>
+
+            <button onclick="addNoteFromPasteBox()"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+              ✍️ Write Into Notebook & Flip
+            </button>
+          </div>
+
+          <!-- Right Paste Box -->
+          <div class="lg:col-span-8 flex flex-col">
+            <div class="flex items-center justify-between mb-1">
+              <label for="noteContentInput" class="text-xs font-bold text-slate-700">Paste Content Here (Ctrl+V / Cmd+V)</label>
+              <span id="pastePreviewStats" class="text-[11px] font-bold text-sky-700">0 ruled lines • ~1 page</span>
+            </div>
+            <textarea id="noteContentInput" rows="7"
+              placeholder="Press Ctrl+V here to paste your copied notes... It will immediately write onto the Classmate ruled pages and jump right to the page!"
+              class="w-full flex-1 p-3.5 rounded-xl border border-slate-300 bg-[#fdfdfb] text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-slate-500">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="autoWriteOnPasteCheckbox" type="checkbox" checked class="rounded text-sky-600 focus:ring-sky-500" />
+                <span>Auto-write into notebook immediately on Ctrl+V paste</span>
+              </label>
+              <span>Updates <code>notebook_database.json</code> automatically</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- HIDDEN FILE INPUT FOR COVER PHOTO UPLOAD -->
+  <input type="file" id="coverPhotoInput" accept="image/*" onchange="handleCoverPhotoUpload(event)" class="hidden" />
+
+  <!-- =====================================================================
+       MODALS (REARRANGE TOPICS, EDIT NOTE, GOAL SETTINGS, BACKUP GUIDE)
+       ===================================================================== -->
+  <!-- Modal 1: Rearrange & Group Topics -->
+  <div id="organizerModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-sky-50/70">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Rearrange Notes & Group Same Topics</h3>
+          <p class="text-xs text-slate-500">Move any later note into the middle of earlier notes, or auto-group all Intune / Autopilot entries together.</p>
+        </div>
+        <button onclick="closeOrganizerModal()" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="px-5 py-3 bg-indigo-50/70 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="groupAllNotesByTopic()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+          ✨ Auto-Group All Same Topics Together
+        </button>
+        <span class="text-xs font-medium text-indigo-900">Ruled pages automatically re-flow and re-number after every change!</span>
+      </div>
+      <div id="organizerListContainer" class="flex-1 overflow-y-auto p-5 space-y-2.5"></div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeOrganizerModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer">
+          Done & View Notebook
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Edit Single Note -->
+  <div id="editNoteModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-slate-800">Edit Notebook Entry</h3>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Topic Name</label>
+        <input id="editNoteTopic" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Note Content</label>
+        <textarea id="editNoteBody" rows="8" class="w-full p-3 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+        <button onclick="saveEditedNote()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: 45-Day Goal Settings -->
+  <div id="goalModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-slate-800">🎯 45-Day Job Target Settings</h3>
+        <button onclick="closeGoalModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Sprint Start Date (Day 1)</label>
+        <input id="goalStartDateInput" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Goal Headline</label>
+        <input id="goalTitleInput" type="text" value="Achieve Target Job in 45 Days" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeGoalModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Cancel</button>
+        <button onclick="saveGoalSettings()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Save Target</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: 10-Year Local Database Guide -->
+  <div id="helpModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-extrabold text-slate-800">💾 How Your 10-Year Local Database Works</h3>
+        <button onclick="closeHelpModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="font-bold text-emerald-900 mb-1">1. Single File Updates (No Duplicate Files)</p>
+          <p>Click <strong>Link Local Folder</strong> and choose <code>D:\HTML page for in tune</code>. It creates <code>notebook_database.json</code> once and updates that exact same file every time you add or edit notes—all old data stays intact.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+          <p class="font-bold text-sky-900 mb-1">2. Portable for 10+ Years</p>
+          <p>Even if you change laptops years from now, simply copy your folder containing <code>index.html</code> and <code>notebook_database.json</code> and click <strong>Link Local Folder</strong> or <strong>⬆ Load</strong>.</p>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold cursor-pointer">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 border border-slate-700">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Saved to notebook!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ENTERPRISE STATE & LOCAL DATABASE MODEL
+    // =========================================================================
+    const STORAGE_KEY = 'classmate_enterprise_notebook_v2';
+    const LINES_PER_PAGE = 20; // 20 lines * 28px = 560px ruled writing area
+    const CHARS_PER_LINE = 65;
+
+    const TOPIC_COLORS = {
+      sky: { bg: 'bg-sky-100', text: 'text-sky-800', border: 'border-sky-300', dot: 'bg-sky-500' },
+      emerald: { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-300', dot: 'bg-emerald-500' },
+      indigo: { bg: 'bg-indigo-100', text: 'text-indigo-800', border: 'border-indigo-300', dot: 'bg-indigo-500' },
+      amber: { bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', dot: 'bg-amber-500' },
+      rose: { bg: 'bg-rose-100', text: 'text-rose-800', border: 'border-rose-300', dot: 'bg-rose-500' }
+    };
+
+    let notebookState = {
+      ownerName: 'Rakesh Kumar Sahu',
+      ownerRole: 'Intune Administrator | Modern Workplace & EUC Lead',
+      coverPhotoDataUrl: null,
+      goalStartDate: new Date().toISOString().split('T')[0],
+      goalTitle: 'Achieve Target Job in 45 Days',
+      handwritingMode: false,
+      activeTopicFilter: 'ALL',
+      activeDateFilter: 'ALL',
+      customTopics: [
+        { name: 'Intune', color: 'sky', createdAt: formatShortDate(new Date()) },
+        { name: 'Autopilot', color: 'indigo', createdAt: formatShortDate(new Date()) },
+        { name: 'Entra ID', color: 'emerald', createdAt: formatShortDate(new Date()) }
+      ],
+      notes: []
+    };
+
+    // Ruled pages starting at Page 2 (because Page 1 is the Colored Cover Profile Page!)
+    let ruledPages = [];
+    let currentSpreadIndex = 0; // 0 => [Page 1 Cover | Page 2 Ruled], 1 => [Page 3 Ruled | Page 4 Ruled], etc.
+    let isFlipping = false;
+    let editingNoteId = null;
+    let localDirectoryHandle = null;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('noteCustomDateInput').value = new Date().toISOString().split('T')[0];
+      loadFromLocalStorage();
+      startLiveClock();
+      updateGoalBanner();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      setupEventListeners();
+    });
+
+    function getDefaultSampleNotes() {
+      const todayIso = new Date().toISOString().split('T')[0];
+      const todayDisplay = formatDisplayDate(new Date());
+      return [
+        {
+          id: 'note_init_1',
+          topic: 'Intune',
+          dateIso: todayIso,
+          timestamp: todayDisplay,
+          content:
+`Core Mental Model: "Policy follows the group, not the device."
+1. Source of Policy (Intune Admin Center): Author configuration profiles, compliance policies, and security baselines in the cloud.
+2. Identity + Targeting (Microsoft Entra ID): Central directory tracking users, security groups, and registered device objects.
+3. Assignment (Entra Group): Attach policies to dynamic or assigned Entra groups rather than stamping individual hardware.
+4. Result (Enrolled Devices): Devices in that group check in, apply settings, and report compliance back to Intune.`
+        },
+        {
+          id: 'note_init_2',
+          topic: 'Autopilot',
+          dateIso: todayIso,
+          timestamp: todayDisplay,
+          content:
+`Windows Autopilot Zero-Touch Provisioning Workflow:
+- Capture 4K Hardware Hash from OEM or via Get-WindowsAutopilotInfo and upload to Intune Devices.
+- Assign User-Driven Entra ID Joined Deployment Profile to the target Autopilot device group.
+- During Out-of-Box Experience (OOBE), corporate branding appears and user signs in with Entra ID credentials.
+- Enrollment Status Page (ESP) enforces mandatory Win32 apps, BitLocker, and Wi-Fi profiles before desktop access.`
+        }
+      ];
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.notes)) {
+            notebookState = { ...notebookState, ...parsed };
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+      }
+      notebookState.notes = getDefaultSampleNotes();
+      persistDatabase();
+    }
+
+    async function persistDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notebookState));
+      } catch (e) {
+        console.error('LocalStorage save failed:', e);
+      }
+
+      if (localDirectoryHandle) {
+        try {
+          const fileHandle = await localDirectoryHandle.getFileHandle('notebook_database.json', { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(JSON.stringify(notebookState, null, 2));
+          await writable.close();
+          document.getElementById('sidebarSyncStatus').innerHTML =
+            `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span> D: Folder Synced`;
+        } catch (err) {
+          console.error('Folder write error:', err);
+          document.getElementById('sidebarSyncStatus').innerHTML =
+            `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span> Browser Saved`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // LEFT SIDEBAR: COLLAPSE, TOPIC EXPLORER, "+ NEW TOPIC" & DATE TIMELINE
+    // =========================================================================
+    function toggleLeftSidebar(open) {
+      const sidebar = document.getElementById('leftNavSidebar');
+      const pill = document.getElementById('openSidebarPill');
+      const wrapper = document.getElementById('mainViewportWrapper');
+
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+        wrapper.classList.add('lg:pl-[240px]');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        wrapper.classList.remove('lg:pl-[240px]');
+      }
+    }
+
+    function toggleNewTopicForm() {
+      const box = document.getElementById('newTopicInlineBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('sidebarNewTopicInput').focus();
+      }
+    }
+
+    function createTopicFromSidebar() {
+      const input = document.getElementById('sidebarNewTopicInput');
+      const colorSelect = document.getElementById('sidebarNewTopicColor');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('Enter a topic name first!', '⚠️');
+        return;
+      }
+
+      const exists = notebookState.customTopics.some(t => t.name.toLowerCase() === name.toLowerCase());
+      if (!exists) {
+        notebookState.customTopics.push({
+          name,
+          color: colorSelect.value || 'sky',
+          createdAt: formatShortDate(new Date())
+        });
+      }
+
+      document.getElementById('noteTopicInput').value = name;
+      input.value = '';
+      document.getElementById('newTopicInlineBox').classList.add('hidden');
+
+      persistDatabase();
+      renderSidebarIndex();
+      showToast(`Created topic "${name}"! Ready for your notes.`);
+    }
+
+    function getTopicColorStyle(topicName) {
+      const found = notebookState.customTopics.find(t => t.name.toLowerCase() === topicName.toLowerCase());
+      const key = found ? found.color : 'sky';
+      return TOPIC_COLORS[key] || TOPIC_COLORS.sky;
+    }
+
+    function renderSidebarIndex() {
+      // Collect all unique topics from customTopics + notes
+      const allTopicNames = [];
+      for (const ct of notebookState.customTopics) {
+        if (!allTopicNames.some(n => n.toLowerCase() === ct.name.toLowerCase())) {
+          allTopicNames.push(ct.name);
+        }
+      }
+      for (const n of notebookState.notes) {
+        if (!allTopicNames.some(name => name.toLowerCase() === n.topic.toLowerCase())) {
+          allTopicNames.push(n.topic);
+        }
+      }
+
+      const topicListEl = document.getElementById('sidebarTopicList');
+      let topicHtml = `
+        <button onclick="selectTopicFilter('ALL')"
+          class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${notebookState.activeTopicFilter === 'ALL' && notebookState.activeDateFilter === 'ALL' ? 'bg-slate-800 text-white' : 'text-slate-700 hover:bg-slate-100'}">
+          <span>📚 All Study Notes</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-md ${notebookState.activeTopicFilter === 'ALL' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${notebookState.notes.length}</span>
+        </button>
+      `;
+
+      for (const tName of allTopicNames) {
+        const matchingNotes = notebookState.notes.filter(n => n.topic.toLowerCase() === tName.toLowerCase());
+        const count = matchingNotes.length;
+        const latestNote = matchingNotes[matchingNotes.length - 1];
+        const customMeta = notebookState.customTopics.find(ct => ct.name.toLowerCase() === tName.toLowerCase());
+        const dateLabel = latestNote ? formatShortDateFromIso(latestNote.dateIso) : (customMeta?.createdAt || 'New');
+
+        // Find first page where this topic appears
+        const firstPage = ruledPages.find(p => p.segments.some(s => s.topic.toLowerCase() === tName.toLowerCase()));
+        const pageBadge = firstPage ? `P.${firstPage.pageNumber}` : 'Empty';
+        const style = getTopicColorStyle(tName);
+        const isActive = notebookState.activeTopicFilter.toLowerCase() === tName.toLowerCase();
+
+        topicHtml += `
+          <button onclick="jumpToTopic('${escapeAttr(tName)}')"
+            class="w-full text-left px-2.5 py-2 rounded-xl border transition cursor-pointer ${isActive ? 'bg-sky-50 border-sky-300 shadow-2xs' : 'bg-white/70 border-transparent hover:bg-slate-50 hover:border-slate-200'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="flex items-center gap-1.5 font-bold text-xs text-slate-800 truncate">
+                <span class="w-2 h-2 rounded-full ${style.dot} shrink-0"></span>
+                <span class="truncate">${escapeHtml(tName)}</span>
+              </span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${style.bg} ${style.text} shrink-0">${pageBadge}</span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mt-0.5 pl-3.5">
+              <span>${count} note${count === 1 ? '' : 's'}</span>
+              <span>${escapeHtml(dateLabel)}</span>
+            </div>
+          </button>
+        `;
+      }
+      topicListEl.innerHTML = topicHtml;
+
+      // Update Datalist in Composer
+      const datalist = document.getElementById('existingTopicsList');
+      if (datalist) {
+        datalist.innerHTML = allTopicNames.map(t => `<option value="${escapeAttr(t)}">`).join('');
+      }
+
+      // Render Automatic Date Timeline
+      const dateMap = new Map();
+      for (const note of notebookState.notes) {
+        const dKey = note.dateIso || new Date().toISOString().split('T')[0];
+        if (!dateMap.has(dKey)) {
+          dateMap.set(dKey, { count: 0, topics: new Set() });
+        }
+        const entry = dateMap.get(dKey);
+        entry.count++;
+        entry.topics.add(note.topic);
+      }
+
+      document.getElementById('sidebarTotalNotesBadge').textContent = `${notebookState.notes.length} notes`;
+      const dateListEl = document.getElementById('sidebarDateList');
+      const sortedDates = Array.from(dateMap.keys()).sort((a, b) => b.localeCompare(a));
+
+      if (sortedDates.length === 0) {
+        dateListEl.innerHTML = `<div class="text-[11px] text-slate-400 px-2 py-1">No dated entries yet</div>`;
+      } else {
+        dateListEl.innerHTML = sortedDates.map(dIso => {
+          const info = dateMap.get(dIso);
+          const isDateActive = notebookState.activeDateFilter === dIso;
+          const prettyDate = formatShortDateFromIso(dIso);
+          const topicPreview = Array.from(info.topics).slice(0, 2).join(', ');
+          return `
+            <button onclick="filterByDate('${dIso}')"
+              class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition cursor-pointer flex items-center justify-between ${isDateActive ? 'bg-indigo-600 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'}">
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] truncate">📅 ${prettyDate}</div>
+                <div class="text-[10px] truncate ${isDateActive ? 'text-indigo-100' : 'text-slate-400'}">${escapeHtml(topicPreview)}</div>
+              </div>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isDateActive ? 'bg-white/20' : 'bg-slate-200/80 text-slate-600'}">${info.count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Update active filter chip above book
+      const filterChip = document.getElementById('activeFilterChip');
+      if (notebookState.activeTopicFilter !== 'ALL') {
+        filterChip.textContent = `Topic: ${notebookState.activeTopicFilter} ✕`;
+        filterChip.classList.remove('hidden');
+        filterChip.onclick = () => selectTopicFilter('ALL');
+        filterChip.style.cursor = 'pointer';
+      } else if (notebookState.activeDateFilter !== 'ALL') {
+        filterChip.textContent = `Date: ${formatShortDateFromIso(notebookState.activeDateFilter)} ✕`;
+        filterChip.classList.remove('hidden');
+        filterChip.onclick = () => selectTopicFilter('ALL');
+        filterChip.style.cursor = 'pointer';
+      } else {
+        filterChip.classList.add('hidden');
+      }
+    }
+
+    function selectTopicFilter(topic) {
+      notebookState.activeTopicFilter = topic;
+      notebookState.activeDateFilter = 'ALL';
+      rebuildPagination();
+      renderSidebarIndex();
+      currentSpreadIndex = topic === 'ALL' ? 0 : 0;
+      renderSpread();
+    }
+
+    function jumpToTopic(topicName) {
+      // Clear filters so full notebook is visible, set composer topic, and flip right to that topic's page!
+      notebookState.activeTopicFilter = 'ALL';
+      notebookState.activeDateFilter = 'ALL';
+      document.getElementById('noteTopicInput').value = topicName;
+      rebuildPagination();
+      renderSidebarIndex();
+
+      const targetPage = ruledPages.find(p => p.segments.some(s => s.topic.toLowerCase() === topicName.toLowerCase()));
+      if (targetPage) {
+        // Page 2 is on Spread 0; Page 3 & 4 are on Spread 1; Page 5 & 6 are on Spread 2...
+        currentSpreadIndex = Math.floor(targetPage.pageNumber / 2);
+        renderSpread();
+        showToast(`Opened "${topicName}" on Page ${targetPage.pageNumber}`);
+      } else {
+        renderSpread();
+        scrollToComposerDock();
+        showToast(`Topic "${topicName}" has no notes yet — paste below to start!`);
+      }
+    }
+
+    function filterByDate(dateIso) {
+      if (notebookState.activeDateFilter === dateIso) {
+        selectTopicFilter('ALL');
+        return;
+      }
+      notebookState.activeDateFilter = dateIso;
+      notebookState.activeTopicFilter = 'ALL';
+      rebuildPagination();
+      renderSidebarIndex();
+      currentSpreadIndex = 0;
+      renderSpread();
+    }
+
+    function jumpToCoverPage() {
+      notebookState.activeTopicFilter = 'ALL';
+      notebookState.activeDateFilter = 'ALL';
+      rebuildPagination();
+      renderSidebarIndex();
+      currentSpreadIndex = 0;
+      renderSpread();
+    }
+
+    // =========================================================================
+    // SMART AUTO-PAGINATION ENGINE (PAGE 2 ONWARDS ARE RULED PAGES)
+    // =========================================================================
+    function estimateWrappedLines(text) {
+      if (!text) return 1;
+      const rawLines = text.split(/\r?\n/);
+      let total = 0;
+      for (const line of rawLines) {
+        total += line.trim().length === 0 ? 1 : Math.max(1, Math.ceil(line.length / CHARS_PER_LINE));
+      }
+      return total;
+    }
+
+    function splitTextToFitLines(text, availableLines) {
+      const rawLines = text.split(/\r?\n/);
+      const fitLines = [];
+      const overflowLines = [];
+      let used = 0;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        const needed = line.trim().length === 0 ? 1 : Math.max(1, Math.ceil(line.length / CHARS_PER_LINE));
+
+        if (used + needed <= availableLines) {
+          fitLines.push(line);
+          used += needed;
+        } else if (fitLines.length === 0 && needed > availableLines) {
+          const maxChars = Math.max(40, availableLines * CHARS_PER_LINE);
+          fitLines.push(line.slice(0, maxChars));
+          overflowLines.push(line.slice(maxChars));
+          for (let j = i + 1; j < rawLines.length; j++) overflowLines.push(rawLines[j]);
+          used = availableLines;
+          break;
+        } else {
+          for (let j = i; j < rawLines.length; j++) overflowLines.push(rawLines[j]);
+          break;
+        }
+      }
+
+      return {
+        fitText: fitLines.join('\n'),
+        overflowText: overflowLines.join('\n'),
+        usedLines: used
+      };
+    }
+
+    function rebuildPagination() {
+      let filtered = [...notebookState.notes];
+      if (notebookState.activeTopicFilter !== 'ALL') {
+        filtered = filtered.filter(n => n.topic.toLowerCase() === notebookState.activeTopicFilter.toLowerCase());
+      }
+      if (notebookState.activeDateFilter !== 'ALL') {
+        filtered = filtered.filter(n => n.dateIso === notebookState.activeDateFilter);
+      }
+
+      const pages = [];
+      // Ruled pages start at Page Number 2 (Page 1 is the Colored Cover Profile Page)
+      let currentPage = createEmptyRuledPage(2);
+      let remainingLines = LINES_PER_PAGE;
+
+      for (const note of filtered) {
+        let textToPlace = note.content;
+        let isContinuation = false;
+
+        while (textToPlace && textToPlace.trim().length > 0) {
+          const headerCost = 1;
+          if (remainingLines <= headerCost + 1) {
+            pages.push(currentPage);
+            currentPage = createEmptyRuledPage(pages.length + 2);
+            remainingLines = LINES_PER_PAGE;
+          }
+
+          const writableLines = remainingLines - headerCost;
+          const { fitText, overflowText, usedLines } = splitTextToFitLines(textToPlace, writableLines);
+
+          currentPage.segments.push({
+            noteId: note.id,
+            topic: note.topic,
+            timestamp: note.timestamp,
+            text: fitText,
+            isContinuation
+          });
+
+          if (!currentPage.topics.includes(note.topic)) {
+            currentPage.topics.push(note.topic);
+          }
+          currentPage.latestDate = note.timestamp.split(',')[0];
+
+          remainingLines -= (headerCost + usedLines);
+          textToPlace = overflowText;
+          isContinuation = true;
+
+          if (textToPlace && textToPlace.trim().length > 0) {
+            pages.push(currentPage);
+            currentPage = createEmptyRuledPage(pages.length + 2);
+            remainingLines = LINES_PER_PAGE;
+          }
+        }
+      }
+
+      if (currentPage.segments.length > 0 || pages.length === 0) {
+        pages.push(currentPage);
+      }
+
+      // Total pages including Page 1 Cover should be even so every Left+Right spread is complete
+      // Since Page 1 is Cover, ruledPages.length should be odd (1, 3, 5...) so total = 2, 4, 6...
+      if (pages.length % 2 === 0) {
+        pages.push(createEmptyRuledPage(pages.length + 2));
+      }
+
+      ruledPages = pages;
+    }
+
+    function createEmptyRuledPage(pageNumber) {
+      return {
+        pageNumber,
+        topics: [],
+        latestDate: formatShortDate(new Date()),
+        segments: []
+      };
+    }
+
+    // =========================================================================
+    // RENDERING SPREADS: PAGE 1 COLORED COVER + RULED PAGES 2, 3, 4...
+    // =========================================================================
+    function renderSpread() {
+      // Total spreads = (1 Cover Page + ruledPages.length) / 2
+      const totalPages = 1 + ruledPages.length;
+      const totalSpreads = Math.max(1, Math.ceil(totalPages / 2));
+
+      if (currentSpreadIndex >= totalSpreads) currentSpreadIndex = totalSpreads - 1;
+      if (currentSpreadIndex < 0) currentSpreadIndex = 0;
+
+      const leftShell = document.getElementById('leftPageShell');
+
+      if (currentSpreadIndex === 0) {
+        // SPREAD 0: Left = Colored Classmate Cover (Page 1), Right = First Ruled Page (Page 2)
+        renderColoredCoverPage1(leftShell);
+        const page2 = ruledPages[0] || createEmptyRuledPage(2);
+        renderRuledRightPage(page2);
+
+        document.getElementById('spreadIndicator').textContent =
+          `Page 1 (Cover) & Page 2 of ${totalPages}`;
+      } else {
+        // SPREAD >= 1: Left = Ruled Page (2*k + 1), Right = Ruled Page (2*k + 2)
+        const leftRuledIdx = currentSpreadIndex * 2 - 1;
+        const rightRuledIdx = currentSpreadIndex * 2;
+
+        const leftPageData = ruledPages[leftRuledIdx] || createEmptyRuledPage(leftRuledIdx + 2);
+        const rightPageData = ruledPages[rightRuledIdx] || createEmptyRuledPage(rightRuledIdx + 2);
+
+        renderRuledLeftPage(leftShell, leftPageData);
+        renderRuledRightPage(rightPageData);
+
+        document.getElementById('spreadIndicator').textContent =
+          `Pages ${leftPageData.pageNumber} & ${rightPageData.pageNumber} of ${totalPages}`;
+      }
+
+      document.getElementById('prevSpreadBtn').disabled = currentSpreadIndex === 0;
+    }
+
+    function renderColoredCoverPage1(container) {
+      container.className = 'cover-page-surface page-left-shadow book-stack-left min-h-[670px] h-[670px] flex flex-col justify-between relative overflow-hidden border border-sky-700/40 text-white p-6 sm:p-8';
+
+      const avatarInner = notebookState.coverPhotoDataUrl
+        ? `<img src="${notebookState.coverPhotoDataUrl}" alt="Rakesh Kumar Sahu" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full bg-gradient-to-br from-sky-200 via-white to-indigo-100 flex flex-col items-center justify-center text-sky-900">
+             <span class="text-3xl font-black tracking-tight">RK</span>
+             <span class="text-[9px] font-extrabold uppercase tracking-wider text-sky-700 mt-0.5">+ Upload Photo</span>
+           </div>`;
+
+      container.innerHTML = `
+        <div class="cover-geometric-overlay"></div>
+
+        <!-- Top Classmate Enterprise Foil Header -->
+        <div class="relative z-10 flex items-center justify-between border-b border-white/25 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-widest shadow-xs">
+              ★ Classmate Pro • Enterprise Edition
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-2 text-white drop-shadow-xs" style="font-family: 'Playfair Display', serif;">
+              Modern Workplace & EUC Knowledge Compendium
+            </h2>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex flex-col items-center justify-center shrink-0">
+            <span class="text-[9px] font-bold uppercase text-sky-200">Page</span>
+            <span class="text-base font-black text-white leading-none">01</span>
+          </div>
+        </div>
+
+        <!-- Center Profile Card with Click-to-Upload Photo -->
+        <div class="relative z-10 my-auto py-4">
+          <div class="bg-white/14 backdrop-blur-md border border-white/30 rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <!-- Interactive Photo Frame -->
+              <div onclick="triggerCoverPhotoUpload()"
+                class="group relative w-28 h-28 rounded-2xl overflow-hidden border-4 border-amber-300/90 shadow-lg cursor-pointer shrink-0 transition transform hover:scale-105"
+                title="Click to upload or change your profile photo">
+                ${avatarInner}
+                <div class="absolute inset-0 bg-slate-900/55 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[11px] font-extrabold text-white text-center px-2">
+                  📷 Change Photo
+                </div>
+              </div>
+
+              <!-- Owner Identity & Role -->
+              <div class="text-center sm:text-left flex-1 min-w-0">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-950/50 border border-sky-300/30 text-[10px] font-extrabold uppercase tracking-widest text-amber-300 mb-1.5">
+                  Notebook Owner & Author
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+                  ${escapeHtml(notebookState.ownerName)}
+                </h1>
+                <p class="text-sm font-bold text-sky-100 mt-1">
+                  ${escapeHtml(notebookState.ownerRole)}
+                </p>
+                <div class="mt-3 flex flex-wrap justify-center sm:justify-start gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-white">Microsoft Intune</span>
+                  <span class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-white">Windows Autopilot</span>
+                  <span class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-white">Entra ID</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ruled Notebook Identification Label Box -->
+            <div class="mt-5 bg-[#fdfdfb] text-slate-800 rounded-2xl p-4 border-2 border-amber-300 shadow-inner space-y-2 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span class="font-extrabold text-slate-500 uppercase text-[10px]">Primary Mission</span>
+                <span class="font-extrabold text-rose-600">${escapeHtml(notebookState.goalTitle)}</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span class="font-extrabold text-slate-500 uppercase text-[10px]">Total Indexed Topics</span>
+                <span class="font-extrabold text-sky-700">${notebookState.customTopics.length} Active Subjects</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-slate-500 uppercase text-[10px]">Total Written Entries</span>
+                <span class="font-extrabold text-emerald-700">${notebookState.notes.length} Knowledge Blocks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Bottom Footer -->
+        <div class="relative z-10 flex items-center justify-between text-[11px] text-sky-100/90 border-t border-white/20 pt-3">
+          <span>Click photo frame above to update portrait</span>
+          <span class="font-extrabold text-amber-300">Page 1 • Cover Leaf</span>
+        </div>
+      `;
+    }
+
+    function renderRuledLeftPage(container, pageData) {
+      container.className = 'notebook-paper page-left-shadow book-stack-left min-h-[670px] h-[670px] flex flex-col justify-between relative overflow-hidden border border-slate-300/80';
+      const fontClass = notebookState.handwritingMode ? 'handwriting-font' : 'clean-note-font';
+
+      container.innerHTML = `
+        <div class="h-[70px] px-5 pt-2.5 pb-2 border-b-2 border-rose-300/80 flex items-end justify-between bg-[#fdfdfb]/90 z-10">
+          <div class="pl-[48px]">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-500 block">Classmate Enterprise Copy</span>
+            <span class="text-xs font-bold text-slate-700 truncate max-w-[240px] block">
+              ${pageData.topics.length > 0 ? 'Topic: ' + escapeHtml(pageData.topics.join(' • ')) : 'Topic: Blank Ruled Sheet'}
+            </span>
+          </div>
+          <div class="text-right text-[11px] font-semibold text-slate-500 border border-slate-300 rounded-md px-2.5 py-0.5 bg-white/85">
+            <div>Date: <span class="text-slate-800">${escapeHtml(pageData.latestDate)}</span></div>
+            <div>Page No: <span class="text-rose-600 font-bold">${pageData.pageNumber}</span></div>
+          </div>
+        </div>
+
+        <div class="ruled-content-area flex-1 overflow-hidden relative z-10 ${fontClass}">
+          ${buildSegmentsHtml(pageData)}
+        </div>
+
+        <div class="h-[40px] px-6 flex items-center justify-between text-xs text-slate-500 z-10 bg-gradient-to-t from-[#fdfdfb] to-transparent">
+          <span class="w-7 h-7 rounded-full border border-slate-300 bg-white flex items-center justify-center font-extrabold text-slate-800 shadow-2xs">
+            ${pageData.pageNumber}
+          </span>
+          <span class="text-[11px] italic text-slate-400">Left Leaf</span>
+        </div>
+
+        <div onclick="flipBackward()" class="corner-flip-zone corner-flip-left" title="Flip back to previous page"></div>
+      `;
+    }
+
+    function renderRuledRightPage(pageData) {
+      document.getElementById('rightPageTopicHeader').textContent = pageData.topics.length > 0
+        ? `Topic: ${pageData.topics.join(' • ')}`
+        : 'Topic: Blank Ruled Sheet';
+      document.getElementById('rightPageDate').textContent = pageData.latestDate;
+      document.getElementById('rightPageNumTop').textContent = pageData.pageNumber;
+      document.getElementById('rightPageNumberBottom').textContent = pageData.pageNumber;
+
+      const contentBox = document.getElementById('rightPageContent');
+      contentBox.className = `ruled-content-area flex-1 overflow-hidden relative z-10 ${notebookState.handwritingMode ? 'handwriting-font' : 'clean-note-font'}`;
+      contentBox.innerHTML = buildSegmentsHtml(pageData);
+    }
+
+    function buildSegmentsHtml(pageData) {
+      if (!pageData.segments || pageData.segments.length === 0) {
+        return `
+          <div class="h-full flex flex-col items-center justify-center text-center opacity-45 select-none pr-6">
+            <p class="text-sm font-semibold text-slate-500">Page ${pageData.pageNumber} is ready</p>
+            <p class="text-xs text-slate-400 mt-1">Scroll down & paste notes — they flow here automatically</p>
+          </div>
+        `;
+      }
+
+      return pageData.segments.map(seg => {
+        const style = getTopicColorStyle(seg.topic);
+        const formattedLines = escapeHtml(seg.text)
+          .replace(/`([^`]+)`/g, '<span class="code-snippet-inline">$1</span>');
+
+        return `
+          <div class="group relative mb-0">
+            <div class="h-[28px] flex items-center justify-between">
+              <div class="flex items-center gap-2 overflow-hidden">
+                <span class="inline-flex items-center px-2 py-0 rounded text-[11px] font-extrabold uppercase tracking-wide ${style.bg} ${style.text} border ${style.border} leading-5">
+                  ${escapeHtml(seg.topic)}${seg.isContinuation ? ' (cont.)' : ''}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400 truncate">${escapeHtml(seg.timestamp)}</span>
+              </div>
+
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 bg-white/95 px-1.5 py-0.5 rounded-md border border-slate-200 shadow-2xs">
+                <button onclick="moveNoteByOffset('${seg.noteId}', -1)" title="Move Earlier" class="text-[11px] px-1 hover:bg-slate-100 rounded text-slate-700 font-bold cursor-pointer">↑</button>
+                <button onclick="moveNoteByOffset('${seg.noteId}', 1)" title="Move Later" class="text-[11px] px-1 hover:bg-slate-100 rounded text-slate-700 font-bold cursor-pointer">↓</button>
+                <button onclick="openEditModal('${seg.noteId}')" title="Edit" class="text-[11px] px-1.5 hover:bg-sky-50 rounded text-sky-700 font-semibold cursor-pointer">Edit</button>
+                <button onclick="deleteNoteById('${seg.noteId}')" title="Delete" class="text-[11px] px-1 hover:bg-rose-50 rounded text-rose-600 font-bold cursor-pointer">✕</button>
+              </div>
+            </div>
+            <div class="whitespace-pre-wrap break-words text-slate-800 leading-[28px]">${formattedLines}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3D PAGE FLIPPING FORWARD & BACKWARD
+    // =========================================================================
+    function flipForward() {
+      if (isFlipping) return;
+      const totalPages = 1 + ruledPages.length;
+      const totalSpreads = Math.ceil(totalPages / 2);
+
+      // Automatically extend blank pages if flipping past the end
+      if (currentSpreadIndex + 1 >= totalSpreads) {
+        const nextNum1 = totalPages + 1;
+        const nextNum2 = totalPages + 2;
+        ruledPages.push(createEmptyRuledPage(nextNum1));
+        ruledPages.push(createEmptyRuledPage(nextNum2));
+      }
+
+      isFlipping = true;
+      const container = document.getElementById('flippingLeafContainer');
+      container.className = 'flipping-leaf flip-forward-start hidden lg:block';
+      container.innerHTML = `
+        <div class="leaf-face notebook-paper page-right-shadow border border-slate-300 p-6">
+          <div class="text-xs font-bold text-rose-600 pl-12">Turning Page...</div>
+          <div class="leaf-shadow-overlay"></div>
+        </div>
+        <div class="leaf-face leaf-back notebook-paper page-left-shadow border border-slate-300 p-6">
+          <div class="text-xs font-bold text-rose-600 pl-12">Next Sheet</div>
+          <div class="leaf-shadow-overlay"></div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        container.classList.remove('flip-forward-start');
+        container.classList.add('flip-forward-end');
+      });
+
+      setTimeout(() => {
+        currentSpreadIndex++;
+        renderSpread();
+        container.className = 'hidden';
+        container.innerHTML = '';
+        isFlipping = false;
+      }, 660);
+    }
+
+    function flipBackward() {
+      if (isFlipping || currentSpreadIndex <= 0) return;
+      isFlipping = true;
+
+      const container = document.getElementById('flippingLeafContainer');
+      container.className = 'flipping-leaf flip-backward-start hidden lg:block';
+      container.innerHTML = `
+        <div class="leaf-face notebook-paper page-left-shadow border border-slate-300 p-6">
+          <div class="text-xs font-bold text-rose-600 pl-12">Turning Back...</div>
+          <div class="leaf-shadow-overlay"></div>
+        </div>
+        <div class="leaf-face leaf-back notebook-paper page-right-shadow border border-slate-300 p-6">
+          <div class="text-xs font-bold text-rose-600 pl-12">Previous Sheet</div>
+          <div class="leaf-shadow-overlay"></div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        container.classList.remove('flip-backward-start');
+        container.classList.add('flip-backward-end');
+      });
+
+      setTimeout(() => {
+        currentSpreadIndex--;
+        renderSpread();
+        container.className = 'hidden';
+        container.innerHTML = '';
+        isFlipping = false;
+      }, 660);
+    }
+
+    function createBlankPageAndGo() {
+      const totalPages = 1 + ruledPages.length;
+      const p1 = totalPages + 1;
+      const p2 = totalPages + 2;
+      ruledPages.push(createEmptyRuledPage(p1));
+      ruledPages.push(createEmptyRuledPage(p2));
+      currentSpreadIndex = Math.floor(p1 / 2);
+      renderSpread();
+      showToast(`Added blank Pages ${p1} & ${p2}`);
+    }
+
+    // =========================================================================
+    // COVER PHOTO UPLOAD HANDLER
+    // =========================================================================
+    function triggerCoverPhotoUpload() {
+      document.getElementById('coverPhotoInput').click();
+    }
+
+    function handleCoverPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        // Resize image gently via canvas so database stays compact and fast
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          notebookState.coverPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          persistDatabase();
+          renderSpread();
+          showToast('Cover portrait updated & saved to database!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // COPY-PASTE & ADDING NOTES
+    // =========================================================================
+    function setupEventListeners() {
+      const pasteInput = document.getElementById('noteContentInput');
+      pasteInput.addEventListener('input', updatePasteStats);
+
+      pasteInput.addEventListener('paste', () => {
+        setTimeout(() => {
+          updatePasteStats();
+          if (document.getElementById('autoWriteOnPasteCheckbox').checked && pasteInput.value.trim().length > 0) {
+            addNoteFromPasteBox();
+          }
+        }, 40);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowRight') flipForward();
+        if (e.key === 'ArrowLeft') flipBackward();
+      });
+    }
+
+    function updatePasteStats() {
+      const val = document.getElementById('noteContentInput').value;
+      const lines = estimateWrappedLines(val);
+      const estPages = Math.max(1, Math.ceil(lines / (LINES_PER_PAGE - 1)));
+      document.getElementById('pastePreviewStats').textContent = `${lines} ruled lines • ~${estPages} page(s)`;
+    }
+
+    async function pasteFromClipboardDirect() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text || !text.trim()) {
+          showToast('Clipboard is empty! Copy text first.', '⚠️');
+          return;
+        }
+        document.getElementById('noteContentInput').value = text;
+        updatePasteStats();
+        addNoteFromPasteBox();
+      } catch (_) {
+        const box = document.getElementById('noteContentInput');
+        box.focus();
+        showToast('Press Ctrl+V inside the box to paste!', '📋');
+      }
+    }
+
+    function addNoteFromPasteBox() {
+      const contentEl = document.getElementById('noteContentInput');
+      const topicEl = document.getElementById('noteTopicInput');
+      const dateEl = document.getElementById('noteCustomDateInput');
+      const posEl = document.getElementById('insertPositionSelect');
+
+      const rawContent = contentEl.value.trim();
+      if (!rawContent) {
+        showToast('Please paste or type some notes first!', '⚠️');
+        return;
+      }
+
+      const topic = (topicEl.value || 'Intune').trim();
+      const chosenDateIso = dateEl.value || new Date().toISOString().split('T')[0];
+
+      // Register topic in customTopics if brand new
+      if (!notebookState.customTopics.some(t => t.name.toLowerCase() === topic.toLowerCase())) {
+        const colorKeys = Object.keys(TOPIC_COLORS);
+        const pickedColor = colorKeys[notebookState.customTopics.length % colorKeys.length];
+        notebookState.customTopics.push({
+          name: topic,
+          color: pickedColor,
+          createdAt: formatShortDateFromIso(chosenDateIso)
+        });
+      }
+
+      const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      const newNote = {
+        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        topic,
+        dateIso: chosenDateIso,
+        timestamp: `${formatShortDateFromIso(chosenDateIso)}, ${nowTime}`,
+        content: rawContent
+      };
+
+      const mode = posEl.value;
+      if (mode === 'start') {
+        notebookState.notes.unshift(newNote);
+      } else if (mode === 'after_same_topic') {
+        let lastIdx = -1;
+        for (let i = notebookState.notes.length - 1; i >= 0; i--) {
+          if (notebookState.notes[i].topic.toLowerCase() === topic.toLowerCase()) {
+            lastIdx = i;
+            break;
+          }
+        }
+        if (lastIdx !== -1) notebookState.notes.splice(lastIdx + 1, 0, newNote);
+        else notebookState.notes.push(newNote);
+      } else {
+        notebookState.notes.push(newNote);
+      }
+
+      notebookState.activeTopicFilter = 'ALL';
+      notebookState.activeDateFilter = 'ALL';
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+
+      const targetPageObj = ruledPages.find(p => p.segments.some(s => s.noteId === newNote.id));
+      if (targetPageObj) {
+        currentSpreadIndex = Math.floor(targetPageObj.pageNumber / 2);
+      }
+
+      renderSpread();
+      contentEl.value = '';
+      updatePasteStats();
+
+      document.getElementById('bookSpread').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Written "${topic}" note to Page ${targetPageObj ? targetPageObj.pageNumber : 2}!`);
+    }
+
+    // =========================================================================
+    // REARRANGING, EDITING & DELETING
+    // =========================================================================
+    function moveNoteByOffset(noteId, offset) {
+      const idx = notebookState.notes.findIndex(n => n.id === noteId);
+      if (idx === -1) return;
+      const newIdx = idx + offset;
+      if (newIdx < 0 || newIdx >= notebookState.notes.length) return;
+
+      const [moved] = notebookState.notes.splice(idx, 1);
+      notebookState.notes.splice(newIdx, 0, moved);
+
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      if (!document.getElementById('organizerModal').classList.contains('hidden')) {
+        renderOrganizerList();
+      }
+      showToast('Reordered & re-paginated!');
+    }
+
+    function moveNoteToSpecificPosition(noteId, targetIndex) {
+      const idx = notebookState.notes.findIndex(n => n.id === noteId);
+      if (idx === -1 || targetIndex < 0 || targetIndex >= notebookState.notes.length) return;
+      const [moved] = notebookState.notes.splice(idx, 1);
+      notebookState.notes.splice(targetIndex, 0, moved);
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      renderOrganizerList();
+      showToast(`Moved note to position #${targetIndex + 1}`);
+    }
+
+    function groupAllNotesByTopic() {
+      const order = [];
+      for (const n of notebookState.notes) {
+        const k = n.topic.toLowerCase();
+        if (!order.includes(k)) order.push(k);
+      }
+      notebookState.notes.sort((a, b) => order.indexOf(a.topic.toLowerCase()) - order.indexOf(b.topic.toLowerCase()));
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      currentSpreadIndex = 0;
+      renderSpread();
+      renderOrganizerList();
+      showToast('All same topics grouped together!');
+    }
+
+    function openOrganizerModal() {
+      renderOrganizerList();
+      document.getElementById('organizerModal').classList.remove('hidden');
+    }
+
+    function closeOrganizerModal() {
+      document.getElementById('organizerModal').classList.add('hidden');
+    }
+
+    function renderOrganizerList() {
+      const list = document.getElementById('organizerListContainer');
+      if (notebookState.notes.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">No notes yet.</p>`;
+        return;
+      }
+      list.innerHTML = notebookState.notes.map((note, idx) => {
+        const pageObj = ruledPages.find(p => p.segments.some(s => s.noteId === note.id));
+        const pageNum = pageObj ? pageObj.pageNumber : 2;
+        const posOptions = notebookState.notes.map((_, pIdx) =>
+          `<option value="${pIdx}" ${pIdx === idx ? 'selected' : ''}>Slot #${pIdx + 1}</option>`
+        ).join('');
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold">#${idx + 1}</span>
+                <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 border border-sky-300 text-xs font-extrabold">${escapeHtml(note.topic)}</span>
+                <span class="text-[11px] font-bold text-indigo-600">Page ${pageNum}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(note.timestamp)}</span>
+              </div>
+              <p class="text-xs text-slate-700 line-clamp-2 whitespace-pre-line">${escapeHtml(note.content)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="moveNoteByOffset('${note.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100 disabled:opacity-40 cursor-pointer">↑</button>
+              <button onclick="moveNoteByOffset('${note.id}', 1)" ${idx === notebookState.notes.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100 disabled:opacity-40 cursor-pointer">↓</button>
+              <select onchange="moveNoteToSpecificPosition('${note.id}', parseInt(this.value))" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">
+                ${posOptions}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openEditModal(noteId) {
+      const note = notebookState.notes.find(n => n.id === noteId);
+      if (!note) return;
+      editingNoteId = noteId;
+      document.getElementById('editNoteTopic').value = note.topic;
+      document.getElementById('editNoteBody').value = note.content;
+      document.getElementById('editNoteModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editingNoteId = null;
+      document.getElementById('editNoteModal').classList.add('hidden');
+    }
+
+    function saveEditedNote() {
+      if (!editingNoteId) return;
+      const note = notebookState.notes.find(n => n.id === editingNoteId);
+      if (!note) return;
+      const t = document.getElementById('editNoteTopic').value.trim() || 'Intune';
+      const b = document.getElementById('editNoteBody').value.trim();
+      if (!b) return showToast('Note cannot be empty!', '⚠️');
+
+      note.topic = t;
+      note.content = b;
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      closeEditModal();
+      showToast('Note updated!');
+    }
+
+    function deleteNoteById(noteId) {
+      notebookState.notes = notebookState.notes.filter(n => n.id !== noteId);
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      showToast('Note removed');
+    }
+
+    function clearAllNotesPrompt() {
+      notebookState.notes = [];
+      notebookState.activeTopicFilter = 'ALL';
+      notebookState.activeDateFilter = 'ALL';
+      currentSpreadIndex = 0;
+      persistDatabase();
+      rebuildPagination();
+      renderSidebarIndex();
+      renderSpread();
+      showToast('All notes cleared');
+    }
+
+    // =========================================================================
+    // 10-YEAR LOCAL FOLDER DATABASE (FILE SYSTEM ACCESS API)
+    // =========================================================================
+    async function connectLocalFolder() {
+      if (!('showDirectoryPicker' in window)) {
+        showToast('Use ⬇ JSON button below to save your database file!', 'ℹ️');
+        openHelpModal();
+        return;
+      }
+
+      try {
+        localDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        document.getElementById('folderStatusText').textContent = `Linked: ${localDirectoryHandle.name}`;
+        document.getElementById('folderPathDetail').innerHTML =
+          `Synced with <strong>"${escapeHtml(localDirectoryHandle.name)}"</strong>. Updates <code>notebook_database.json</code> automatically on every save.`;
+
+        try {
+          const existingHandle = await localDirectoryHandle.getFileHandle('notebook_database.json', { create: false });
+          const file = await existingHandle.getFile();
+          const parsed = JSON.parse(await file.text());
+          if (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0) {
+            notebookState = { ...notebookState, ...parsed };
+            rebuildPagination();
+            renderSidebarIndex();
+            renderSpread();
+            updateGoalBanner();
+            showToast(`Loaded database from "${localDirectoryHandle.name}"!`, '📂');
+            return;
+          }
+        } catch (_) {}
+
+        await persistDatabase();
+        showToast(`Created notebook_database.json in "${localDirectoryHandle.name}"!`, '💾');
+      } catch (err) {
+        if (err.name !== 'AbortError') showToast('Folder link cancelled.', '⚠️');
+      }
+    }
+
+    function exportDatabaseFile() {
+      const blob = new Blob([JSON.stringify(notebookState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'notebook_database.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded notebook_database.json!', '⬇');
+    }
+
+    function importDatabaseFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.notes)) {
+            notebookState = { ...notebookState, ...parsed };
+            persistDatabase();
+            rebuildPagination();
+            renderSidebarIndex();
+            currentSpreadIndex = 0;
+            renderSpread();
+            updateGoalBanner();
+            showToast(`Loaded ${notebookState.notes.length} notes from JSON!`, '✅');
+          }
+        } catch (_) {
+          showToast('Invalid JSON database file.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // LIVE CLOCK, 45-DAY GOAL & UI HELPERS
+    // =========================================================================
+    function startLiveClock() {
+      const tick = () => {
+        const now = new Date();
+        document.getElementById('liveClock').textContent = now.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function updateGoalBanner() {
+      const start = new Date(notebookState.goalStartDate + 'T00:00:00');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const target = new Date(start);
+      target.setDate(target.getDate() + 45);
+
+      const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+      const clampedDay = Math.max(1, Math.min(45, diffDays));
+      const remaining = Math.max(0, 45 - clampedDay + 1);
+      const pct = Math.min(100, Math.max(4, Math.round((clampedDay / 45) * 100)));
+
+      document.getElementById('goalTitleDisplay').textContent = `Main Goal: ${notebookState.goalTitle}`;
+      document.getElementById('goalDayCounter').textContent = `Day ${clampedDay} of 45 (${remaining} Days Left)`;
+      document.getElementById('goalTargetDate').textContent = `Target: ${target.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+      document.getElementById('goalProgressBar').style.width = `${pct}%`;
+    }
+
+    function toggleFontStyle() {
+      notebookState.handwritingMode = !notebookState.handwritingMode;
+      document.getElementById('fontToggleBtn').textContent =
+        notebookState.handwritingMode ? '✍️ Style: Handwriting' : '✍️ Style: Clean';
+      persistDatabase();
+      renderSpread();
+    }
+
+    function scrollToComposerDock() {
+      document.getElementById('composerDockSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('noteContentInput').focus(), 350);
+    }
+
+    function openGoalModal() {
+      document.getElementById('goalStartDateInput').value = notebookState.goalStartDate;
+      document.getElementById('goalTitleInput').value = notebookState.goalTitle;
+      document.getElementById('goalModal').classList.remove('hidden');
+    }
+
+    function closeGoalModal() {
+      document.getElementById('goalModal').classList.add('hidden');
+    }
+
+    function saveGoalSettings() {
+      const d = document.getElementById('goalStartDateInput').value;
+      const t = document.getElementById('goalTitleInput').value.trim();
+      if (d) notebookState.goalStartDate = d;
+      if (t) notebookState.goalTitle = t;
+      persistDatabase();
+      updateGoalBanner();
+      renderSpread();
+      closeGoalModal();
+      showToast('45-Day Job Target updated!');
+    }
+
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function formatDisplayDate(d) {
+      return d.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function formatShortDate(d) {
+      return d.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function formatShortDateFromIso(isoStr) {
+      if (!isoStr) return formatShortDate(new Date());
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      return formatShortDate(d);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
