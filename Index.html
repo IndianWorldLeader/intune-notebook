@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSR Executive Navigation Hub — Rakesh Sahu</title>
+  <style>
+    :root {
+      --bg-base: #eef6fc;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px -10px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 44px -14px rgba(15, 23, 42, 0.14);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      min-height: 100vh;
+      line-height: 1.45;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* High-DPI Atmospheric Landscape SVG Background (Soft Cream, Sky Blue, Misty Mountains & Tranquil Water) */
+    .bg-landscape {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 10%, rgba(254, 243, 199, 0.65) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 55% at 88% 12%, rgba(186, 230, 253, 0.72) 0%, transparent 65%),
+        linear-gradient(180deg, #f8fafc 0%, #e6f2fa 45%, #dbeafe 78%, #eef6f7 100%);
+    }
+
+    .bg-landscape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Glassmorphism Surface */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-main-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5, #0d9488);
+      padding: 2px;
+      box-shadow: 0 10px 22px -6px rgba(2, 132, 199, 0.42);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .profile-badge:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+    }
+
+    .profile-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .meta-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(241, 245, 249, 0.9);
+      padding: 2px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(203, 213, 225, 0.7);
+    }
+
+    .stats-pill {
+      font-weight: 700;
+      color: #0369a1;
+      background: rgba(224, 242, 254, 0.85);
+      padding: 2px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(186, 230, 253, 0.9);
+    }
+
+    /* Controls Toolbar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+
+    .search-box .input-control {
+      padding-left: 34px;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+      background: #ffffff;
+    }
+
+    .github-url-box {
+      flex: 1 1 230px;
+      min-width: 190px;
+      position: relative;
+    }
+
+    .github-url-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: #334155;
+      pointer-events: none;
+    }
+
+    .github-url-box .input-control {
+      padding-left: 32px;
+      font-size: 0.78rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #1d4ed8);
+      border-color: transparent;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-emerald:hover {
+      background: linear-gradient(135deg, #047857, #0f766e);
+      border-color: transparent;
+    }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-indigo:hover {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      border-color: transparent;
+    }
+
+    .btn-danger-soft {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffe4e6;
+      border-color: #fda4af;
+    }
+
+    /* ================= QUICK-JUMP PILLAR NAV ================= */
+    .quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 4px 10px;
+      scrollbar-width: thin;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      height: 5px;
+    }
+    .quick-nav::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-pill .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pill-color, #0284c7);
+    }
+
+    .nav-pill .pill-count {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      color: #334155;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--pill-color, #0284c7);
+      color: #ffffff;
+      border-color: var(--pill-color, #0284c7);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px var(--pill-color, #0284c7);
+    }
+
+    .nav-pill:hover .pill-dot,
+    .nav-pill.active .pill-dot {
+      background: #ffffff;
+    }
+
+    .nav-pill:hover .pill-count,
+    .nav-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* ================= TOP-TO-BOTTOM PILLARS WITH VERTICAL TABLE ================= */
+    .pillars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      border-left: 5px solid var(--accent, #0284c7);
+      width: 100%;
+    }
+
+    .pillar-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pillar-header {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.78) 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pillar-card.collapsed .pillar-header {
+      border-bottom-color: transparent;
+    }
+
+    .pillar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .pillar-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: var(--accent, #0284c7);
+      box-shadow: 0 8px 18px -6px var(--accent, #0284c7);
+      flex-shrink: 0;
+    }
+
+    .pillar-logo svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .pillar-text-wrap {
+      min-width: 0;
+    }
+
+    .pillar-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-count-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--accent, #0284c7);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .pillar-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .pillar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pillar-add {
+      background: var(--accent, #0284c7);
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-pillar-add:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px var(--accent, #0284c7);
+    }
+
+    .btn-toggle-collapse {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-collapse:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .btn-toggle-collapse svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .pillar-card.collapsed .btn-toggle-collapse svg {
+      transform: rotate(-90deg);
+    }
+
+    /* Smooth Upward Collapse Body */
+    .pillar-body-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-card.collapsed .pillar-body-wrap {
+      grid-template-rows: 0fr;
+    }
+
+    .pillar-body-inner {
+      overflow: hidden;
+    }
+
+    /* Sleek Full-Width Vertical Links Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .links-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .links-table thead th {
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      padding: 10px 18px;
+      background: rgba(241, 245, 249, 0.85);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .links-table tbody tr {
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      transition: background 0.16s ease;
+    }
+
+    .links-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .links-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .links-table td {
+      padding: 11px 18px;
+      vertical-align: middle;
+      font-size: 0.82rem;
+    }
+
+    .tbl-link-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+
+    .tbl-link-anchor:hover {
+      color: var(--row-accent, #0284c7);
+    }
+
+    .link-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(241, 245, 249, 0.95);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .links-table tbody tr:hover .link-icon-badge {
+      transform: scale(1.06);
+      background: var(--row-accent, #0284c7);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .tbl-desc {
+      color: #475569;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .tbl-url-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #0369a1;
+      text-decoration: none;
+      display: inline-block;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(224, 242, 254, 0.65);
+      border: 1px solid rgba(186, 230, 253, 0.85);
+      transition: all 0.15s ease;
+    }
+
+    .tbl-url-link:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      text-decoration: underline;
+    }
+
+    .tbl-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tbl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tbl-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .tbl-btn.edit {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    .tbl-btn.edit:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .tbl-btn.copy:hover {
+      background: #f1f5f9;
+      border-color: #64748b;
+      color: #0f172a;
+    }
+
+    .tbl-btn.del {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    .tbl-btn.del:hover {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .icon-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-action-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .icon-action-btn.del:hover {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #e11d48;
+    }
+
+    .empty-pillar-msg {
+      padding: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      animation: modalPop 0.18s ease-out;
+    }
+
+    .modal-card.wide {
+      max-width: 640px;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Guide Steps */
+    .guide-step {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    .guide-step strong {
+      color: #0f172a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .guide-code {
+      display: block;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      overflow-x: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .brand-title { font-size: 1.16rem; }
+      .pillar-card { min-width: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HD Atmospheric Landscape SVG Background -->
+  <div class="bg-landscape" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.15" />
+        </linearGradient>
+        <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.18" />
+        </linearGradient>
+        <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#cffafe" stop-opacity="0.2" />
+        </linearGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#f0fdfa" stop-opacity="0.8" />
+        </linearGradient>
+      </defs>
+      <!-- Soft Morning Sun -->
+      <circle cx="260" cy="180" r="190" fill="url(#sunGlow)" />
+      <!-- Misty Far Mountains -->
+      <path d="M0 540 L180 410 L360 495 L590 355 L820 475 L1040 375 L1260 465 L1440 390 L1440 900 L0 900 Z" fill="url(#mtnFar)" />
+      <!-- Mid Mountain Range -->
+      <path d="M0 610 L240 480 L470 570 L720 435 L950 555 L1190 455 L1440 540 L1440 900 L0 900 Z" fill="url(#mtnMid)" />
+      <!-- Soft Foreground Ridge -->
+      <path d="M0 685 Q260 615 520 675 T1040 655 T1440 635 L1440 900 L0 900 Z" fill="url(#mtnNear)" />
+      <!-- Tranquil Water Plane -->
+      <rect x="0" y="720" width="1440" height="180" fill="url(#waterGrad)" />
+      <path d="M120 755 Q240 750 360 755" stroke="#ffffff" stroke-width="2" stroke-opacity="0.65" fill="none" stroke-linecap="round" />
+      <path d="M620 785 Q790 780 960 785" stroke="#ffffff" stroke-width="2" stroke-opacity="0.55" fill="none" stroke-linecap="round" />
+      <path d="M1080 745 Q1210 740 1340 745" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.6" fill="none" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="app-shell">
+
+    <!-- Top Navigation & Executive Control Bar -->
+    <header class="glass top-header">
+      <div class="header-main-row">
+        <!-- Top-Left: Brand, Title, Profile Badge, Live Clock -->
+        <div class="brand-group">
+          <div class="brand-emblem" title="KSR Executive Navigation Hub">
+            <div class="brand-emblem-inner">
+              <!-- Branded KSR Executive Inline SVG Emblem -->
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ksrGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0284c7" />
+                    <stop offset="0.5" stop-color="#4f46e5" />
+                    <stop offset="1" stop-color="#0d9488" />
+                  </linearGradient>
+                </defs>
+                <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="url(#ksrGrad)" fill-opacity="0.14" stroke="url(#ksrGrad)" stroke-width="2.8" stroke-linejoin="round" />
+                <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="14" fill="url(#ksrGrad)">KSR</text>
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">KSR Executive Hub</h1>
+              <button id="editProfileBtn" class="profile-badge" type="button" title="Click to edit profile name">
+                <span class="profile-dot"></span>
+                <span id="profileNameLabel">Rakesh Sahu</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+              </button>
+            </div>
+            <div class="meta-subrow">
+              <span id="liveClock" class="clock-pill">Loading date &amp; time...</span>
+              <span id="hubStats" class="stats-pill">7 Pillars • 0 Links</span>
+              <span>Master Launcher for Local HTML &amp; GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right: Core Action Buttons -->
+        <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+          <button id="addCategoryBtn" type="button" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            + Add Category
+          </button>
+          <button id="exportJsonBtn" type="button" class="btn btn-emerald" title="Export all pillars & links to data.json">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Export JSON
+          </button>
+          <button id="importJsonBtn" type="button" class="btn" title="Import data.json from your computer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Import JSON
+          </button>
+          <input id="fallbackImportInput" type="file" accept=".json,application/json" style="display:none;" />
+          <button id="githubGuideBtn" type="button" class="btn btn-indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub Guide
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Controls Row: Search, GitHub Base URL, Expand/Collapse/Reset -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="globalSearchInput" type="text" class="input-control" placeholder="Search 100+ buttons, URLs, descriptions across all pillars..." />
+        </div>
+
+        <div class="github-url-box" title="Optional: relative paths like pages/my-file.html will automatically use this GitHub Pages prefix">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          <input id="githubBaseUrlInput" type="text" class="input-control" placeholder="GitHub Pages Base URL (e.g. https://user.github.io/repo/)" />
+        </div>
+
+        <button id="collapseAllBtn" type="button" class="btn">Collapse All</button>
+        <button id="expandAllBtn" type="button" class="btn">Expand All</button>
+        <button id="resetDefaultsBtn" type="button" class="btn btn-danger-soft">Reset Defaults</button>
+      </div>
+    </header>
+
+    <!-- Quick-Jump Horizontal Pillar Navigation Bar -->
+    <nav id="quickNavBar" class="quick-nav" aria-label="Category Pillars Quick Jump"></nav>
+
+    <!-- Collapsible Category Pillars Stack -->
+    <main id="pillarsContainer" class="pillars-container"></main>
+
+    <footer class="footer-note">
+      KSR Executive Navigation Hub • All changes auto-save in your browser (localStorage). Use <strong>Export JSON</strong> to back up or upload <code>data.json</code> to GitHub.
+    </footer>
+  </div>
+
+  <!-- MODAL: Add / Edit Link Button -->
+  <div id="linkModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="linkModalTitle" class="modal-title">Add New Button</h3>
+        <button type="button" class="modal-close" data-close="linkModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label class="form-label" for="lmLabel">Button Label *</label>
+          <input id="lmLabel" type="text" class="input-control" placeholder="e.g., Intune BitLocker Guide" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lmUrl">URL or Relative HTML Path *</label>
+          <input id="lmUrl" type="text" class="input-control" placeholder="e.g., Microsoft-Intune-Classbook.html or https://..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="lmDesc">Short Description</label>
+          <input id="lmDesc" type="text" class="input-control" placeholder="Brief summary shown inside the button card" />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="lmIcon">Icon Emoji / Tag</label>
+            <input id="lmIcon" type="text" class="input-control" maxlength="4" placeholder="📘" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lmColor">Accent Color</label>
+            <div class="color-row">
+              <input id="lmColor" type="color" value="#0284c7" style="width:40px; height:36px; border:none; border-radius:8px; cursor:pointer;" />
+              <div class="color-swatch" style="background:#2563eb;" data-target="lmColor" data-color="#2563eb"></div>
+              <div class="color-swatch" style="background:#0284c7;" data-target="lmColor" data-color="#0284c7"></div>
+              <div class="color-swatch" style="background:#059669;" data-target="lmColor" data-color="#059669"></div>
+              <div class="color-swatch" style="background:#4f46e5;" data-target="lmColor" data-color="#4f46e5"></div>
+              <div class="color-swatch" style="background:#7c3aed;" data-target="lmColor" data-color="#7c3aed"></div>
+              <div class="color-swatch" style="background:#d97706;" data-target="lmColor" data-color="#d97706"></div>
+              <div class="color-swatch" style="background:#0d9488;" data-target="lmColor" data-color="#0d9488"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="linkModal">Cancel</button>
+        <button id="saveLinkBtn" type="button" class="btn btn-primary">Save Button</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add New Category Pillar -->
+  <div id="catModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Category Pillar</h3>
+        <button type="button" class="modal-close" data-close="catModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label class="form-label" for="cmTitle">Pillar Name *</label>
+          <input id="cmTitle" type="text" class="input-control" placeholder="e.g., PowerShell &amp; Automation" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cmSubtitle">Short Subtitle</label>
+          <input id="cmSubtitle" type="text" class="input-control" placeholder="e.g., Scripts, runbooks, and deployment tools" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cmColor">Accent Color</label>
+          <div class="color-row">
+            <input id="cmColor" type="color" value="#2563eb" style="width:40px; height:36px; border:none; border-radius:8px; cursor:pointer;" />
+            <div class="color-swatch" style="background:#2563eb;" data-target="cmColor" data-color="#2563eb"></div>
+            <div class="color-swatch" style="background:#0284c7;" data-target="cmColor" data-color="#0284c7"></div>
+            <div class="color-swatch" style="background:#059669;" data-target="cmColor" data-color="#059669"></div>
+            <div class="color-swatch" style="background:#7c3aed;" data-target="cmColor" data-color="#7c3aed"></div>
+            <div class="color-swatch" style="background:#db2777;" data-target="cmColor" data-color="#db2777"></div>
+            <div class="color-swatch" style="background:#d97706;" data-target="cmColor" data-color="#d97706"></div>
+            <div class="color-swatch" style="background:#0d9488;" data-target="cmColor" data-color="#0d9488"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="catModal">Cancel</button>
+        <button id="saveCatBtn" type="button" class="btn btn-primary">Create Pillar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Profile Name -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile Name</h3>
+        <button type="button" class="modal-close" data-close="profileModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label class="form-label" for="pmName">Display Name</label>
+          <input id="pmName" type="text" class="input-control" placeholder="Rakesh Sahu" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="profileModal">Cancel</button>
+        <button id="saveProfileBtn" type="button" class="btn btn-primary">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GitHub Upload Guide -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="modal-title">GitHub Pages Upload &amp; Sync Guide</h3>
+        <button type="button" class="modal-close" data-close="guideModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step">
+          <strong>1. Create a GitHub Repository</strong>
+          Go to GitHub, create a new public repository (for example, <code>ksr-hub</code>).
+        </div>
+        <div class="guide-step">
+          <strong>2. Upload Your HTML Files &amp; Hub</strong>
+          Upload this file as <code>index.html</code> in the root folder, along with all your linked HTML files (e.g., <code>finance_dashboard.html</code>, <code>voice_notes_studio.html</code>, <code>Microsoft-Intune-Classbook.html</code>).
+          <code class="guide-code">ksr-hub/
+├── index.html
+├── data.json                (Exported backup)
+├── finance_dashboard.html
+├── voice_notes_studio.html
+└── Microsoft-Intune-Classbook.html</code>
+        </div>
+        <div class="guide-step">
+          <strong>3. Enable GitHub Pages</strong>
+          Open your repository → <strong>Settings</strong> → <strong>Pages</strong> → under <em>Build and deployment</em>, choose <strong>Deploy from a branch</strong>, select <strong>main</strong> / <strong>/(root)</strong>, and click <strong>Save</strong>.
+        </div>
+        <div class="guide-step">
+          <strong>4. Configure Your Base URL Here</strong>
+          Paste your live URL into the <strong>GitHub Pages Base URL</strong> field at the top of this hub so all relative paths open directly from GitHub Pages:
+          <code class="guide-code">https://YOUR-USERNAME.github.io/ksr-hub/</code>
+        </div>
+        <div class="guide-step">
+          <strong>5. Move Between Laptops Anytime</strong>
+          Click <strong>Export JSON</strong> to save <code>data.json</code> (upload it to GitHub too). On any other laptop, open the hub and click <strong>Import JSON</strong> to restore all 100+ buttons instantly.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="guideModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Non-Blocking Confirmation -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle" class="modal-title">Confirm Action</h3>
+        <button type="button" class="modal-close" data-close="confirmModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.86rem; color:#334155;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="confirmModal">Cancel</button>
+        <button id="confirmYesBtn" type="button" class="btn btn-danger-soft">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'ksr_executive_hub_v1';
+
+    // Crisp inline SVG logos for every pillar
+    const PILLAR_ICONS = {
+      learning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`,
+      intune: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/><path d="M12 12l2 2 4-4"/></svg>`,
+      desktop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+      autopilot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`,
+      iam: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>`,
+      itil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a2 2 0 002 2h8a2 2 0 002-2V9M12 14v1"/></svg>`,
+      finance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 8h12M6 12h6a4 4 0 000-8M6 12l8 8"/></svg>`,
+      custom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>`
+    };
+
+    function getDefaultState() {
+      return {
+        profileName: 'Rakesh Sahu',
+        githubBaseUrl: '',
+        pillars: [
+          {
+            id: 'pillar_learning',
+            title: 'Personal Learning',
+            subtitle: 'Notebooks, AI tools, voice studio & study pages',
+            accent: '#2563eb',
+            iconKey: 'learning',
+            collapsed: false,
+            links: [
+              { id: 'l1', label: 'Voice Notes Studio', url: 'voice_notes_studio.html', desc: 'Speak, listen in Indian female voice & save JSON notes', icon: '🎙️', color: '#2563eb' },
+              { id: 'l2', label: 'Sample HTML Notebooks', url: 'notebooks/learning-notes.html', desc: 'Organized HTML study notebooks and quick references', icon: '📓', color: '#3b82f6' },
+              { id: 'l3', label: 'AI Tools Directory', url: 'https://www.futurepedia.io', desc: 'Curated directory of AI productivity & automation tools', icon: '🤖', color: '#1d4ed8' },
+              { id: 'l4', label: 'Daily Study Roadmap', url: 'notebooks/study-roadmap.html', desc: 'Structured daily learning checklist and progress tracker', icon: '📚', color: '#2563eb' }
+            ]
+          },
+          {
+            id: 'pillar_intune',
+            title: 'Microsoft Intune',
+            subtitle: 'MDM enrollment, BitLocker, compliance & troubleshooting',
+            accent: '#0284c7',
+            iconKey: 'intune',
+            collapsed: false,
+            links: [
+              { id: 'i1', label: 'Microsoft Intune Classbook', url: 'Microsoft-Intune-Classbook.html', desc: 'Complete interactive Intune lab & configuration reference', icon: '☁️', color: '#0284c7' },
+              { id: 'i2', label: 'Device Enrollment', url: 'https://learn.microsoft.com/en-us/mem/intune/enrollment/', desc: 'Windows, iOS, and Android enrollment guides & profiles', icon: '📱', color: '#0369a1' },
+              { id: 'i3', label: 'BitLocker Policies', url: 'https://learn.microsoft.com/en-us/mem/intune/protect/encrypt-devices', desc: 'Disk encryption baselines, recovery keys & silently enable', icon: '🔐', color: '#0284c7' },
+              { id: 'i4', label: 'Compliance & Event IDs', url: 'https://learn.microsoft.com/en-us/troubleshoot/mem/intune/', desc: 'Device compliance rules, IME logs & critical Event IDs', icon: '✅', color: '#0ea5e9' }
+            ]
+          },
+          {
+            id: 'pillar_desktop',
+            title: 'Desktop Support Role',
+            subtitle: 'L1/L2/L3 troubleshooting, AD, PowerShell & OS deployment',
+            accent: '#059669',
+            iconKey: 'desktop',
+            collapsed: false,
+            links: [
+              { id: 'd1', label: 'L1/L2/L3 Troubleshooting', url: 'desktop/troubleshooting-guide.html', desc: 'Step-by-step enterprise incident triage playbooks', icon: '🛠️', color: '#059669' },
+              { id: 'd2', label: 'Active Directory & PowerShell', url: 'desktop/ad-powershell.html', desc: 'Ready-to-run AD, GPO, and endpoint PowerShell scripts', icon: '💻', color: '#047857' },
+              { id: 'd3', label: 'OS Deployment (OSD)', url: 'desktop/os-deployment.html', desc: 'Imaging checklists, SCCM/MDT workflows & driver packs', icon: '📀', color: '#10b981' },
+              { id: 'd4', label: 'Hardware Diagnostics', url: 'desktop/hardware-diagnostics.html', desc: 'Laptop/desktop fault isolation, BIOS & peripheral checks', icon: '🖥️', color: '#059669' }
+            ]
+          },
+          {
+            id: 'pillar_autopilot',
+            title: 'Windows Autopilot',
+            subtitle: '3D classbook, ESP, OOBE provisioning & hash export',
+            accent: '#4f46e5',
+            iconKey: 'autopilot',
+            collapsed: false,
+            links: [
+              { id: 'a1', label: 'Autopilot 3D Classbook', url: 'Autopilot-3D-Classbook.html', desc: 'Interactive visual guide to Windows Autopilot lifecycle', icon: '🚀', color: '#4f46e5' },
+              { id: 'a2', label: 'ESP & Enrollment Status', url: 'https://learn.microsoft.com/en-us/autopilot/enrollment-status', desc: 'Track device & account setup phases during deployment', icon: '⏳', color: '#4338ca' },
+              { id: 'a3', label: 'OOBE Provisioning', url: 'https://learn.microsoft.com/en-us/autopilot/overview', desc: 'Zero-touch Out-of-Box Experience & White Glove profiles', icon: '⚙️', color: '#6366f1' },
+              { id: 'a4', label: 'Hash Export Scripts', url: 'autopilot/hash-export-scripts.html', desc: 'Get-WindowsAutopilotInfo commands & CSV upload guide', icon: '📋', color: '#4f46e5' }
+            ]
+          },
+          {
+            id: 'pillar_iam',
+            title: 'IAM Engineer',
+            subtitle: 'Entra ID, Conditional Access, SSO & privileged access',
+            accent: '#7c3aed',
+            iconKey: 'iam',
+            collapsed: false,
+            links: [
+              { id: 'm1', label: 'Microsoft Entra ID', url: 'https://entra.microsoft.com', desc: 'Users, groups, app registrations & identity portal', icon: '🪪', color: '#7c3aed' },
+              { id: 'm2', label: 'Conditional Access', url: 'https://learn.microsoft.com/en-us/entra/identity/conditional-access/', desc: 'Zero Trust policy design, MFA & device compliance rules', icon: '🛡️', color: '#6d28d9' },
+              { id: 'm3', label: 'SSO & SAML / OAuth', url: 'iam/sso-saml-oauth.html', desc: 'Enterprise SSO integration flows, claims & tokens', icon: '🔑', color: '#8b5cf6' },
+              { id: 'm4', label: 'RBAC & PIM Governance', url: 'iam/rbac-pim.html', desc: 'Role-based access control & Just-In-Time admin roles', icon: '👤', color: '#7c3aed' }
+            ]
+          },
+          {
+            id: 'pillar_itil',
+            title: 'ITIL & Service Management',
+            subtitle: 'Incidents, problem/change control, SLA & CMDB',
+            accent: '#d97706',
+            iconKey: 'itil',
+            collapsed: false,
+            links: [
+              { id: 't1', label: 'Incident Management', url: 'itil/incident-management.html', desc: 'Priority matrix, major incident bridge & escalation flow', icon: '🚨', color: '#d97706' },
+              { id: 't2', label: 'Problem & Change Control', url: 'itil/problem-change.html', desc: 'RCA templates, CAB approval workflow & change calendars', icon: '🔄', color: '#b45309' },
+              { id: 't3', label: 'SLA / OLA Tracker', url: 'itil/sla-tracker.html', desc: 'Service level targets, response times & breach prevention', icon: '⏱️', color: '#f59e0b' },
+              { id: 't4', label: 'CMDB & Asset Inventory', url: 'itil/cmdb-inventory.html', desc: 'Configuration items, lifecycle tracking & ownership map', icon: '🗂️', color: '#d97706' }
+            ]
+          },
+          {
+            id: 'pillar_finance',
+            title: 'Personal Finance',
+            subtitle: 'Monthly/yearly budget, investments, EMI & watchlist',
+            accent: '#0d9488',
+            iconKey: 'finance',
+            collapsed: false,
+            links: [
+              { id: 'f1', label: 'Personal Finance Dashboard', url: 'finance_dashboard.html', desc: 'Interactive Monthly/Yearly (×12) budget & sub-branch tree', icon: '💰', color: '#0d9488' },
+              { id: 'f2', label: 'Short / Long-Term Investments', url: 'finance/investments.html', desc: 'SIP allocation, FD/liquid funds & compounding targets', icon: '📈', color: '#0f766e' },
+              { id: 'f3', label: 'EMI & Tax Calculator', url: 'finance/emi-tax-calculator.html', desc: 'Loan prepayment planner & New Tax Regime estimator', icon: '🧮', color: '#14b8a6' },
+              { id: 'f4', label: 'Stock Watchlist', url: 'finance/stock-watchlist.html', desc: 'Track key equity picks, entry levels & dividend notes', icon: '📊', color: '#0d9488' }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.pillars)) return parsed;
+        }
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    let state = loadState();
+    let searchQuery = '';
+    let activePillarId = null;
+    let fileHandle = null;
+    let linkModalCtx = { pillarId: null, linkId: null };
+    let confirmCallback = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function resolveUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '#';
+      if (/^(https?:|mailto:|file:|#)/i.test(trimmed)) return trimmed;
+      const base = String(state.githubBaseUrl || '').trim();
+      if (!base) return trimmed;
+      const normalizedBase = base.endsWith('/') ? base : base + '/';
+      const normalizedPath = trimmed.replace(/^\/+/, '');
+      return normalizedBase + normalizedPath;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('liveClock').textContent = `${dateStr} • ${timeStr}`;
+    }
+
+    function renderQuickNav() {
+      const nav = document.getElementById('quickNavBar');
+      nav.innerHTML = state.pillars.map(p => {
+        const isActive = activePillarId === p.id;
+        return `
+          <button type="button" class="nav-pill ${isActive ? 'active' : ''}" data-jump="${escapeHtml(p.id)}" style="--pill-color:${escapeHtml(p.accent)};">
+            <span class="pill-dot"></span>
+            <span>${escapeHtml(p.title)}</span>
+            <span class="pill-count">${p.links.length}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPillars() {
+      const container = document.getElementById('pillarsContainer');
+      const totalLinks = state.pillars.reduce((acc, p) => acc + p.links.length, 0);
+      document.getElementById('profileNameLabel').textContent = state.profileName || 'Rakesh Sahu';
+      document.getElementById('hubStats').textContent = `${state.pillars.length} Pillars • ${totalLinks} Links`;
+      renderQuickNav();
+
+      const q = searchQuery.trim().toLowerCase();
+
+      container.innerHTML = state.pillars.map(pillar => {
+        const filteredLinks = q
+          ? pillar.links.filter(l =>
+              (l.label || '').toLowerCase().includes(q) ||
+              (l.desc || '').toLowerCase().includes(q) ||
+              (l.url || '').toLowerCase().includes(q) ||
+              (pillar.title || '').toLowerCase().includes(q)
+            )
+          : pillar.links;
+
+        if (q && filteredLinks.length === 0) return '';
+
+        const isCollapsed = q ? false : !!pillar.collapsed;
+        const iconSvg = PILLAR_ICONS[pillar.iconKey] || PILLAR_ICONS.custom;
+
+        const rowsHtml = filteredLinks.length
+          ? filteredLinks.map(link => {
+              const targetHref = resolveUrl(link.url);
+              const accent = link.color || pillar.accent;
+              return `
+                <tr style="--row-accent:${escapeHtml(accent)};">
+                  <td style="width:26%;">
+                    <a class="tbl-link-anchor" href="${escapeHtml(targetHref)}" target="_blank" rel="noopener noreferrer">
+                      <span class="link-icon-badge">${escapeHtml(link.icon || '🔗')}</span>
+                      <span>${escapeHtml(link.label)}</span>
+                    </a>
+                  </td>
+                  <td style="width:28%;" class="tbl-desc">${escapeHtml(link.desc || 'Click to open resource in a new tab')}</td>
+                  <td style="width:24%;">
+                    <a class="tbl-url-link" href="${escapeHtml(targetHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(targetHref)}">${escapeHtml(link.url)}</a>
+                  </td>
+                  <td style="width:22%; text-align:right;">
+                    <div class="tbl-actions">
+                      <button type="button" class="tbl-btn edit" title="Edit Button Label &amp; URL" data-action="edit-link" data-pillar="${escapeHtml(pillar.id)}" data-link="${escapeHtml(link.id)}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Edit URL
+                      </button>
+                      <button type="button" class="tbl-btn copy" title="Copy URL" data-action="copy-link" data-url="${escapeHtml(targetHref)}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        Copy
+                      </button>
+                      <button type="button" class="tbl-btn del" title="Delete Button" data-action="delete-link" data-pillar="${escapeHtml(pillar.id)}" data-link="${escapeHtml(link.id)}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')
+          : `<tr><td colspan="4" class="empty-pillar-msg">No buttons yet in <strong>${escapeHtml(pillar.title)}</strong>. Click <strong>+ Add Button</strong> above to add your first HTML link.</td></tr>`;
+
+        return `
+          <section id="${escapeHtml(pillar.id)}" class="glass pillar-card ${isCollapsed ? 'collapsed' : ''}" style="--accent:${escapeHtml(pillar.accent)};">
+            <div class="pillar-header" data-toggle-pillar="${escapeHtml(pillar.id)}">
+              <div class="pillar-title-group">
+                <div class="pillar-logo">${iconSvg}</div>
+                <div class="pillar-text-wrap">
+                  <div class="pillar-name">
+                    <span>${escapeHtml(pillar.title)}</span>
+                    <span class="pillar-count-badge">${filteredLinks.length} ${filteredLinks.length === 1 ? 'link' : 'links'}</span>
+                  </div>
+                  <div class="pillar-subtitle">${escapeHtml(pillar.subtitle || '')}</div>
+                </div>
+              </div>
+
+              <div class="pillar-actions">
+                <button type="button" class="btn-pillar-add" data-action="add-link" data-pillar="${escapeHtml(pillar.id)}">
+                  + Add Button
+                </button>
+                <div class="pillar-actions-right">
+                  <button type="button" class="btn-toggle-collapse" title="${isCollapsed ? 'Expand pillar' : 'Minimize upward'}" data-action="toggle-collapse" data-pillar="${escapeHtml(pillar.id)}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                    <span>${isCollapsed ? 'Expand' : 'Minimize'}</span>
+                  </button>
+                  <button type="button" class="icon-action-btn del" title="Delete entire pillar" data-action="delete-pillar" data-pillar="${escapeHtml(pillar.id)}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pillar-body-wrap">
+              <div class="pillar-body-inner">
+                <div class="table-scroll">
+                  <table class="links-table">
+                    <thead>
+                      <tr>
+                        <th>Button / Page</th>
+                        <th>Description</th>
+                        <th>URL / HTML Path</th>
+                        <th style="text-align:right;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('') || `<div class="glass" style="width:100%; padding:36px; border-radius:20px; text-align:center; color:#475569;">No buttons matched "<strong>${escapeHtml(searchQuery)}</strong>". Try clearing the search box.</div>`;
+    }
+
+    /* ================= EXPORT / IMPORT JSON ================= */
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported data.json backup!');
+    }
+
+    async function exportJson() {
+      const payload = JSON.stringify(state, null, 2);
+      if ('showSaveFilePicker' in window) {
+        try {
+          if (!fileHandle) {
+            fileHandle = await window.showSaveFilePicker({
+              suggestedName: 'data.json',
+              types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+            });
+          }
+          const writable = await fileHandle.createWritable();
+          await writable.write(payload);
+          await writable.close();
+          showToast(`Saved directly to ${fileHandle.name}`);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      downloadJson();
+    }
+
+    async function importJson() {
+      if ('showOpenFilePicker' in window) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+          });
+          fileHandle = handle;
+          const file = await handle.getFile();
+          applyImportedJson(await file.text(), handle.name);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      document.getElementById('fallbackImportInput').click();
+    }
+
+    function applyImportedJson(text, fileName) {
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed && Array.isArray(parsed.pillars)) {
+          state = parsed;
+          document.getElementById('githubBaseUrlInput').value = state.githubBaseUrl || '';
+          saveState();
+          renderPillars();
+          showToast(`Loaded ${state.pillars.length} pillars from ${fileName}`);
+        } else {
+          showToast('Invalid hub JSON format.');
+        }
+      } catch {
+        showToast('Could not read JSON file.');
+      }
+    }
+
+    function showConfirm(title, message, onYes) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onYes;
+      openModal('confirmModal');
+    }
+
+    /* ================= INIT & EVENTS ================= */
+    window.onload = function () {
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      const ghInput = document.getElementById('githubBaseUrlInput');
+      ghInput.value = state.githubBaseUrl || '';
+      renderPillars();
+
+      // Search & GitHub Base URL
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderPillars();
+      });
+
+      ghInput.addEventListener('input', e => {
+        state.githubBaseUrl = e.target.value.trim();
+        saveState();
+        renderPillars();
+      });
+
+      // Collapse / Expand All
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        state.pillars.forEach(p => { p.collapsed = true; });
+        saveState();
+        renderPillars();
+        showToast('All pillars minimized.');
+      });
+
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        state.pillars.forEach(p => { p.collapsed = false; });
+        saveState();
+        renderPillars();
+        showToast('All pillars expanded.');
+      });
+
+      // Reset Defaults
+      document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+        showConfirm(
+          'Reset Hub to Defaults?',
+          'This restores all 7 default category pillars and starter buttons for Rakesh Sahu.',
+          () => {
+            state = getDefaultState();
+            ghInput.value = '';
+            searchQuery = '';
+            document.getElementById('globalSearchInput').value = '';
+            saveState();
+            renderPillars();
+            showToast('Hub reset to default pillars.');
+          }
+        );
+      });
+
+      // Export / Import / Guide / Profile / Add Category
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+      document.getElementById('importJsonBtn').addEventListener('click', importJson);
+      document.getElementById('fallbackImportInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyImportedJson(reader.result, file.name);
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('githubGuideBtn').addEventListener('click', () => openModal('guideModal'));
+
+      document.getElementById('editProfileBtn').addEventListener('click', () => {
+        document.getElementById('pmName').value = state.profileName || '';
+        openModal('profileModal');
+      });
+
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        const val = document.getElementById('pmName').value.trim();
+        state.profileName = val || 'Rakesh Sahu';
+        saveState();
+        renderPillars();
+        closeModal('profileModal');
+        showToast('Profile name updated.');
+      });
+
+      document.getElementById('addCategoryBtn').addEventListener('click', () => {
+        document.getElementById('cmTitle').value = '';
+        document.getElementById('cmSubtitle').value = '';
+        document.getElementById('cmColor').value = '#2563eb';
+        openModal('catModal');
+      });
+
+      document.getElementById('saveCatBtn').addEventListener('click', () => {
+        const title = document.getElementById('cmTitle').value.trim();
+        if (!title) return showToast('Please enter a pillar name.');
+        state.pillars.push({
+          id: 'pillar_' + Date.now(),
+          title,
+          subtitle: document.getElementById('cmSubtitle').value.trim() || 'Custom linked HTML resources',
+          accent: document.getElementById('cmColor').value || '#2563eb',
+          iconKey: 'custom',
+          collapsed: false,
+          links: []
+        });
+        saveState();
+        renderPillars();
+        closeModal('catModal');
+        showToast(`Created "${title}" pillar.`);
+      });
+
+      // Save Link Button (Add or Edit)
+      document.getElementById('saveLinkBtn').addEventListener('click', () => {
+        const label = document.getElementById('lmLabel').value.trim();
+        const url = document.getElementById('lmUrl').value.trim();
+        if (!label || !url) return showToast('Label and URL/path are required.');
+        const pillar = state.pillars.find(p => p.id === linkModalCtx.pillarId);
+        if (!pillar) return;
+
+        const payload = {
+          label,
+          url,
+          desc: document.getElementById('lmDesc').value.trim(),
+          icon: document.getElementById('lmIcon').value.trim() || '🔗',
+          color: document.getElementById('lmColor').value || pillar.accent
+        };
+
+        if (linkModalCtx.linkId) {
+          const existing = pillar.links.find(l => l.id === linkModalCtx.linkId);
+          if (existing) Object.assign(existing, payload);
+          showToast('Button updated.');
+        } else {
+          pillar.links.push({ id: 'lnk_' + Date.now(), ...payload });
+          pillar.collapsed = false;
+          showToast(`Added "${label}" to ${pillar.title}.`);
+        }
+
+        saveState();
+        renderPillars();
+        closeModal('linkModal');
+      });
+
+      // Quick-Jump Navigation
+      document.getElementById('quickNavBar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        const id = btn.dataset.jump;
+        activePillarId = id;
+        const pillar = state.pillars.find(p => p.id === id);
+        if (pillar && pillar.collapsed) {
+          pillar.collapsed = false;
+          saveState();
+        }
+        renderPillars();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Pillar Card Delegated Clicks
+      document.getElementById('pillarsContainer').addEventListener('click', e => {
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const action = actionBtn.dataset.action;
+          const pillarId = actionBtn.dataset.pillar;
+          const linkId = actionBtn.dataset.link;
+          const pillar = state.pillars.find(p => p.id === pillarId);
+          if (!pillar) return;
+
+          if (action === 'toggle-collapse') {
+            pillar.collapsed = !pillar.collapsed;
+            saveState();
+            renderPillars();
+          } else if (action === 'copy-link') {
+            const urlToCopy = actionBtn.dataset.url || '';
+            const temp = document.createElement('textarea');
+            temp.value = urlToCopy;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand('copy');
+              showToast('Copied URL to clipboard!');
+            } catch {
+              showToast('Could not copy URL.');
+            }
+            document.body.removeChild(temp);
+          } else if (action === 'add-link') {
+            linkModalCtx = { pillarId, linkId: null };
+            document.getElementById('linkModalTitle').textContent = `Add Button — ${pillar.title}`;
+            document.getElementById('lmLabel').value = '';
+            document.getElementById('lmUrl').value = '';
+            document.getElementById('lmDesc').value = '';
+            document.getElementById('lmIcon').value = '🔗';
+            document.getElementById('lmColor').value = pillar.accent;
+            openModal('linkModal');
+          } else if (action === 'edit-link') {
+            const link = pillar.links.find(l => l.id === linkId);
+            if (!link) return;
+            linkModalCtx = { pillarId, linkId };
+            document.getElementById('linkModalTitle').textContent = `Edit Button — ${pillar.title}`;
+            document.getElementById('lmLabel').value = link.label || '';
+            document.getElementById('lmUrl').value = link.url || '';
+            document.getElementById('lmDesc').value = link.desc || '';
+            document.getElementById('lmIcon').value = link.icon || '🔗';
+            document.getElementById('lmColor').value = link.color || pillar.accent;
+            openModal('linkModal');
+          } else if (action === 'delete-link') {
+            const link = pillar.links.find(l => l.id === linkId);
+            showConfirm(
+              'Delete Button?',
+              `Remove "${link ? link.label : 'this button'}" from ${pillar.title}?`,
+              () => {
+                pillar.links = pillar.links.filter(l => l.id !== linkId);
+                saveState();
+                renderPillars();
+                showToast('Button removed.');
+              }
+            );
+          } else if (action === 'delete-pillar') {
+            showConfirm(
+              'Delete Category Pillar?',
+              `Remove "${pillar.title}" and all ${pillar.links.length} buttons inside it?`,
+              () => {
+                state.pillars = state.pillars.filter(p => p.id !== pillarId);
+                saveState();
+                renderPillars();
+                showToast('Pillar deleted.');
+              }
+            );
+          }
+          return;
+        }
+
+        // Clicking anywhere on pillar header toggles collapse/expand
+        const header = e.target.closest('[data-toggle-pillar]');
+        if (header) {
+          const pillar = state.pillars.find(p => p.id === header.dataset.togglePillar);
+          if (pillar) {
+            pillar.collapsed = !pillar.collapsed;
+            saveState();
+            renderPillars();
+          }
+        }
+      });
+
+      // Modal Close Buttons & Backdrop Click
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', e => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Color Swatch Quick Picks
+      document.querySelectorAll('.color-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const target = document.getElementById(sw.dataset.target);
+          if (target) target.value = sw.dataset.color;
+        });
+      });
+
+      // Confirm Modal Action
+      document.getElementById('confirmYesBtn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null;
+        closeModal('confirmModal');
+      });
+    };
+  </script>
+</body>
+</html>
