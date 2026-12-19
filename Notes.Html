@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Microsoft Intune &amp; Windows Autopilot — Open A4 3D Classbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ms-blue:#0f6cbd;
+  --ms-blue-dark:#0c4d8a;
+  --ms-sky:#e6f1fb;
+  --ms-accent:#0078d4;
+  --desk-a:#f4f8fc;
+  --desk-b:#ddeaf7;
+  --paper:#fffdf8;
+  --rule:#c7dcf2;
+  --margin:#e39498;
+  --ink:#16315e;
+  --ink-body:#1b3868;
+  --ink-muted:#475569;
+  --red:#b91c1c;
+  --teal:#0f766e;
+  --amber:#b45309;
+  --hl:#fef08a;
+  --bar:#ffffffed;
+  --border:#cfdeee;
+  --font-hand:'Patrick Hand','Kalam','Segoe Print','Bradley Hand',cursive,sans-serif;
+  --hand-size:19.5px;
+  --font-ui:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --font-mono:'Cascadia Code',Consolas,'Courier New',monospace;
+  --cover-a:#0f4c81;
+  --cover-b:#0f6cbd;
+  --cover-tint:#e6f2fc;
+}
+body.book-ap{
+  --ms-blue:#038387;
+  --ms-blue-dark:#025c5f;
+  --ms-sky:#e2f4f4;
+  --ms-accent:#008272;
+  --desk-a:#f2faf9;
+  --desk-b:#d8efef;
+  --border:#c4e2e2;
+  --cover-a:#025c5f;
+  --cover-b:#038387;
+  --cover-tint:#e1f5f4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100%;
+  font-family:var(--font-ui);
+  color:var(--ink);
+  background-color:var(--desk-a);
+  /* Subtle Microsoft Intune Fluent Cloud Light Wallpaper */
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(15,108,189,.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(0,164,239,.12) 0%, transparent 40%),
+    radial-gradient(circle at 82% 12%, rgba(127,186,0,.07) 0%, transparent 32%),
+    radial-gradient(circle at 15% 88%, rgba(242,80,34,.05) 0%, transparent 30%),
+    linear-gradient(135deg, var(--desk-a) 0%, var(--desk-b) 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body.book-ap{
+  background-image:
+    radial-gradient(circle at 10% 18%, rgba(3,131,135,.15) 0%, transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(0,183,195,.12) 0%, transparent 42%),
+    linear-gradient(135deg, var(--desk-a) 0%, var(--desk-b) 100%);
+}
+/* Microsoft 4-Color Top Accent Strip */
+.ms-strip{
+  height:3.5px;width:100%;
+  background:linear-gradient(90deg,#f25022 0 25%,#7fba00 25% 50%,#00a4ef 50% 75%,#ffb900 75% 100%);
+}
+/* Slim Top Navigation Bar */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 16px;background:var(--bar);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);box-shadow:0 3px 12px rgba(15,44,89,.07);
+}
+.tb-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ms-logo{display:inline-grid;grid-template-columns:1fr 1fr;gap:1.5px;width:14px;height:14px;vertical-align:middle;margin-right:4px}
+.ms-logo i:nth-child(1){background:#f25022}.ms-logo i:nth-child(2){background:#7fba00}
+.ms-logo i:nth-child(3){background:#00a4ef}.ms-logo i:nth-child(4){background:#ffb900}
+.book-switch{
+  display:inline-flex;background:#eef3f9;border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px;
+}
+.bk-btn{
+  border:none;background:transparent;padding:5px 10px;border-radius:6px;
+  font-size:12px;font-weight:700;cursor:pointer;color:#334155;transition:.16s;
+  display:flex;align-items:center;gap:4px;
+}
+.bk-btn:hover{color:#0f2c59}
+.bk-btn.active{background:#0f6cbd;color:#fff;box-shadow:0 2px 6px rgba(15,108,189,.28)}
+.bk-btn.ap.active{background:#038387;box-shadow:0 2px 6px rgba(3,131,135,.28)}
+.tb-btn{
+  border:1px solid var(--border);background:#fff;color:#1e293b;
+  padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:.15s;font-family:var(--font-ui);
+}
+.tb-btn:hover{background:var(--ms-sky);border-color:var(--ms-blue);color:var(--ms-blue-dark)}
+.tb-btn.active{background:var(--ms-blue);color:#fff;border-color:var(--ms-blue)}
+.tb-btn.qa-btn{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.tb-btn.qa-btn:hover,.tb-btn.qa-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+.tb-sel{
+  border:1px solid var(--border);background:#fff;color:#1e293b;
+  padding:4.5px 6px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.jump{display:flex;align-items:center;gap:4px;font-size:12px;color:#334155}
+.jump input{width:50px;padding:4px 5px;border:1px solid var(--border);border-radius:6px;text-align:center;font-size:12px}
+.clock{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;color:#1e3a5f;
+  background:#f1f5f9;border:1px solid var(--border);padding:4px 9px;border-radius:7px;white-space:nowrap;
+}
+
+/* Open A4 Book Stage — Zero sidebars */
+.stage{
+  min-height:calc(100vh - 58px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:18px 14px 36px;perspective:2600px;
+}
+
+/* Subtle Intune Cloud Watermark in stage corner */
+.stage-wm{
+  position:fixed;right:20px;bottom:14px;pointer-events:none;z-index:0;
+  font-size:11px;font-weight:700;letter-spacing:.6px;color:rgba(15,108,189,.35);
+  display:flex;align-items:center;gap:6px;
+}
+body.book-ap .stage-wm{color:rgba(3,131,135,.35)}
+
+/* Closed Cover Book Wrapper */
+.cover-wrap{
+  position:relative;z-index:2;
+  width:min(760px,95vw);min-height:min(860px,calc(100vh - 96px));
+  border-radius:8px 18px 18px 8px;
+  box-shadow:
+    4px 0 0 #dce5ef,8px 3px 0 #ced9e6,12px 6px 0 #f4f7fb,
+    16px 9px 0 #becad8,0 26px 56px rgba(15,44,89,.24);
+  overflow:hidden;
+  transition:transform .45s ease;
+}
+
+/* Open Two-Page A4 Spread Wrapper */
+.spread-wrap{
+  position:relative;z-index:2;
+  width:min(1480px,97vw);
+  /* Tall A4 scrolling comfort! */
+  height:max(780px,calc(100vh - 98px));
+  display:grid;grid-template-columns:1fr 1fr;
+  transform-style:preserve-3d;
+  border-radius:10px;
+  box-shadow:
+    -5px 3px 0 #e6e0d4,-10px 6px 0 #d9d1c2,
+    5px 3px 0 #e6e0d4,10px 6px 0 #d9d1c2,
+    0 24px 52px rgba(15,44,89,.22);
+  background:#d4cdc0;
+  padding:4px;gap:0;
+}
+.page-slot{
+  position:relative;height:100%;overflow:hidden;background:var(--paper);
+}
+.left-slot{border-radius:8px 2px 2px 8px;border-right:1px solid #cbbda7}
+.right-slot{border-radius:2px 8px 8px 2px;border-left:1px solid #cbbda7}
+
+/* Subtle gutter shadow near center spine */
+.left-slot::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;z-index:5;
+  background:linear-gradient(90deg,transparent,rgba(15,23,42,.11));
+}
+.right-slot::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:28px;pointer-events:none;z-index:5;
+  background:linear-gradient(270deg,transparent,rgba(15,23,42,.11));
+}
+
+/* Center Double-Wire Metal Spiral Binding */
+.spine-spiral{
+  position:absolute;left:50%;top:14px;bottom:14px;width:44px;transform:translateX(-50%);
+  z-index:35;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+}
+.s-ring{
+  position:relative;width:44px;height:13px;
+}
+.s-ring::before{
+  content:'';position:absolute;left:2px;right:2px;top:3px;height:7px;border-radius:99px;
+  border:2.6px solid #7f8ea3;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(100,116,139,.4));
+  box-shadow:0 2px 4px rgba(0,0,0,.28);
+}
+.s-ring::after{
+  content:'';position:absolute;left:0;top:1px;width:9px;height:9px;border-radius:50%;
+  background:#bfc9d4;box-shadow:inset 1px 1px 2px rgba(0,0,0,.4),35px 0 0 #bfc9d4,35px 0 0 0 #bfc9d4;
+}
+
+/* 3D Flipping Leaves anchored at Center Spine */
+.flip-leaf{
+  position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);z-index:45;
+  display:none;pointer-events:none;transform-style:preserve-3d;
+}
+.flip-leaf.fwd{
+  left:50%;transform-origin:left center;border-radius:2px 8px 8px 2px;
+  display:block;animation:leafFwd .68s cubic-bezier(.42,.08,.22,1) forwards;
+}
+.flip-leaf.bwd{
+  left:4px;transform-origin:right center;border-radius:8px 2px 2px 8px;
+  display:block;animation:leafBwd .68s cubic-bezier(.42,.08,.22,1) forwards;
+}
+.flip-face{
+  position:absolute;inset:0;overflow:hidden;background:var(--paper);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:inset 0 0 28px rgba(15,23,42,.08);
+}
+.flip-leaf.fwd .flip-front{border-radius:2px 8px 8px 2px}
+.flip-leaf.fwd .flip-back{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.flip-leaf.bwd .flip-front{border-radius:8px 2px 2px 8px}
+.flip-leaf.bwd .flip-back{transform:rotateY(180deg);border-radius:2px 8px 8px 2px}
+@keyframes leafFwd{
+  0%{transform:rotateY(0deg);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+  48%{transform:rotateY(-90deg) scale(1.015);box-shadow:-22px 12px 38px rgba(0,0,0,.28)}
+  100%{transform:rotateY(-180deg);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+}
+@keyframes leafBwd{
+  0%{transform:rotateY(0deg);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+  48%{transform:rotateY(90deg) scale(1.015);box-shadow:22px 12px 38px rgba(0,0,0,.28)}
+  100%{transform:rotateY(180deg);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+}
+
+/* Classic Ruled A4 Classbook Sheet */
+.sheet{
+  position:relative;height:100%;display:flex;flex-direction:column;
+  background:
+    linear-gradient(90deg,transparent 0 46px,var(--margin) 46px 48px,transparent 48px 51px,rgba(227,148,152,.5) 51px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px),
+    var(--paper);
+}
+.sheet.target-glow{animation:glowPage 1.4s ease}
+@keyframes glowPage{0%{box-shadow:inset 0 0 0 4px #facc15}100%{box-shadow:inset 0 0 0 0 transparent}}
+
+.sheet-head{
+  flex:0 0 auto;min-height:74px;padding:12px 26px 9px 62px;
+  border-bottom:2.2px solid var(--margin);
+  background:linear-gradient(180deg,rgba(230,241,251,.55) 0%,rgba(255,253,248,.96) 100%);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+body.book-ap .sheet-head{
+  background:linear-gradient(180deg,rgba(225,245,244,.65) 0%,rgba(255,253,248,.96) 100%);
+}
+.mod-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--font-ui);font-size:10px;font-weight:800;letter-spacing:.6px;
+  text-transform:uppercase;color:#fff;background:var(--ms-blue);
+  padding:2.5px 8px;border-radius:4px;margin-bottom:3px;
+}
+.pg-title{
+  font-family:var(--font-hand);font-size:25px;font-weight:700;line-height:1.15;color:#0b2c59;
+}
+body.book-ap .pg-title{color:#054648}
+.meta-box{
+  border:1.5px solid #bfd3ea;border-radius:6px;background:#fff;
+  padding:4px 9px;font-size:10.5px;line-height:1.4;color:#334155;font-family:var(--font-mono);
+}
+.meta-box b{color:#0f172a}
+
+.sheet-body{
+  flex:1 1 auto;overflow-y:auto;padding:14px 26px 52px 64px;
+  font-family:var(--font-hand);font-size:var(--hand-size);line-height:1.58;color:var(--ink-body);
+  scrollbar-width:thin;scrollbar-color:#b8cde5 transparent;
+}
+.sheet-body::-webkit-scrollbar{width:7px}
+.sheet-body::-webkit-scrollbar-thumb{background:#b8cde5;border-radius:6px}
+.sheet-body p{margin:6px 0}
+
+.sheet-foot{
+  flex:0 0 38px;padding:0 24px 0 62px;border-top:1px dashed #c4d5e8;
+  background:rgba(255,253,248,.97);
+  display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#475569;
+}
+.pgno{
+  font-family:var(--font-mono);font-weight:700;color:#0b2c59;
+  background:var(--ms-sky);border:1px solid #b3d0ef;padding:2px 10px;border-radius:99px;font-size:11.5px;
+}
+
+/* Corner Curl Flip Triggers */
+.corner{position:absolute;bottom:0;width:46px;height:46px;z-index:25;cursor:pointer;transition:.16s}
+.corner-r{right:0;border-radius:0 0 8px 0;background:linear-gradient(135deg,transparent 50%,rgba(148,163,184,.4) 50%,rgba(241,245,249,.95) 68%,#fffdf8 100%)}
+.corner-r:hover{width:56px;height:56px}
+.corner-l{left:0;border-radius:0 0 0 8px;background:linear-gradient(225deg,transparent 50%,rgba(148,163,184,.4) 50%,rgba(241,245,249,.95) 68%,#fffdf8 100%)}
+.corner-l:hover{width:56px;height:56px}
+
+/* Front Cover Design (Microsoft Branded!) */
+.cover{
+  height:100%;min-height:760px;padding:34px 40px 30px 64px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  background:
+    linear-gradient(90deg,var(--cover-a) 0 26px,var(--cover-b) 26px 34px,transparent 34px),
+    radial-gradient(circle at 90% 15%,rgba(0,164,239,.18) 0%,transparent 48%),
+    linear-gradient(150deg,var(--cover-tint) 0%,#f9fbfe 52%,#fff5e8 100%);
+}
+.cover::after{
+  content:attr(data-wm);position:absolute;right:-18px;bottom:54px;
+  font-size:108px;font-weight:900;color:rgba(15,108,189,.06);transform:rotate(-10deg);pointer-events:none;
+}
+body.book-ap .cover::after{color:rgba(3,131,135,.07)}
+.cov-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px;color:#334155}
+.cov-pill{background:#fff;border:1.5px solid #bdd4ec;padding:4px 12px;border-radius:99px;font-weight:700;color:var(--cover-a)}
+.cov-card{
+  margin:auto 0;background:#fffdf9;border:2.5px solid var(--cover-a);border-radius:14px;
+  padding:30px 30px;box-shadow:8px 8px 0 rgba(15,76,129,.12);max-width:600px;
+}
+.cov-kicker{font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#c2410c;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cov-title{font-family:var(--font-hand);font-size:48px;line-height:1.05;color:#0b2c59;font-weight:700;margin-bottom:4px}
+body.book-ap .cov-title{color:#02494b}
+.cov-sub{font-family:var(--font-hand);font-size:27px;color:var(--ms-blue);margin-bottom:14px}
+.cov-rule{border:0;border-top:2px dashed #c4d7ec;margin:14px 0}
+.cov-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:13px;color:#1e3a5f}
+.cov-grid div{background:#f3f8fd;border:1px solid #d1e2f4;padding:7px 10px;border-radius:7px}
+body.book-ap .cov-grid div{background:#eef9f8;border-color:#bfe3e1;color:#054648}
+.cov-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn-open{
+  background:var(--ms-blue);color:#fff;border:none;padding:11px 20px;border-radius:9px;
+  font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 5px 14px rgba(15,108,189,.28);
+}
+.btn-open:hover{filter:brightness(.93)}
+.btn-alt{
+  background:#fff;border:1.5px solid #bfd4ec;color:#0f2c59;padding:10px 15px;border-radius:9px;
+  font-size:13px;font-weight:700;cursor:pointer;
+}
+.btn-alt:hover{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.cov-foot{font-family:var(--font-mono);font-size:11.5px;color:#334155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+
+/* Teacher-Style Handwritten Lesson Components */
+.story{
+  margin:6px 0 9px;padding:8px 13px;border-radius:8px;
+  background:linear-gradient(135deg,#fff9db 0%,#fffdf0 100%);
+  border:1.5px solid #f0d878;border-left:5px solid #d97706;color:#5c3a06;
+}
+.story b.lbl{display:inline-block;font-family:var(--font-ui);font-size:11px;font-weight:800;text-transform:uppercase;color:#92400e;letter-spacing:.5px;margin-bottom:2px}
+.path{
+  display:inline-block;margin:4px 0 8px;padding:4px 10px;border-radius:6px;
+  background:#ffedd5;border:1px solid #fdba74;color:#7c2d12;
+  font-family:var(--font-mono);font-size:11.8px;font-weight:600;line-height:1.4;
+}
+.say{
+  margin:8px 0;padding:8px 12px;border-radius:8px;
+  background:#eefbf3;border:1.5px solid #86efac;border-left:5px solid #059669;color:#064e3b;
+}
+.say .sl{font-family:var(--font-ui);font-size:11px;font-weight:800;text-transform:uppercase;color:#047857;letter-spacing:.4px;margin-bottom:2px}
+.box{
+  margin:7px 0;padding:8px 12px;border-radius:8px;
+  background:rgba(219,234,254,.55);border-left:4.5px solid var(--ms-blue);
+}
+body.book-ap .box{background:rgba(204,242,240,.5)}
+.box .bt{font-weight:700;color:#0c3c72;font-size:1.03em;margin-bottom:3px;text-decoration:underline;text-decoration-color:#93c5fd}
+.box ul,.nl{margin:4px 0 6px 20px}
+.box li,.nl li{margin:4px 0}
+.nl li b{color:#0b2c59}
+.warn{
+  margin:7px 0;padding:7px 11px;border-radius:7px;
+  background:#fef2f2;border:1.5px solid #fca5a5;border-left:5px solid var(--red);color:#7f1d1d;
+}
+.tip{
+  margin:7px 0;padding:7px 11px;border-radius:7px;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;border-left:5px solid #0284c7;color:#0c4a6e;
+}
+.cmd{
+  margin:7px 0;padding:8px 11px;border-radius:7px;
+  background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;
+  font-family:var(--font-mono);font-size:11.6px;line-height:1.48;
+  white-space:pre-wrap;word-break:break-word;
+}
+.nt{width:100%;border-collapse:collapse;margin:7px 0;font-family:var(--font-ui);font-size:12.6px;background:rgba(255,255,255,.88)}
+.nt th{background:#d6e9fb;color:#0b2c59;border:1px solid #8dbce8;padding:6px 8px;text-align:left;font-weight:700}
+body.book-ap .nt th{background:#cdeeee;color:#044648;border-color:#84c9c7}
+.nt td{border:1px solid #c5d6e8;padding:5.5px 8px;vertical-align:top;color:#1e293b;line-height:1.4}
+.nt tr:nth-child(even) td{background:#f7fbff}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0}
+.fs{background:#fef9c3;border:1.5px solid #eab308;color:#713f12;padding:4px 10px;border-radius:6px;font-family:var(--font-ui);font-size:12px;font-weight:700}
+.fa{color:#dc2626;font-weight:800;font-size:14px}
+
+/* Pasted Real Screenshot / Diagram Card with Masking Tape Look */
+.pic-card{
+  position:relative;margin:11px 0 12px;padding:10px 10px 8px;
+  background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;
+  box-shadow:0 4px 12px rgba(15,23,42,.1);
+}
+.pic-card::before,.pic-card::after{
+  content:'';position:absolute;top:-7px;width:48px;height:14px;
+  background:rgba(254,240,138,.78);border:1px solid rgba(202,138,4,.22);border-radius:2px;
+}
+.pic-card::before{left:14px;transform:rotate(-4deg)}
+.pic-card::after{right:14px;transform:rotate(4deg)}
+.pic-title{
+  font-family:var(--font-ui);font-size:11.5px;font-weight:800;color:#0f4c81;
+  margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.pic-title a{font-size:10.5px;color:#0078d4;text-decoration:none;font-weight:600}
+.pic-title a:hover{text-decoration:underline}
+.pic-card img{
+  display:block;width:100%;height:auto;max-height:330px;object-fit:contain;
+  border:1px solid #e2e8f0;border-radius:4px;background:#f8fafc;cursor:zoom-in;
+}
+.svg-fb{display:none;border:1px solid #dbe7f4;border-radius:4px;background:#f8fbff;padding:8px;overflow-x:auto}
+.pic-cap{
+  margin-top:6px;padding:5px 8px;border-radius:4px;background:#f8fafc;
+  font-family:var(--font-ui);font-size:11.8px;line-height:1.42;color:#334155;
+}
+
+/* Event Viewer Authentic Window Box */
+.evwin{margin:8px 0;border:1.5px solid #64748b;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.07);font-family:var(--font-ui)}
+.evbar{background:#e2e8f0;border-bottom:1px solid #cbd5e1;padding:5px 9px;font-size:10.8px;font-family:var(--font-mono);font-weight:700;color:#1e293b}
+.evt{width:100%;border-collapse:collapse;font-size:12px}
+.evt th{background:#f1f5f9;border-bottom:1px solid #cbd5e1;padding:5px 7px;text-align:left;color:#334155}
+.evt td{border-bottom:1px solid #e2e8f0;padding:5.5px 7px;vertical-align:top;color:#1e293b;line-height:1.4}
+.lvl-I{color:#1d4ed8;font-weight:800;text-align:center}
+.lvl-E{color:#b91c1c;font-weight:800;text-align:center}
+.lvl-W{color:#b45309;font-weight:800;text-align:center}
+
+/* Index Page */
+.idx-search{
+  width:100%;padding:7px 11px;margin:4px 0 9px;border:1.5px solid #8dbce8;border-radius:7px;
+  font-family:var(--font-ui);font-size:13px;background:#fff;outline:none;
+}
+.idx-sec{font-family:var(--font-ui);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#c2410c;margin:9px 0 3px;padding-bottom:2px;border-bottom:1px solid #fed7aa}
+.idx-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  padding:4px 7px;border-radius:5px;cursor:pointer;font-family:var(--font-ui);
+  font-size:12.6px;color:#0f3e78;border-bottom:1px dotted #cbd5e1;transition:.12s;
+}
+.idx-row:hover{background:#dbeafe;color:#0b2c59}
+.idx-dots{flex:1;border-bottom:1px dotted #cbd5e1;margin:0 4px}
+.idx-pg{font-family:var(--font-mono);font-weight:700;font-size:11.5px;color:#b91c1c;white-space:nowrap}
+
+/* Interview Q&A Card */
+.qac{
+  margin:9px 0;padding:10px 13px;border-radius:8px;
+  background:rgba(255,255,255,.92);border:1.5px solid #cbd5e1;border-left:5px solid var(--ms-blue);
+  font-family:var(--font-hand);font-size:calc(var(--hand-size) - 1px);line-height:1.5;
+}
+.qh{color:#0b2c59;margin-bottom:4px;font-weight:700}
+.qa{color:#1e3a5f;margin-bottom:4px}
+.qk{font-family:var(--font-ui);font-size:11.5px;color:#991b1b;background:#fef2f2;padding:3px 8px;border-radius:4px;display:inline-block;margin-top:2px}
+.bdg{font-family:var(--font-ui);font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;color:#fff;margin-right:5px;vertical-align:middle}
+.b-L1{background:#0f766e}.b-L2{background:#0f6cbd}.b-L3{background:#9a3412}
+
+/* Personal Scratchpad on Final Blank Sheet */
+.notes-pad{
+  width:100%;min-height:480px;border:none;outline:none;resize:vertical;
+  background:transparent;font-family:var(--font-hand);font-size:var(--hand-size);
+  line-height:32px;color:#1e3a8a;padding:2px 4px;
+}
+
+/* Image Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:500;background:rgba(15,23,42,.82);
+  display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:90vh;background:#fff;border-radius:8px;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* Responsive: Mobile collapses open spread to single clean page */
+@media(max-width:980px){
+  .spread-wrap{grid-template-columns:1fr;height:calc(100vh - 110px);min-height:600px;width:97vw}
+  .spine-spiral,.left-slot::after,.right-slot::before,.flip-leaf{display:none!important}
+  .page-slot.mob-hide{display:none}
+  .left-slot,.right-slot{border-radius:8px;border:none}
+  .sheet-head{padding:10px 16px 8px 54px}
+  .sheet-body{padding:12px 16px 46px 56px;font-size:calc(var(--hand-size) - 1.5px)}
+  .sheet-foot{padding:0 14px 0 54px}
+  .cov-title{font-size:36px}
+  .cov-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="ms-strip"></div>
+
+<header class="topbar">
+  <div class="tb-group">
+    <div class="book-switch" title="Switch between Intune Master Copy and Autopilot Separate Copy">
+      <button class="bk-btn active" id="bkIntune" onclick="switchBook('intune')">
+        <span class="ms-logo"><i></i><i></i><i></i><i></i></span> Intune Copy
+      </button>
+      <button class="bk-btn ap" id="bkAp" onclick="switchBook('ap')">
+        &#9992; Autopilot Copy
+      </button>
+    </div>
+    <button class="tb-btn" id="btnCover" onclick="goPage(1)">Cover</button>
+    <button class="tb-btn" id="btnIndex" onclick="openIndex()">Index</button>
+    <button class="tb-btn qa-btn" id="btnQA" onclick="openQA()">Interview Q&amp;A</button>
+    <div class="jump">
+      <span>Pg</span>
+      <input type="number" id="jumpIn" min="1" placeholder="1" onkeydown="if(event.key==='Enter')jumpTo()">
+      <button class="tb-btn" onclick="jumpTo()">Go</button>
+    </div>
+  </div>
+  <div class="tb-group">
+    <select class="tb-sel" id="penSel" onchange="changePen(this.value)" title="Handwriting Pen Style">
+      <option value="patrick">Pen: Neat Hand</option>
+      <option value="kalam">Pen: Ballpoint</option>
+      <option value="caveat">Pen: Cursive</option>
+    </select>
+    <button class="tb-btn" onclick="prevSpread()">&larr; Prev</button>
+    <span class="pgno" id="topPg">Cover</span>
+    <button class="tb-btn" onclick="nextSpread()">Next &rarr;</button>
+    <span class="clock" id="liveClock">Loading...</span>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div id="coverWrap" class="cover-wrap"></div>
+
+  <div id="spreadWrap" class="spread-wrap" style="display:none">
+    <div class="page-slot left-slot" id="leftSlot"></div>
+    <div class="page-slot right-slot" id="rightSlot"></div>
+    <div class="spine-spiral" id="spineSpiral"></div>
+    <div class="flip-leaf" id="flipLeaf">
+      <div class="flip-face flip-front" id="flipFront"></div>
+      <div class="flip-face flip-back" id="flipBack"></div>
+    </div>
+    <div class="corner corner-l" title="Flip Back (Left Arrow)" onclick="prevSpread()"></div>
+    <div class="corner corner-r" title="Flip Forward (Right Arrow)" onclick="nextSpread()"></div>
+  </div>
+</main>
+
+<div class="stage-wm" id="stageWm">
+  <span class="ms-logo" style="opacity:.65"><i></i><i></i><i></i><i></i></span> Microsoft Intune Learner’s Classbook
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lbImg" src="" alt="Diagram zoom">
+</div>
+
+<script>
+// ========== VERIFIED OFFICIAL DIAGRAM URLS + OFFLINE SVG FALLBACKS ==========
+const IMG = {
+  arch: 'https://learn.microsoft.com/en-us/mem/intune/fundamentals/media/high-level-architecture/intunearchitecture_wh.png',
+  comg: 'https://learn.microsoft.com/en-us/intune/configmgr/comanage/media/co-management-overview.svg',
+  dash: 'https://learn.microsoft.com/en-us/intune/fundamentals/media/tutorial-admin-center-walkthrough/tutorial-walkthrough-mem-02.png',
+  awos: 'https://support.microsoft.com/en-us/accounts-billing/media/join-device-access-work-school-connect.png',
+  aplife: 'https://learn.microsoft.com/en-us/autopilot/images/image2.png',
+  apflow: 'https://cdn.sanity.io/images/0mv3wgxn/production/0f1b9cb11515e99f1ac565b83c5e62298475d225-919x807.png?w=919&auto=format',
+  esp: 'https://patchmypc.com/app/uploads/2025/05/fd53ca9b-8969-4058-aa2a-1e80222ada1d.png',
+  ev: 'https://www.anoopcnair.com/wp-content/uploads/2017/01/Windows10_MDM_Troubleshooting-2.jpg',
+  ca: 'https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/media/scenarios/ca-diagram-1.png',
+  win32: 'https://learn.microsoft.com/en-us/intune/app-management/deployment/media/apps-win32-app-management/add-win32-app.svg',
+  mam: 'https://learn.microsoft.com/en-us/intune/app-management/protection/media/overview/app-protection-policies-with-mdm.png',
+  apatch: 'https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/media/windows-autopatch-groups-high-level-architecture-diagram.png',
+  laps: 'https://learn.microsoft.com/en-us/windows-server/identity/laps/media/laps-concepts-overview/laps-concepts-overview-architecture-diagram.png',
+  bl: 'https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/media/encrypt-bitlocker-windows/select-windows-encpryption-profile.png'
+};
+
+function fbSVG(boxes, color='#0f6cbd'){
+  const w = 580, step = Math.floor((w-30)/boxes.length);
+  const rects = boxes.map((txt,i)=>{
+    const x = 14 + i*step, bw = step-18;
+    const arr = i<boxes.length-1 ? `<text x="${x+bw+4}" y="52" font-size="18" fill="${color}" font-weight="bold">&#8594;</text>` : '';
+    return `<rect x="${x}" y="22" width="${bw}" height="52" rx="8" fill="#ffffff" stroke="${color}" stroke-width="2"/><text x="${x+bw/2}" y="52" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#0f2c59">${txt}</text>${arr}`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w} 96" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="${w}" height="96" rx="6" fill="#eef6fd"/>${rects}<text x="14" y="88" font-family="Segoe UI,sans-serif" font-size="9.5" fill="#64748b">Offline diagram view — connect to internet anytime to load the original Microsoft graphic.</text></svg>`;
+}
+
+// ========== DSL HELPERS ==========
+const st = (t) => `<div class="story"><b class="lbl">&#128218; Teacher Note / Simple Analogy</b><br>${t}</div>`;
+const say = (t) => `<div class="say"><div class="sl">&#127908; How to Say This in an Interview</div>${t}</div>`;
+const pt = (t) => `<div class="path"><b>Portal Path:</b> ${t}</div>`;
+const bx = (t,a) => `<div class="box"><div class="bt">${t}</div><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const ul = (a) => `<ul class="nl">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const wn = (t) => `<div class="warn"><b>&#9888; Common Mistake:</b> ${t}</div>`;
+const tp = (t) => `<div class="tip"><b>&#9733; Learner Tip:</b> ${t}</div>`;
+const cm = (t) => `<pre class="cmd">${t}</pre>`;
+const tb = (h,r) => `<table class="nt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(z=>`<tr>${z.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const fl = (a) => `<div class="flow">${a.map((x,i)=>`<span class="fs">${x}</span>${i<a.length-1?'<span class="fa">&#10140;</span>':''}`).join('')}</div>`;
+const ev = (r) => `<div class="evwin"><div class="evbar">&#128193; Event Viewer &rsaquo; Applications and Services Logs &rsaquo; Microsoft &rsaquo; Windows &rsaquo; DeviceManagement-Enterprise-Diagnostics-Provider</div><table class="evt"><thead><tr><th>Lvl</th><th>ID</th><th>What It Means &amp; Next Action</th></tr></thead><tbody>${r.map(x=>`<tr><td class="lvl-${x[0]}">${x[0]==='E'?'&#10006;':x[0]==='W'?'&#9888;':'&#8505;'}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>`;
+const qa = (l,q,a,k) => `<div class="qac"><div class="qh"><span class="bdg b-${l}">${l}</span>Q: ${q}</div><div class="qa"><b>Spoken Answer:</b> ${a}</div>${k?`<div class="qk"><b>Key terms to include:</b> ${k}</div>`:''}</div>`;
+const im = (key, title, cap, src, fbBoxes) =>
+  `<div class="pic-card">
+    <div class="pic-title"><span>&#128247; ${title}</span>${src?`<a href="${src}" target="_blank" rel="noopener">Official Source &#8599;</a>`:''}</div>
+    <img src="${IMG[key]}" alt="${title}" loading="lazy" onclick="openLB(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="svg-fb">${fbSVG(fbBoxes, curBook==='ap'?'#038387':'#0f6cbd')}</div>
+    <div class="pic-cap">${cap}</div>
+  </div>`;
+
+// =========================================================================
+// BOOK 1: MICROSOFT INTUNE — MASTER COPY (EXACTLY 114 PAGES! Pg 98 = BitLocker!)
+// =========================================================================
+const INTUNE_PAGES = [
+// 1: Cover
+{cover:true, m:'Cover', t:'Microsoft Intune'},
+// 2: Teacher Roadmap
+{m:'Start Here', t:'Welcome! How to Learn Intune Step-by-Step', b:()=>
+  st('If you are completely brand-new to Microsoft Intune, relax! You do NOT need to memorize 100 menus at once. Learn Intune like learning how to run a school: <b>(1) Check who is allowed in</b> (Entra ID), <b>(2) Admit students</b> (Enrollment), <b>(3) Set classroom rules</b> (Profiles &amp; Apps), <b>(4) Check homework</b> (Compliance), and <b>(5) Lock the doors</b> (BitLocker &amp; Conditional Access).')+
+  bx('Your 4-Week Beginner Study Order',[
+    '<b>Week 1 (Pages 6–18):</b> Understand MDM vs MAM, Licensing, Entra ID device states, Groups, Filters &amp; RBAC.',
+    '<b>Week 2 (Pages 19–42):</b> Practice enrolling Windows BYOD &amp; Corporate PCs — and read Event Viewer IDs 4, 6, 7, 8, 10, 16, 56, 72, 75!',
+    '<b>Week 3 (Pages 43–81):</b> Push Wi-Fi/Settings Catalog, Compliance + Conditional Access, Win32 apps, MAM, and Windows Updates.',
+    '<b>Week 4 (Pages 82–114):</b> Master Security, LAPS, EPM, <b>BitLocker (Pg 98)</b>, Graph API, and speak all 30 Interview Q&amp;As out loud!'
+  ])+
+  tp('Need deep hands-on Autopilot notes? Click the green <b>&#9992; Autopilot Copy</b> tab at the very top bar — it opens your own separate 28-page spiral notebook!')+
+  say('“I approach Intune in lifecycle order: Identity first in Entra ID, then Enrollment, Configuration &amp; App delivery, Compliance with Conditional Access, Endpoint Security like BitLocker/LAPS, and finally Monitoring &amp; Automation.”')},
+// 3-5: Auto-generated Clickable Master Index
+{idx:1, m:'Index', t:'Master Index — Modules 1 to 4 (Pg 6–42)'},
+{idx:2, m:'Index', t:'Master Index — Modules 5 to 10 (Pg 43–81)'},
+{idx:3, m:'Index', t:'Master Index — Modules 11 to 14 &amp; Q&amp;A (Pg 82–114)'},
+
+// MODULE 1: FOUNDATIONS (6–11)
+{m:'Mod 1 • Foundations', t:'What is Microsoft Intune? (MDM vs MAM)', b:()=>
+  st('Imagine your company has 500 employees working from home, cafés, and offices. Old IT needed them on office VPN just to install software or reset passwords. <b>Microsoft Intune</b> moves that control to the Microsoft cloud — any laptop or phone with internet stays managed securely!')+
+  im('arch','Official Microsoft Intune Product Family Architecture','<b>Look at how the pieces connect:</b> Left = Cloud services (Autopilot, Analytics, Log Analytics). Center = Intune Service configuring devices, protecting app data, &amp; managing apps. Right = Microsoft Entra ID handling identity &amp; Conditional Access.','https://learn.microsoft.com/en-us/mem/intune/fundamentals/high-level-architecture',['Entra ID','Intune Cloud','MDM / MAM','Endpoints'])+
+  tb(['Mode','Simple Meaning','Used On'],[
+    ['<b>MDM</b> (Device Mgmt)','Company controls the whole laptop/phone (wipe, BitLocker, Wi-Fi, patches).','Corporate devices'],
+    ['<b>MAM</b> (App Mgmt)','Company controls ONLY work apps (Outlook/Teams data), NOT personal photos.','Personal BYOD phones']
+  ])+
+  say('“Microsoft Intune is Microsoft’s cloud-based endpoint management service covering both MDM for corporate-owned devices and MAM for protecting company data inside BYOD apps — all over HTTPS without needing on-prem servers.”')},
+
+{m:'Mod 1 • Foundations', t:'Intune vs SCCM (MECM) vs Co-Management', b:()=>
+  st('Think of <b>SCCM (MECM)</b> as an office intercom system — amazing inside the building, heavy cables, needs servers. <b>Intune</b> is a smartphone cloud service — works anywhere in the world! <b>Co-Management</b> lets a company run BOTH while moving slowly to the cloud.')+
+  im('comg','Official Co-Management Bridge (SCCM + Intune)','<b>Read the center arrows:</b> A Windows PC runs BOTH the ConfigMgr agent (bottom) and Intune MDM (top). Admins slide workloads one-by-one from bottom to top with zero downtime!','https://learn.microsoft.com/en-us/intune/configmgr/comanage/overview',['On-Prem AD','SCCM Agent','Co-Mgmt Sliders','Intune Cloud'])+
+  tb(['Area','SCCM / MECM','Microsoft Intune'],[
+    ['Servers Needed','Site server, SQL, DPs','None (SaaS cloud)'],
+    ['New PC Setup','PXE / Task Sequence imaging','Windows Autopilot (OOBE)'],
+    ['Remote Users','Needs CMG add-on','Direct internet HTTPS 443']
+  ])+
+  say('“Rather than a risky big-bang rip-and-replace, organizations use Co-Management to attach SCCM PCs to Intune and shift workloads gradually—starting with Compliance and Endpoint Protection before Apps and Windows Updates.”')},
+
+{m:'Mod 1 • Foundations', t:'How Intune Talks to Devices (Architecture)', b:()=>
+  st('Every Windows 10/11 PC already ships with a built-in “messenger” called the <b>OMA-DM client</b>. When Intune needs heavier jobs (like installing `.exe` apps or running PowerShell), it drops a helper tool called the <b>IME agent</b>.')+
+  fl(['Intune Admin Center','Microsoft Cloud (Graph API)','Port 443 HTTPS','OMA-DM (Settings/BitLocker)','IME Agent (Win32/Scripts)'])+
+  bx('4 Essential Network Facts (TCP 443 Only)',[
+    'No incoming firewall ports needed — devices check OUT to Intune safely.',
+    'Core endpoints include <code>enrollment.manage.microsoft.com</code>, regional <code>fef.*.manage.microsoft.com</code>, and <code>login.microsoftonline.com</code>.',
+    'If a corporate proxy performs <b>SSL Inspection</b> on Microsoft enrollment URLs, enrollment breaks with certificate errors (<code>0x80180012</code>).',
+    '<b>Rule:</b> Always confirm HTTPS 443 reachability before blaming Intune!'
+  ])+
+  tp('Practice checking connectivity: <code>Test-NetConnection enrollment.manage.microsoft.com -Port 443</code>')},
+
+{m:'Mod 1 • Foundations', t:'Supported Platforms at a Glance', b:()=>
+  st('As an Intune beginner, keep one clean table in your head showing what devices Intune manages — and the #1 device type it does NOT manage!')+
+  tb(['Platform','Best Enrollment Way','Main Controls'],[
+    ['<b>Windows 10/11</b>','Autopilot, Auto-Enroll, GPO','Settings Catalog, Win32, BitLocker, LAPS, EPM'],
+    ['<b>iOS / iPadOS</b>','ADE (ABM) / Company Portal','APNs cert, VPP apps, Supervised restrictions'],
+    ['<b>macOS</b>','ADE (ABM) / Company Portal','FileVault encryption, Shell scripts, PKG apps'],
+    ['<b>Android Enterprise</b>','Work Profile / Fully Managed / QR','Managed Google Play, Kiosk mode'],
+    ['<b>Linux / ChromeOS</b>','Intune app / Google connector','Basic compliance for Conditional Access']
+  ])+
+  wn('<b>Trick Interview Question:</b> Can Intune MDM manage <b>Windows Server</b>? <b>No!</b> Use Azure Arc, Defender for Servers, or GPO/SCCM for servers.')},
+
+{m:'Mod 1 • Foundations', t:'Licensing Made Simple (What Companies Buy)', b:()=>
+  st('Users cannot enroll in Intune unless they have a “ticket” (license) assigned in Microsoft 365 Admin Center. Notice how licensing bundles unlock extra features:')+
+  tb(['Plan / Bundle','What You Generally Get'],[
+    ['<b>Intune Plan 1</b>','Core MDM, MAM, Apps, Compliance, BitLocker, LAPS'],
+    ['<b>M365 Business Premium / E3</b>','Intune Plan 1 + <b>Entra ID P1</b> (unlocks Auto-Enrollment!)'],
+    ['<b>M365 E5</b>','Everything above + Defender for Endpoint P2 &amp; Entra ID P2'],
+    ['<b>Intune Suite / Add-Ons</b>','EPM, Remote Help, Enterprise App Mgmt (EAM), Cloud PKI']
+  ])+
+  tp('Always verify current tenant licensing rules in <b>Microsoft 365 Admin Center &rsaquo; Billing &rsaquo; Licenses</b> — Microsoft occasionally shifts features across plans.')+
+  say('“Automatic MDM enrollment requires both an Intune license and Entra ID P1 or P2. Add-ons like Endpoint Privilege Management, Remote Help, and Cloud PKI sit in the Intune Suite or standalone add-ons.”')},
+
+{m:'Mod 1 • Foundations', t:'Inside Microsoft Intune Admin Center (Tour)', b:()=>
+  st('Bookmark <b>https://intune.microsoft.com</b> — this single website is your entire office control room! Take 60 seconds to spot the left menu items:')+
+  im('dash','Official Microsoft Intune Admin Center Dashboard','<b>Read the tiles left-to-right:</b> Top row gives instant health (Enrollment OK, Compliance alerts, Client app failures). Left menu houses <b>Devices</b>, <b>Apps</b>, <b>Endpoint security</b>, <b>Reports</b> &amp; <b>Tenant admin</b>.','https://learn.microsoft.com/en-us/intune/fundamentals/tutorial-admin-center-walkthrough',['Home','Devices','Apps','Endpoint Security','Reports'])+
+  ul([
+    '<b>Devices:</b> All laptops/phones, Enrollment, Config Profiles, Compliance, Remediations.',
+    '<b>Apps:</b> Software installers (Win32, Store, M365) &amp; MAM App Protection.',
+    '<b>Endpoint security:</b> Disk encryption (BitLocker), Antivirus, Firewall, LAPS, EPM.',
+    '<b>Tenant administration:</b> Service release version, connectors, RBAC roles, Branding.'
+  ])},
+
+// MODULE 2: IDENTITY, GROUPS & RBAC (12–18)
+{m:'Mod 2 • Identity & RBAC', t:'Step 1: Tenant Setup & MDM Authority URLs', b:()=>
+  st('Before enrolling your very first laptop, confirm your tenant actually knows <b>“Who is the boss (MDM Authority)?”</b> and where the Terms of Use URL lives.')+
+  pt('Tenant administration &rsaquo; Tenant status &rsaquo; MDM authority')+
+  ul([
+    '<b>Step 1:</b> Confirm <code>MDM authority = Microsoft Intune</code> (automatic on modern tenants).',
+    '<b>Step 2:</b> Go to <code>Entra admin center &rsaquo; Mobility (MDM and MAM) &rsaquo; Microsoft Intune</code>.',
+    '<b>Step 3:</b> Check MDM Terms of Use, Discovery, and Compliance URLs are NOT blank. If broken, click <b>Restore default MDM URLs</b>!'
+  ])+
+  cm('Terms of Use URL:\nhttps://portal.manage.microsoft.com/TermsofUse.aspx')+
+  wn('A blank MDM Terms of Use URL blocks Windows enrollment with “couldn’t connect to the URL for your organization’s MDM terms of use”.')},
+
+{m:'Mod 2 • Identity & RBAC', t:'Entra ID Device States (3 Types Every Learner Must Know)', b:()=>
+  st('Think of <b>Entra ID</b> like your building security badge desk, and <b>Intune</b> like your IT laptop locker. A laptop can have a badge (Entra) WITHOUT being inside the locker (Intune)! Always distinguish these 3 states:')+
+  tb(['Entra State','Whose Laptop?','How User Signs In','How It Happens'],[
+    ['<b>Entra Registered</b>','Personal / BYOD','Personal/Local account','Work email added in Settings or Outlook'],
+    ['<b>Entra Joined</b>','Corporate (Cloud)','Work Entra email','OOBE, Autopilot, or Settings Alternate Join'],
+    ['<b>Hybrid Entra Joined</b>','Corporate (Legacy AD)','On-prem AD account','Domain Join + Entra Connect sync']
+  ])+
+  say('“Being visible in Entra ID only proves identity registration or join — it does NOT prove Intune MDM enrollment. On Windows, I verify identity with dsregcmd /status and verify Intune enrollment via the Info button and Event ID 72 or 75.”')},
+
+{m:'Mod 2 • Identity & RBAC', t:'Static vs Dynamic Groups (How We Target PCs)', b:()=>
+  st('You almost never assign a policy to 500 laptops one-by-one. Instead, you put users or devices into <b>Entra ID Groups</b> and assign policies to the group!')+
+  ul([
+    '<b>Assigned (Static) Group:</b> You manually pick members — perfect for a 5-laptop IT pilot group or executive exception group.',
+    '<b>Dynamic Group:</b> You write a simple rule — Entra automatically adds new matching laptops or users!'
+  ])+
+  cm('// All Autopilot devices (uses ZTDID hardware flag)\n(device.devicePhysicalIDs -any (_ -contains "[ZTDId]"))\n\n// All Corporate Windows laptops\n(device.deviceOSType -eq "Windows") -and (device.deviceOwnership -eq "Company")\n\n// Specific Autopilot Group Tag "BLR-IT"\n(device.devicePhysicalIds -any (_ -eq "[OrderID]:BLR-IT"))')+
+  tp('Golden rule: Assign user-based settings (MAM, Available apps) to <b>User groups</b> and machine settings (BitLocker, Wi-Fi, ESP) to <b>Device groups</b>.')},
+
+{m:'Mod 2 • Identity & RBAC', t:'Assignment Filters vs Dynamic Groups', b:()=>
+  st('Why wait 15–60 minutes for an Entra Dynamic Group to calculate when Intune can check a device rule <b>right at the exact second it checks in</b>? That is an <b>Assignment Filter</b>!')+
+  tb(['Feature','Entra Dynamic Group','Intune Assignment Filter'],[
+    ['Speed','Background sync (minutes–hours)','<b>Instant / Real-time</b> at check-in'],
+    ['Where Created','Entra ID / Groups','Intune &rsaquo; Tenant admin &rsaquo; Filters'],
+    ['Best Example','Dept = Finance','<code>(device.model -contains "Latitude")</code>']
+  ])+
+  say('“Instead of managing dozens of slow overlapping dynamic groups, I assign baseline policies to All Devices or All Users and layer Intune Assignment Filters to cleanly include or exclude BYOD, OS versions, or hardware models in real time.”')},
+
+{m:'Mod 2 • Identity & RBAC', t:'RBAC Roles — Built-in vs Least Privilege Custom', b:()=>
+  st('Giving every junior help desk tech full Global Admin rights is like giving the receptionist the master key to the bank vault! <b>RBAC</b> gives each team ONLY the buttons they need.')+
+  ul([
+    '<b>Help Desk Operator:</b> View devices, Sync, Remote lock, Restart (cannot delete policies!).',
+    '<b>Policy &amp; Profile Manager:</b> Create/assign Config &amp; Compliance policies.',
+    '<b>Endpoint Security Manager:</b> Manage BitLocker, Antivirus, Firewall, Baselines.',
+    '<b>Application Manager:</b> Upload &amp; assign Win32/Store/M365 apps.',
+    '<b>Custom Role (L2/L3 Real World!):</b> Clone a role and tick ONLY extra Remote tasks like <b>Rotate Local Admin Password</b> (LAPS) or <b>Run Remediation</b>!'
+  ])+
+  wn('Even the built-in <b>Intune Administrator</b> role typically lacks the LAPS Rotate button by default — always verify inside a Custom Role!')},
+
+{m:'Mod 2 • Identity & RBAC', t:'Scope Tags (Separating Regions or Teams)', b:()=>
+  st('Imagine India IT and US IT share ONE Intune tenant. You don’t want an intern in one team accidentally editing another team’s BitLocker policy! <b>Scope Tags</b> act like colored folder stickers.')+
+  fl(['Permissions (What actions)','+ Scope Tags (Which objects)','+ Scope Groups (Which PCs/Users)','= Complete RBAC'])+
+  ul([
+    'Every policy, app, and device starts with the <code>Default</code> scope tag.',
+    'Create tags like <code>IND-Site</code> and <code>US-Site</code>, tag objects, then assign matching RBAC admins to ONLY see their own tagged world.'
+  ])},
+
+{m:'Mod 2 • Identity & RBAC', t:'Company Portal Branding & Terms of Use', b:()=>
+  pt('Tenant administration &rsaquo; Customization &amp; Terms and conditions')+
+  st('Company Portal is the “app store &amp; help window” your employees actually see on their laptop or phone. Make it look trustworthy with your company’s colors and logo so employees feel safe enrolling!')+
+  ul([
+    'Upload company logo, brand color, IT help desk email, phone number &amp; website link.',
+    'Hide scary self-service buttons (like Factory Reset) if your company wants IT approval first.',
+    'Publish <b>Terms and conditions</b> — users click Accept before enrolling, and Intune records proof!'
+  ])},
+
+// MODULE 3: WINDOWS ENROLLMENT (19–30)
+{m:'Mod 3 • Enrollment', t:'Windows Auto-Enrollment: 5 Mandatory Prerequisites', b:()=>
+  st('New learners often say: “I joined my laptop to Entra ID, why didn’t it show up in Intune?” Almost always, one of these <b>5 checklist items</b> is missing!')+
+  pt('Devices &rsaquo; Device onboarding &rsaquo; Enrollment &rsaquo; Windows &rsaquo; Automatic Enrollment')+
+  bx('Check All 5 Before Troubleshooting Anything Else',[
+    '<b>1. Intune License</b> assigned to the enrolling user.',
+    '<b>2. Entra ID P1 or P2 License</b> assigned (required for Auto-Enroll!).',
+    '<b>3. MDM User Scope</b> set to <code>All</code> or <code>Some</code> (including that user’s group).',
+    '<b>4. Enrollment Restriction</b> allows Windows MDM + personal/corp ownership.',
+    '<b>5. Windows 10/11 Pro/Ent/Edu</b> + outbound HTTPS 443 open.'
+  ])+
+  fl(['All 5 Check Out','User Joins/Registers Entra','Entra Calls MDM URL','Device Lands in Intune!'])},
+
+{m:'Mod 3 • Enrollment', t:'WIP vs MDM User Scope (The Classic Trap!)', b:()=>
+  st('Inside the Automatic Enrollment screen, you see TWO sliders: <b>MDM user scope</b> and <b>WIP user scope</b> (Windows Information Protection). If a user sits in BOTH, Windows follows a strict rule:')+
+  tb(['Device Type','User in BOTH Scopes','Who Wins?'],[
+    ['<b>Corporate-owned</b>','MDM + WIP','<b>MDM wins</b> &rarr; auto-enrolls cleanly!'],
+    ['<b>Personal / BYOD</b>','MDM + WIP','<b>WIP wins</b> &rarr; Intune MDM is BLOCKED!']
+  ])+
+  tp('Set <b>WIP user scope = None</b> on modern tenants unless you specifically run legacy WIP! Also note the Microsoft option to <i>Disable MDM enrollment when adding work/school account</i> if enforcing Windows MAM-only on BYOD Edge/Teams.')+
+  say('“On personal BYOD Windows devices, if a user belongs to both MDM and WIP scopes, WIP takes precedence and prevents Intune enrollment — so keeping WIP set to None is a standard cleanup check.”')},
+
+{m:'Mod 3 • Enrollment', t:'Enrollment Restrictions (Who Can Join & How Many)', b:()=>
+  pt('Devices &rsaquo; Enrollment &rsaquo; Enrollment device platform / limit restrictions')+
+  st('Think of Restrictions as the security guard checking IDs at the gate — deciding <i>what OS versions</i> can enter, whether <i>personal home PCs</i> are allowed, and <i>how many devices</i> one employee can enroll.')+
+  ul([
+    '<b>Platform Restriction:</b> Allow/Block Windows MDM, iOS, macOS, Android, set min OS version, or <b>Block personally owned</b> devices.',
+    '<b>Device Limit Restriction:</b> Cap devices per user (e.g., 5 or 10). Priority 1 policies override Default.',
+    '<b>Error Clues:</b> <code>0x80180013</code> = hit device limit! <code>0x80180014/15</code> = platform or personal blocked!'
+  ])+
+  wn('If you block personal Windows enrollment, remember to pre-register company laptops via <b>Autopilot Hardware Hash</b> or <b>Corporate Identifiers / Device Association</b>.')},
+
+{m:'Mod 3 • Enrollment', t:'BYOD Method 1: Windows Settings (3 Exact Paths!)', b:()=>
+  st('When someone brings their own personal Windows laptop and opens <b>Settings &rsaquo; Accounts &rsaquo; Access work or school &rsaquo; Connect</b>, there are actually <b>3 different options</b> hidden inside that one screen!')+
+  im('awos','Official Windows Settings: Access Work or School','<b>Exact Path:</b> Press <code>Win + I</code> &rsaquo; <b>Accounts</b> &rsaquo; <b>Access work or school</b> &rsaquo; click <b>+ Connect</b>. Look at the bottom links inside the Connect popup for Alternate Actions!','https://support.microsoft.com/en-us/accounts-billing/work-school/join-your-work-device-to-your-work-or-school-network',['Settings > Accounts','Access work or school','+ Connect','Pick 1 of 3 Paths'])+
+  tb(['Option Inside Connect Window','Identity Result','Intune Enrolled?'],[
+    ['<b>1. Type Work Email directly</b>','Entra <b>Registered</b> (Personal)','Yes, if MDM scope + personal allowed'],
+    ['<b>2. Join this device to Entra ID</b>','Entra <b>Joined</b> (Corporate)','Yes (full work login!)'],
+    ['<b>3. Enroll only in device management</b>','No Entra Join (MDM-only)','Yes (manual MDM only)']
+  ])+
+  tp('<b>Proof check:</b> Click the connected work account &rarr; look for the <b>Info</b> button. No Info button = NOT enrolled in Intune yet!')},
+
+{m:'Mod 3 • Enrollment', t:'BYOD Method 2: Intune Company Portal App', b:()=>
+  st('Most non-technical employees find Windows Settings confusing. That is why Microsoft offers the friendly <b>Intune Company Portal</b> app — like a step-by-step wizard!')+
+  fl(['Open Microsoft Store','Install Company Portal','Sign in Work Email','Review Privacy Notice','Enrolled + Apps Ready!'])+
+  ul([
+    '<b>Step 1:</b> Employee downloads <b>Intune Company Portal</b> from Microsoft Store (free).',
+    '<b>Step 2:</b> Signs in with work email + MFA.',
+    '<b>Step 3:</b> Reads a clear screen showing what IT <b>can</b> see (device model, serial, compliance) vs <b>cannot</b> see (personal photos, browsing, passwords).',
+    '<b>Step 4:</b> Clicks Finish — device appears inside Intune as <b>Personal</b> ownership.'
+  ])+
+  wn('If it gets stuck halfway, check the employee’s device limit restriction (<code>0x80180013</code>) and ensure no old school/work account is sitting in Settings.')},
+
+{m:'Mod 3 • Enrollment', t:'BYOD Method 3: M365 App Prompt & Admin Trigger', b:()=>
+  st('The third everyday way happens automatically when a user opens <b>Outlook, Teams, or Word</b> on their personal laptop and signs in with their work account.')+
+  ul([
+    '<b>Step 1:</b> User enters work email inside Outlook/Teams.',
+    '<b>Step 2:</b> A popup asks: <i>“Allow my organization to manage my device.”</i>',
+    '<b>Step 3:</b> If they keep it ticked &amp; click OK &rarr; laptop registers in Entra ID + triggers Intune MDM (if allowed in scope)!',
+    '<b>Admin Tip (Command Line Trigger):</b> Already Entra-joined but missed auto-enroll? Run: <code>C:\\Windows\\System32\\deviceenroller.exe /c /AutoEnrollMDM</code>'
+  ])+
+  wn('Users very often click <i>“No, sign in to this app only”</i> by habit — which leaves the laptop unmanaged and blocked by Conditional Access!')},
+
+{m:'Mod 3 • Enrollment', t:'Corporate Enrollment: Fresh OOBE Microsoft Entra Join', b:()=>
+  st('Got 3 new laptops from a store without Autopilot? Simply power them on and let the Windows 11 first-time setup wizard (<b>OOBE</b>) join them cleanly!')+
+  fl(['Boot Factory-New Win11','Select Region &amp; Wi-Fi','Choose "Work or School"','Sign in Work ID + MFA','Desktop + Intune!'])+
+  ul([
+    'Automatically performs <b>Microsoft Entra Join</b> AND <b>Intune MDM Enrollment</b>.',
+    'If laptops ship with Windows Pro, Intune can automatically upgrade them to <b>Windows Enterprise</b> via Subscription Activation when licensed!',
+    'Verify afterward inside <code>Intune &rsaquo; Devices &rsaquo; All devices</code> &rarr; Ownership should show <b>Corporate</b>.'
+  ])},
+
+{m:'Mod 3 • Enrollment', t:'GPO Auto-Enrollment (Existing Hybrid AD Office PCs)', b:()=>
+  st('What if your office ALREADY has 2,000 desktops joined to on-premises Active Directory? You definitely do NOT want to wipe all 2,000! Instead, you push a single <b>Group Policy (GPO)</b>.')+
+  pt('GPMC.msc &rsaquo; Computer Config &rsaquo; Admin Templates &rsaquo; Windows Components &rsaquo; MDM')+
+  ul([
+    '<b>Prereq:</b> PC MUST be <b>Hybrid Entra Joined</b> first (verify via <code>dsregcmd /status</code>: <code>AzureAdJoined: YES</code> &amp; <code>DomainJoined: YES</code>).',
+    '<b>Policy Name:</b> <code>Enable automatic MDM enrollment using default Azure AD credentials</code> &rarr; Enable (User or Device Credential).',
+    '<b>Link GPO</b> to the <b>Computer OU</b> (never User OU!) and run <code>gpupdate /force</code>.',
+    'Behind the scenes, Windows creates a scheduled task under <code>EnterpriseMgmt</code> that retries every 5 min for 24 hours!'
+  ])+
+  wn('Stale registry keys under <code>HKLM\\SOFTWARE\\Microsoft\\Enrollments</code> cause GPO enrollment to fail silently with Task Event <b>7016</b>!')},
+
+{m:'Mod 3 • Enrollment', t:'DEM Bulk Account & Provisioning Packages (.ppkg)', b:()=>
+  ul([
+    '<b>Device Enrollment Manager (DEM):</b> Special non-admin account that can enroll many devices using Company Portal (check current Microsoft Learn cap — commonly up to 1,000 devices). <i>Limit:</i> Not for Autopilot or user-specific Conditional Access!',
+    '<b>Bulk Provisioning Package (<code>.ppkg</code>):</b> Built free inside <b>Windows Configuration Designer (WCD)</b>. Save the <code>.ppkg</code> to a USB drive &rarr; plug into factory Windows PC at OOBE &rarr; automatically connects Wi-Fi, joins Entra ID, &amp; enrolls in Intune!'
+  ])+
+  say('“For shared kiosks or quick conference-room laptops without Autopilot registration, I build a WCD .ppkg bulk token package; for corporate employee laptops, I standardize on Windows Autopilot.”')},
+
+{m:'Mod 3 • Enrollment', t:'Windows Autopilot Overview (See Separate Copy!)', b:()=>
+  st('<b>Windows Autopilot</b> is so big and heavily tested in interviews that I gave it its <b>OWN completely separate 28-page spiral notebook!</b> Here is the quick 30-second picture:')+
+  im('aplife','Official Windows Autopilot Corporate Lifecycle','<b>Read 1 &rarr; 2 &rarr; 3:</b> Vendor uploads Hardware IDs (or admin harvests them) &rarr; Admin sets cloud Autopilot profile &amp; apps &rarr; Employee simply unboxes laptop, signs in, and gets a ready work PC with ZERO imaging!','https://learn.microsoft.com/en-us/autopilot/manual-registration',['Vendor Uploads ID','Admin Sets Profile','Direct Ship','Employee Unboxes!'])+
+  tp('Click <b>&#9992; Autopilot Copy</b> in the top bar RIGHT NOW (or finish Intune first and jump there later) for all 4 Autopilot V1 modes, Device Prep zero-hash setup, ESP logs &amp; 12 Autopilot Q&amp;As!')},
+
+{m:'Mod 3 • Enrollment', t:'Checking Enrollment Success in Portal (Verify Step)', b:()=>
+  st('Never assume enrollment worked just because the desktop loaded! As a reliable IT Support Engineer, always tick off this <b>4-point verification check</b>:')+
+  ul([
+    '<b>Check 1 (Local PC):</b> <code>Settings &rsaquo; Access work or school &rsaquo; [Work ID] &rsaquo; Info</code> button shows MDM sync status &amp; Sync button.',
+    '<b>Check 2 (CLI):</b> Run <code>dsregcmd /status</code> &rarr; confirm <code>AzureAdJoined / WorkplaceJoined</code> + <code>MdmUrl</code> populated.',
+    '<b>Check 3 (Event Viewer):</b> Look for <b>Event ID 72</b> or <b>75</b> (covered next on Pages 31–42!).',
+    '<b>Check 4 (Intune Portal):</b> <code>Devices &rsaquo; All devices</code> shows <b>Managed by = Intune</b>, correct <b>Ownership</b>, and fresh <b>Last check-in</b> timestamp.'
+  ])},
+
+{m:'Mod 3 • Enrollment', t:'Corporate Identifiers & Pre-Approval Basics', b:()=>
+  st('When your organization sets <i>“Block personal Windows devices”</i> in Enrollment Restrictions, how does Intune know a brand-new laptop bought locally is actually yours (Corporate) and NOT an employee’s home PC?')+
+  ul([
+    '<b>Option A — Autopilot Hash CSV:</b> Classic V1 registration before shipping.',
+    '<b>Option B — Corporate Device Identifiers:</b> Upload a simple CSV of <code>Manufacturer,Model,SerialNumber</code> inside <code>Devices &rsaquo; Enrollment &rsaquo; Corporate device identifiers</code> (great for Autopilot Device Preparation!).',
+    '<b>Option C — Device Association:</b> Pre-approve hardware before enrollment so it stamps <b>Corporate</b> automatically.'
+  ])+
+  tp('This stops unauthorized personal laptops cleanly while letting genuine corporate builds roll right through!')},
+
+// MODULE 4: EVENT VIEWER, ALL IDs & ERRORS (31–42)
+{m:'Mod 4 • Event Viewer', t:'Master Map: Where Every Intune Log Lives', b:()=>
+  st('Think of Windows logs like a hospital chart. Whenever enrollment, apps, or policies misbehave, don’t guess — open the EXACT chart for that symptom:')+
+  tb(['Log Location','What Question It Answers'],[
+    ['<b>DM-Enterprise-Diagnostics-Provider &rsaquo; Admin</b>','Did MDM enrollment, cert, or OMA-DM policy fail?'],
+    ['<b>Task Scheduler &rsaquo; Operational</b>','Did GPO auto-enroll task actually trigger (ID 107/102/7016)?'],
+    ['<b>User Device Registration &rsaquo; Admin</b>','Did Entra Join / Hybrid Join / PRT succeed?'],
+    ['<b>C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs</b>','Did Win32 apps, PS scripts, or Remediations fail?'],
+    ['<b>C:\\Users\\Public\\Documents\\MDMDiagnostics</b>','Exported full diagnostic HTML + .evtx report bundle']
+  ])+
+  tp('Hidden pro switch: In Event Viewer top menu click <b>View &rsaquo; Show Analytic and Debug Logs</b> to unlock deep enrollment trace events!')},
+
+{m:'Mod 4 • Event Viewer', t:'Real Event Viewer Screenshot (How to Open It)', b:()=>
+  st('This is the exact screen interviewers expect you to recognize immediately! Save an <code>.evtx</code> copy whenever escalating a ticket to L3 or Microsoft Support.')+
+  im('ev','Real Windows Event Viewer — MDM Diagnostics Log','<b>Follow the red boxes:</b> Expand <b>Applications and Services Logs &rsaquo; Microsoft &rsaquo; Windows &rsaquo; DeviceManagement-Enterprise-Diagnostics-Provider &rsaquo; Admin</b>. Click any Error row &rarr; open <b>Details &rsaquo; XML View</b> to see the exact <code>HRESULT (0x8018...)</code>!','https://www.anoopcnair.com/windows-10-mdm-troubleshooting-guide/',['Event Viewer','Apps & Services Logs','Microsoft > Windows','DM-Diagnostics > Admin'])+
+  tp('Use <b>Filter Current Log</b> on the right pane and paste: <code>4,6,7,8,10,15,16,52,55,56,58,72,75,76,77,90</code> to hide noise!')},
+
+{m:'Mod 4 • Event Viewer', t:'The Enrollment Relay Race (Order of Event IDs)', b:()=>
+  st('Imagine 8 runners passing a baton during Windows enrollment. You find the bug immediately by looking at <b>the LAST runner who finished!</b>')+
+  fl(['Task 107 (Start)','ID 4 (Policy Req)','ID 6 (Policy OK)','ID 8 (Cert Req)','ID 10 (Cert OK)','ID 16 (OMA-DM)','ID 58 (Provision)','ID 72 / 75 (Success!)'])+
+  ul([
+    '<b>Saw ID 4, missing ID 6?</b> Network/proxy/URL or auth blocked the policy response.',
+    '<b>Saw ID 8, missing ID 10?</b> TPM, system clock, or cert server error (check ID 7 / 15 / 52).',
+    '<b>Saw NO 75 AND NO 76?</b> Auto-enroll never started — check GPO, license, scope, or Task Scheduler 7016!'
+  ])+
+  say('“I read DM-Enterprise-Diagnostics-Provider sequentially like a relay race — checking from ID 4 through 6, 8, 10, 16, 58, and finally 72 or 75 — so I pinpoint the exact stage where enrollment stopped.”')},
+
+{m:'Mod 4 • Event Viewer', t:'Event IDs 4, 6 & 7 — Policy Request & Error Flag', b:()=>
+  ev([
+    ['I','4','<b>MDM Enroll: Certificate policy request sent successfully.</b> PC reached Intune discovery and asked “what cert rules do I need?” <i>(Bonus: in MSI app logs, ID 4 also logs MSI download complete.)</i>'],
+    ['I','6','<b>MDM Enroll: Certificate policy response processed successfully.</b> Intune answered cleanly and Windows parsed the policy XML.'],
+    ['E','7','<b>ETW Provider Error Event (HRESULT):</b> Recorded inside the <code>DeviceManagement-Enterprise-Diagnostics-Provider</code> manifest with a hex <code>HRESULT</code>. <i>Honest verification note:</i> exact wording varies by Windows build/channel — always inspect <b>Details &rsaquo; XML</b> for the exact <code>0x...</code> error!']
+  ])+
+  tp('Reached 4 &rarr; 6? Congrats! Your DNS, firewall HTTPS 443, and MDM Discovery URL are working!')},
+
+{m:'Mod 4 • Event Viewer', t:'Event IDs 8, 10 & 16 — Cert & OMA-DM Setup', b:()=>
+  ev([
+    ['I','8','<b>MDM Enroll: Certificate enrollment request sent successfully.</b> Windows created a TPM-backed private key/CSR and sent it to Intune.'],
+    ['I','10','<b>MDM Enroll: Certificate enrollment response parsed successfully.</b> Intune returned the signed MDM device certificate and Windows validated it!'],
+    ['I','16','<b>MDM Enroll: OMA-DM client configuration succeeds.</b> Windows set up the local sync engine, server URLs, and recurring check-in tasks!']
+  ])+
+  bx('If Stuck Between ID 8 and ID 10',[
+    'Check laptop clock/timezone (even 10 minutes drift breaks cert validation: <code>0x8018000D</code>).',
+    'Open <code>tpm.msc</code> and verify TPM 2.0 status = <b>Ready for use</b>.',
+    'Check nearby <b>Event ID 15</b> (failed to install client certificate).'
+  ])},
+
+{m:'Mod 4 • Event Viewer', t:'Event IDs 52, 55 & 56 — Faults & Careful Note', b:()=>
+  ev([
+    ['E','52','<b>MDM Enroll: Server Returned Fault</b> — read the exact Fault Reason inside the message (example: <code>ZtdProfileValidationWhiteGloveDisabled</code> when Autopilot Pre-Provisioning is switched off).'],
+    ['E','55','<b>MDM Enroll: Enrollment via UX failed.</b> Common when interactive OOBE or Pre-Provisioning stops with a red error screen.'],
+    ['W','56','<b>Honest Note (Event ID 56):</b> The exact verbatim string for ID <b>56</b> inside <code>DeviceManagement-Enterprise-Diagnostics-Provider</code> is not confirmed here — read your live Event Viewer <b>General + XML Details</b> pane directly instead of guessing.']
+  ])+
+  wn('<b>Don’t mix up Windows logs!</b> Event ID 56 inside the <i>System</i> log (ACPI/hardware error) or <i>Application</i> log (Autoenrollment cert template) is NOT Intune MDM!')},
+
+{m:'Mod 4 • Event Viewer', t:'Event IDs 58, 72 & 75 — Golden Success Proofs', b:()=>
+  ev([
+    ['I','58','<b>MDM Enroll: Provisioning succeeded.</b> Provisioning XML and initial MDM metadata applied cleanly to the OS.'],
+    ['I','72','<b>MDM Enroll: Succeeded.</b> (<code>hr=0x0</code>) Golden proof that a live Intune MDM enrollment completed end-to-end!'],
+    ['I','75','<b>Auto MDM Enroll: Device Credential (0x0), Succeeded.</b> Golden proof that Automatic enrollment (GPO / Entra Join / Autopilot) succeeded!']
+  ])+
+  say('“My proof of a healthy Intune enrollment is never just ‘the laptop shows in Entra ID’ — I verify Event ID 72 or 75 with hr=0x0, the Info button under Access work or school, and Managed by Intune inside the portal.”')},
+
+{m:'Mod 4 • Event Viewer', t:'Event IDs 76, 77, 90 & 15 — Failure Diagnostics', b:()=>
+  ev([
+    ['E','76','<b>Auto MDM Enroll: Failed (Unknown Win32 Error code: 0x...)</b> — your #1 error headline! Copy the hex code (like <code>0x8018002b</code>) straight into the error table on Pages 40–41.'],
+    ['W','77','<b>MDM enrollment retry scheduled.</b> Windows automatically queues another attempt after a failure.'],
+    ['E','90','<b>Auto MDM Enroll Get AAD Token</b> — prints token error right BEFORE Event 76! Always check ID 90 to spot missing Entra PRT/license issues.'],
+    ['E','15','<b>MDM Enroll: Failed to install client certificate.</b> Check TPM health &amp; local cert store permissions.']
+  ])+
+  tp('Pro habit: Always read the <b>3 events right BEFORE</b> Event ID 76 — that is where the real root cause hides!')},
+
+{m:'Mod 4 • Event Viewer', t:'Task Scheduler Events & OMA-DM Sync Errors', b:()=>
+  ev([
+    ['I','107','<i>(Task Scheduler &rsaquo; Operational)</i> Auto-enroll scheduled task was <b>triggered</b>.'],
+    ['I','102','<i>(Task Scheduler &rsaquo; Operational)</i> Task <b>finished</b> — NOTE: fires 102 whether enrollment succeeded OR failed!'],
+    ['E','7016','<i>(Task Scheduler &rsaquo; Operational)</i> Error <code>2149056522</code> = <b>stale registry entries</b> blocking re-enrollment under <code>HKLM\\SOFTWARE\\Microsoft\\Enrollments</code>!'],
+    ['E','201','<b>OMA-DM message failed to send</b> (often 401 Unauthorized or expired cert).'],
+    ['E','267','<b>OMA-DM failed to wait for shell ready.</b>']
+  ])+
+  wn('Interview trap: Does Task Scheduler Event 102 prove Intune enrollment succeeded? <b>NO!</b> Always check MDM ID 75/72!')},
+
+{m:'Mod 4 • Event Viewer', t:'Enrollment Error Code Cheat Sheet — Part 1', b:()=>
+  tb(['Hex Code','Meaning','First Thing to Check'],[
+    ['<code>0x80180001</code>','Message format / comms','Proxy / URL / XML reply blocked'],
+    ['<code>0x80180002</code>','Authentication error','Password, MFA, or Conditional Access block'],
+    ['<code>0x80180003</code>','Authorization error','Missing Intune license or MDM scope'],
+    ['<code>0x80180004</code>','Cert request failed','TPM status, cert chain, permissions'],
+    ['<code>0x80180005/06</code>','Server fault','Check Event ID 52 reason text'],
+    ['<code>0x8018000A</code>','Already enrolled','Cloned image or stale Enrollment GUID key'],
+    ['<code>0x8018000D</code>','SSL cert date error','Fix laptop clock / date / timezone!']
+  ])},
+
+{m:'Mod 4 • Event Viewer', t:'Enrollment Error Code Cheat Sheet — Part 2', b:()=>
+  tb(['Hex Code','Meaning','First Thing to Check'],[
+    ['<code>0x80180010</code>','Connectivity failure','Firewall blocking port 443 endpoints'],
+    ['<code>0x80180012</code>','Invalid SSL cert','Proxy performing SSL inspection'],
+    ['<code>0x80180013</code>','Device limit reached','Delete stale devices / raise limit'],
+    ['<code>0x80180014/15</code>','Platform / personal blocked','Check Enrollment Restrictions'],
+    ['<code>0x80180026</code>','Hybrid / token / state','Verify Hybrid Join, PRT &amp; license lag'],
+    ['<code>0x8018002b</code>','Auto-enroll / AAD token','Check Event 90, MdmUrl &amp; stale reg keys'],
+    ['<code>0x80070774</code>','DC / Entra object missing','Hybrid DC line-of-sight or deleted Autopilot obj']
+  ])},
+
+{m:'Mod 4 • Event Viewer', t:'PowerShell & CLI Troubleshooting Kit', b:()=>
+  cm('# 1. Check Entra Join, Hybrid Join, PRT &amp; MDM URLs\ndsregcmd /status\n\n# 2. Export complete MDM + Autopilot Diagnostic ZIP\nmdmdiagnosticstool.exe -area "DeviceEnrollment;DeviceProvisioning;Autopilot" -zip "C:\\Temp\\MDMDiag.zip"\n\n# 3. Print last 25 Intune MDM events right in PowerShell\nGet-WinEvent -LogName "Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Admin" -MaxEvents 25 | ft TimeCreated,Id,Message -Wrap\n\n# 4. Trigger auto-enroll retry after GPO/fix\nC:\\Windows\\System32\\deviceenroller.exe /c /AutoEnrollMDM')+
+  tp('<b>Key Registry Folder:</b> <code>HKLM\\SOFTWARE\\Microsoft\\Enrollments\\</code> holds GUID subkeys for active/stale enrollments — always export a backup before deleting an orphaned key!')},
+
+// MODULE 5: MULTI-PLATFORM (43–48)
+{m:'Mod 5 • Multi-Platform', t:'Apple APNs Push Certificate (Rule #1 for iOS/Mac!)', b:()=>
+  st('Apple phones and Macs refuse to listen directly to Microsoft Intune unless Microsoft wears an “Apple-signed badge” called the <b>APNs certificate</b>. You MUST renew it every <b>365 days</b>!')+
+  pt('Devices &rsaquo; Enrollment &rsaquo; Apple &rsaquo; Apple MDM Push certificate')+
+  fl(['Download CSR','Upload to Apple Portal','Download .pem Cert','Upload to Intune','Renew Yearly!'])+
+  wn('<b>Biggest Career-Saving Rule:</b> Always create &amp; renew APNs using a <b>shared corporate Apple ID</b> — NEVER an employee’s personal Gmail! Renewing under a different Apple ID breaks sync on every iPhone/Mac until manually re-enrolled!')},
+
+{m:'Mod 5 • Multi-Platform', t:'iOS / iPadOS Enrollment (3 Methods Explained)', b:()=>
+  tb(['Mode','Best For','Key Advantage'],[
+    ['<b>ADE (via ABM)</b>','Company iPhones/iPads','Zero-touch supervised mode, block MDM removal, Activation Lock bypass'],
+    ['<b>Device Enrollment</b>','Legacy BYOD','Company Portal wizard — broad IT control'],
+    ['<b>User Enrollment</b>','Modern Personal BYOD','Separates work &amp; personal Apple volumes cleanly']
+  ])+
+  ul([
+    'Link <b>Apple Business Manager (ABM)</b> token to sync corporate serial numbers automatically.',
+    'Link <b>VPP Token</b> (Apps &amp; Books) so apps install silently WITHOUT asking employees for their personal Apple ID password!'
+  ])},
+
+{m:'Mod 5 • Multi-Platform', t:'macOS Management Essentials', b:()=>
+  st('Managing MacBooks in Intune feels very similar to iOS — same APNs + ABM foundation, plus Mac-specific tools for laptops:')+
+  ul([
+    '<b>Corporate:</b> ABM + ADE profile customizes Setup Assistant (skips Apple Pay/Siri screens) &amp; sets Standard user.',
+    '<b>Security:</b> Enable <b>FileVault</b> disk encryption with recovery key escrowed to Intune (just like BitLocker for Windows!).',
+    '<b>Apps &amp; Scripts:</b> Deploy <code>.pkg</code>/<code>.dmg</code> apps, Bash/Zsh Shell scripts, Defender for Endpoint, and macOS Software Updates.'
+  ])},
+
+{m:'Mod 5 • Multi-Platform', t:'Android Enterprise: Managed Google Play Binding', b:()=>
+  st('Before enrolling a single modern Android phone, Intune must hold hands with Google’s enterprise store called <b>Managed Google Play</b>.')+
+  pt('Devices &rsaquo; Enrollment &rsaquo; Android &rsaquo; Managed Google Play')+
+  fl(['Click Connect','Sign in Work Google ID','Accept Agreement','Approve Apps','Syncs to Intune!'])+
+  ul([
+    'Legacy Android <i>Device Administrator</i> is deprecated — always use <b>Android Enterprise</b>!',
+    'Approved apps appear silently on corporate Androids without asking workers for personal Gmail accounts.'
+  ])},
+
+{m:'Mod 5 • Multi-Platform', t:'Android Enterprise — All 4 Enrollment Modes', b:()=>
+  tb(['Mode','Who Owns Phone?','Real-World Example'],[
+    ['<b>Work Profile (BYOD)</b>','Employee','Briefcase icon isolates work Outlook/Teams from personal WhatsApp'],
+    ['<b>Fully Managed</b>','Company','Delivery driver / work-only phone — full IT control via QR scan'],
+    ['<b>COPE</b>','Company (personal OK)','Manager phone with locked work side + allowed personal side'],
+    ['<b>Dedicated (Kiosk)</b>','Company shared','Warehouse scanner or mall display locked to 1–2 apps']
+  ])+
+  tp('<b>Quick QR trick:</b> Factory-reset a corporate Android phone, tap the Welcome screen 6 times, and scan the Intune QR code!')},
+
+{m:'Mod 5 • Multi-Platform', t:'Linux & ChromeOS Basics', b:()=>
+  ul([
+    '<b>Linux (Ubuntu / Red Hat):</b> Install Microsoft Intune app + Edge browser &rarr; enroll for Entra Conditional Access compliance checks (OS version, disk encryption, password strength).',
+    '<b>ChromeOS:</b> Link Google Admin Console to Intune to sync ChromeOS inventory &amp; run supported remote actions.'
+  ])+
+  tp('Check Microsoft Learn release notes regularly since supported Linux versions expand over time.')},
+
+// MODULE 6: CONFIGURATION PROFILES (49–56)
+{m:'Mod 6 • Config Profiles', t:'Configuration Profiles & Refresh Check-In Times', b:()=>
+  st('Configuration Profiles are how you push <b>company rules &amp; conveniences</b> — Wi-Fi passwords, Edge bookmarks, USB blocks, wallpaper, Defender rules — replacing old Active Directory GPOs!')+
+  pt('Devices &rsaquo; Manage devices &rsaquo; Configuration &rsaquo; Create &rsaquo; New policy')+
+  tb(['Platform','Typical Background Check-In Interval'],[
+    ['<b>Windows 10/11</b>','Fast at enroll (3 min &times; 15m, 15 min &times; 2h), then <b>every ~8 hours</b>'],
+    ['<b>iOS / iPadOS</b>','About every 6 hours (push wakes faster)'],
+    ['<b>Android / macOS</b>','About every 8 hours (push wakes when online)']
+  ])+
+  tp('Need faster testing? Click <b>Sync</b> inside Intune portal OR Company Portal &rarr; Settings &rarr; Sync!')},
+
+{m:'Mod 6 • Config Profiles', t:'Settings Catalog (Microsoft’s #1 Recommended Tool!)', b:()=>
+  st('Older Templates bundled 50 settings inside one giant form — causing accidental conflicts! <b>Settings Catalog</b> is like an online shopping cart: search and add <i>ONLY</i> the exact setting you need!')+
+  bx('Why Admins Love Settings Catalog',[
+    'Clean 1-to-1 mapping straight to Windows CSPs &amp; ADMX policies (Edge, Chrome, Office, BitLocker, Windows Update).',
+    'Shows clear edition tags (Pro vs Enterprise) before you assign.',
+    'Supports <b>JSON Export &amp; Import</b> for backing up policies to Git or promoting Pilot &rarr; Prod!'
+  ])+
+  pt('Devices &rsaquo; Configuration &rsaquo; Create &rsaquo; Windows 10 and later &rsaquo; Settings catalog')},
+
+{m:'Mod 6 • Config Profiles', t:'Templates (Wi-Fi, VPN, Email, Kiosk)', b:()=>
+  ul([
+    '<b>Wi-Fi / VPN:</b> Push corporate WPA2/WPA3 Enterprise Wi-Fi &amp; Always On VPN automatically so laptops connect the moment users walk in!',
+    '<b>Email:</b> Auto-configure native Mail accounts.',
+    '<b>Kiosk:</b> Lock lobby screens to single-app Edge fullscreen or multi-app Start Menu.',
+    '<b>Domain Join:</b> Supplies the ODJ blob name/OU used during Hybrid Autopilot.'
+  ])+
+  wn('Never configure the exact same setting in BOTH a Template and Settings Catalog — that triggers a <b>Conflict</b>!')},
+
+{m:'Mod 6 • Config Profiles', t:'Custom OMA-URI Profiles (Advanced Settings)', b:()=>
+  st('Once in a while, a brand-new Windows setting exists in Microsoft docs before Intune’s GUI adds a checkbox. <b>Custom OMA-URI</b> lets you type the exact CSP address directly!')+
+  cm('Example: Deny Write Access to USB Drives\nOMA-URI: ./Device/Vendor/MSFT/Policy/Config/Storage/RemovableDiskDenyWriteAccess\nData type: Integer\nValue: 1')+
+  tp('<code>./Device/...</code> applies to the whole machine; <code>./User/...</code> applies to the signed-in user. Always pilot on 1 test VM first!')},
+
+{m:'Mod 6 • Config Profiles', t:'Group Policy Analytics (Moving Old AD GPOs)', b:()=>
+  st('Got 200 messy Active Directory GPOs built 10 years ago? Don’t rebuild blindly! Export them as XML and upload into <b>Group Policy Analytics</b> — Intune grades which ones can move cleanly to the cloud.')+
+  fl(['GPMC: Save Report XML','Upload to GP Analytics','Review MDM Support %','Select Green Items','Migrate to Settings Catalog!'])+
+  tp('During transition, set <code>ControlPolicyConflict &rsaquo; MDMWinsOverGP = 1</code> so your new Intune policies smoothly override lingering old GPOs.')},
+
+{m:'Mod 6 • Config Profiles', t:'Fixing Policy Conflicts & “Not Applicable” Errors', b:()=>
+  st('If Policy A says “Lock screen = 5 min” and Policy B says “Lock screen = 15 min”, Windows throws its hands up and marks it <b>Conflict</b>!')+
+  ul([
+    '<b>How to inspect:</b> <code>Device &rsaquo; Device configuration &rsaquo; [Click setting] &rsaquo; Conflicting profiles</code>.',
+    '<b>Clean Fix:</b> Consolidate into ONE Settings Catalog policy, or use Exclude groups / Assignment Filters cleanly.',
+    '<b>Why “Not Applicable”?</b> Usually an <i>Enterprise-only</i> policy sent to a <i>Windows Pro</i> laptop, or wrong OS build!'
+  ])},
+
+{m:'Mod 6 • Config Profiles', t:'Certificates: Trusted Root, SCEP, PKCS & Cloud PKI', b:()=>
+  st('Passwordless Wi-Fi and VPN rely on digital certificates (like a tamper-proof passport). Pick the simplest option for your company:')+
+  tb(['Option','Needs On-Prem Server?','Best For'],[
+    ['<b>Cloud PKI</b>','<b>NO (100% Cloud!)</b>','Modern cloud-only companies (Intune Suite)'],
+    ['<b>SCEP + NDES</b>','Yes (ADCS + Connector)','Large Hybrid AD offices'],
+    ['<b>PKCS</b>','Yes (PFX Connector)','S/MIME email signing / legacy auth'],
+    ['<b>Trusted Root</b>','No (upload .cer)','<b>Always deploy FIRST!</b>']
+  ])+
+  wn('If Wi-Fi cert fails on day 1, check whether the <b>Trusted Root Certificate</b> policy reached the laptop first!')},
+
+{m:'Mod 6 • Config Profiles', t:'Local Users/Groups & Windows Hello for Business', b:()=>
+  ul([
+    '<b>Local Users and Groups:</b> Safely enforce who sits in the laptop’s local <code>Administrators</code> group — automatically kicks out unauthorized rogue admins!',
+    '<b>Windows Hello for Business (WHfB):</b> Replaces weak passwords with TPM-protected PIN, Face, or Fingerprint login!',
+    '<b>Cloud Kerberos Trust:</b> Easiest modern WHfB setup allowing Hybrid users to access on-prem file shares effortlessly.'
+  ])},
+
+// MODULE 7: COMPLIANCE & CONDITIONAL ACCESS (57–62)
+{m:'Mod 7 • Compliance & CA', t:'Compliance vs Configuration (Golden Rule!)', b:()=>
+  st('This is the single most popular L1/L2 interview question on earth! Remember this tiny contrast:')+
+  tb(['Tool','What It Does (1 Word)','Real-Life Analogy'],[
+    ['<b>Configuration Profile</b>','<b>ENFORCES</b> (Changes PC)','Tells the student: “Wear a uniform!”'],
+    ['<b>Compliance Policy</b>','<b>CHECKS</b> (Pass / Fail)','Gate guard checks: “Are you wearing it?”']
+  ])+
+  say('“Configuration profiles actively push and enforce settings like BitLocker or Firewall, whereas Compliance policies passively evaluate whether those security requirements are met and report Compliant or Non-compliant to Entra Conditional Access.”')},
+
+{m:'Mod 7 • Compliance & CA', t:'Building a Strong Windows Compliance Policy', b:()=>
+  pt('Devices &rsaquo; Compliance &rsaquo; Create policy &rsaquo; Windows 10 and later')+
+  bx('Standard Company Baseline Checks',[
+    '<b>Device Health:</b> Require BitLocker, Secure Boot &amp; Code Integrity.',
+    '<b>OS Version:</b> Set minimum supported Windows build (e.g., Win11 23H2/24H2 patched baseline).',
+    '<b>System Security:</b> Require Windows Firewall, Antivirus, Antispyware &amp; Real-time Protection ON.',
+    '<b>Validity Period:</b> Laptops offline past 30 days automatically flip to <b>Not compliant</b>!'
+  ])},
+
+{m:'Mod 7 • Compliance & CA', t:'Grace Periods & Friendly Non-Compliance Alerts', b:()=>
+  st('Imagine a new hire opens their laptop at 9:00 AM and gets immediately locked out of Outlook before BitLocker finishes encrypting! <b>Grace periods</b> prevent angry tickets.')+
+  fl(['Rule Fails','Day 0: Friendly Email','Days 1–3: Grace Period','Day 3+: Mark Non-Compliant','CA Blocks Work Apps!'])+
+  tp('Write plain-English notification templates explaining the exact fix (e.g., “Please restart your laptop and run Windows Update”) plus your IT Help Desk contact!')},
+
+{m:'Mod 7 • Compliance & CA', t:'Conditional Access (The Zero Trust Gatekeeper!)', b:()=>
+  st('Compliance by itself only puts a red sticker on a laptop in a report. <b>Entra Conditional Access (CA)</b> gives that sticker teeth — blocking Outlook/Teams/SharePoint on risky or non-compliant devices!')+
+  im('ca','Official Microsoft Conditional Access Decision Flow','<b>Read left-to-right:</b> Entra ID inspects <b>Signals</b> (User, Device Compliance from Intune, App, Risk) &rarr; decides <b>Allow / Require MFA / Block</b> &rarr; protects Apps &amp; Data!','https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/overview',['Signals','Compliance Check','MFA / Block','M365 Apps'])+
+  wn('<b>CRITICAL SAFETY RULE:</b> Always deploy new CA policies in <b>Report-only mode</b> first, and ALWAYS exclude 2 emergency cloud-only <b>Break-Glass accounts</b>!')},
+
+{m:'Mod 7 • Compliance & CA', t:'Defender Device Risk Score Integration', b:()=>
+  st('When you connect <b>Microsoft Defender for Endpoint (MDE)</b> to Intune, malware alerts turn into automatic instant access blocking!')+
+  fl(['User Opens Malware','MDE Risk = High','Intune Marks Non-Compliant','CA Cuts Off Email &amp; Files!'])+
+  ul([
+    'Enable link under <code>Endpoint security &rsaquo; Microsoft Defender for Endpoint</code>.',
+    'Inside Compliance Policy, set Max Device Risk Score to <b>Low</b> or <b>Medium</b>.'
+  ])},
+
+{m:'Mod 7 • Compliance & CA', t:'Troubleshooting Non-Compliant Laptops', b:()=>
+  ul([
+    '<b>Step 1:</b> Open <code>Devices &rsaquo; All devices &rsaquo; [PC] &rsaquo; Device compliance</code> &rarr; click failing policy &rarr; spot the exact red rule.',
+    '<b>Step 2:</b> Health Attestation quirks (BitLocker/SecureBoot): reboot laptop &amp; verify TPM/BIOS.',
+    '<b>Step 3:</b> Check tenant toggle <i>“Mark devices with no compliance policy assigned as Not compliant”</i>!',
+    '<b>Step 4:</b> Sync device and allow ~15 min for Entra sign-in token refresh; verify <code>AzureAdPrt: YES</code> in <code>dsregcmd /status</code>.'
+  ])},
+
+// MODULE 8: APP MANAGEMENT (63–72)
+{m:'Mod 8 • App Management', t:'All Intune App Types (Which One to Pick?)', b:()=>
+  tb(['App Type','Best Used For'],[
+    ['<b>Microsoft Store (new)</b>','Free everyday tools (7-Zip, VLC, Notepad++, Company Portal) via Winget'],
+    ['<b>Windows App (Win32)</b>','<b>Gold standard!</b> Custom EXEs, MSIs, scripts, reg fixes &amp; dependencies'],
+    ['<b>LOB (.msi)</b>','Simple single MSI (avoid mixing with Win32 during Autopilot ESP!)'],
+    ['<b>Microsoft 365 Apps</b>','Word, Excel, PPT, Outlook, Teams + automatic channel updates'],
+    ['<b>Enterprise App Mgmt (EAM)</b>','Pre-packaged auto-updating 3rd-party catalog (Intune Suite add-on)']
+  ])},
+
+{m:'Mod 8 • App Management', t:'Win32 Packaging — Wrapping .intunewin Step-by-Step', b:()=>
+  st('Intune cannot push a raw <code>setup.exe</code> folder directly. First you “zip &amp; encrypt” it into a single <b><code>.intunewin</code></b> file using Microsoft’s free <b>Win32 Content Prep Tool</b> (<code>IntuneWinAppUtil.exe</code>)!')+
+  cm('# 1. Put setup.exe + helper files inside C:\\Pkg\\Source\n# 2. Run Content Prep Tool:\nIntuneWinAppUtil.exe -c "C:\\Pkg\\Source" -s "setup.exe" -o "C:\\Pkg\\Out" -q\n\n# Common Silent Install Commands:\nmsiexec /i "app.msi" /qn /norestart\nsetup.exe /S /VERYSILENT /NORESTART')+
+  tp('Always test your silent command inside a <b>SYSTEM</b> cmd prompt using <code>PsExec.exe -s -i cmd.exe</code> — because Intune installs software as SYSTEM, not as you!')},
+
+{m:'Mod 8 • App Management', t:'Official Win32 App Creation Flowchart', b:()=>
+  st('Follow this exact top-to-bottom sequence inside the Intune portal whenever adding a Win32 package:')+
+  im('win32','Official Microsoft Learn Win32 App Deployment Flowchart','<b>Notice the diamond branch:</b> Manual detection rules (MSI, File/Folder, or Registry) handle 90% of apps; use a Custom PowerShell Detection Script for complex checks. Always set Return Codes cleanly at the bottom!','https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32',['Upload .intunewin','Install Command','Requirements','Detection Rule','Return Codes'])},
+
+{m:'Mod 8 • App Management', t:'Detection Rules, Dependencies & Supersedence', b:()=>
+  ul([
+    '<b>Detection Rule (Required!):</b> Answers “Is this app already installed?” — prevents endless reinstall loops! Types: MSI GUID, File/Folder version, Registry key, or PowerShell script (<code>Exit 0</code> + text output = Installed!).',
+    '<b>Dependencies:</b> Auto-install prerequisite (e.g., VC++ Runtime) first.',
+    '<b>Supersedence:</b> Seamlessly upgrade Old App v1 &rarr; New App v2 (<i>Update in place</i> or <i>Uninstall old then install new</i>).',
+    '<b>Key Return Codes:</b> <code>0 / 1707</code> = Success, <code>3010</code> = Soft Reboot, <code>1641</code> = Hard Reboot, <code>1618</code> = Retry.'
+  ])},
+
+{m:'Mod 8 • App Management', t:'Required vs Available vs Uninstall Assignments', b:()=>
+  tb(['Intent','What Employee Sees','Supported Target'],[
+    ['<b>Required</b>','Installs silently in background (mandatory)','User or Device groups'],
+    ['<b>Available</b>','Shows in <b>Company Portal</b> for optional click','<b>User Groups ONLY</b>'],
+    ['<b>Uninstall</b>','Silently removes app if detected','User or Device groups']
+  ])+
+  wn('Never assign the SAME app as <i>Required</i> and <i>Uninstall</i> to overlapping groups — use clean <b>Exclude groups</b>!')},
+
+{m:'Mod 8 • App Management', t:'Intune Management Extension (IME) Explained', b:()=>
+  st('Whenever you assign a Win32 app, PowerShell script, or Remediation, Intune quietly installs a small Windows service named <b>Microsoft Intune Management Extension</b> (IME).')+
+  ul([
+    '<b>Polls roughly every 60 minutes</b> for new Win32 apps &amp; scripts (faster at boot &amp; ESP).',
+    '<b>Staging Path:</b> Downloads encrypted package &rarr; <code>C:\\Program Files (x86)\\Microsoft Intune Management Extension\\Content\\Incoming</code> &rarr; decrypts &amp; runs from <code>C:\\Windows\\IMECache</code>.',
+    '<b>Instant Refresh Trick:</b> Run <code>Restart-Service IntuneManagementExtension</code> in Admin PowerShell!'
+  ])},
+
+{m:'Mod 8 • App Management', t:'IME Log Files & Reading with CMTrace', b:()=>
+  pt('C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\')+
+  ul([
+    '<b>IntuneManagementExtension.log:</b> Main Win32 download, decrypt, detection &amp; exit code log!',
+    '<b>AppWorkload.log:</b> Detailed Win32 Delivery Optimization &amp; install pipeline.',
+    '<b>AgentExecutor.log:</b> PowerShell script execution logs.',
+    '<b>HealthScripts.log:</b> Intune Remediations results &amp; outputs.'
+  ])+
+  tp('Open these logs with <b>CMTrace.exe</b> or <b>OneTrace</b> (free in ConfigMgr tools) — failed lines automatically turn bright red! Search by the app’s <b>GUID</b> copied from the Intune browser URL.')},
+
+{m:'Mod 8 • App Management', t:'Troubleshooting Win32 App Failures (Fast Fix)', b:()=>
+  fl(['Check Portal Error','Open IME Log','Find App GUID','Inspect Exit Code','Test as SYSTEM'])+
+  ul([
+    '<b>0x87D1041C (“Not detected after install”):</b> Installer finished (exit 0), but your Detection Rule didn’t match! Check <b>32-bit vs 64-bit</b> registry toggle (WOW6432Node) &amp; version typo.',
+    '<b>Exit Code 1618:</b> Another MSI install is running — retry shortly.',
+    '<b>Force Reinstall (Test PC):</b> Delete app GUID key under <code>HKLM\\SOFTWARE\\Microsoft\\IntuneManagementExtension\\Win32Apps\\&lt;SID&gt;\\&lt;AppGUID&gt;</code> &amp; restart IME service!'
+  ])},
+
+{m:'Mod 8 • App Management', t:'Deploying Microsoft 365 Apps & Edge', b:()=>
+  pt('Apps &rsaquo; Windows &rsaquo; Add &rsaquo; Microsoft 365 Apps (Windows 10 and later)')+
+  ul([
+    'Pick included apps (Word, Excel, Teams, Outlook), 64-bit, Language, &amp; tick <b>Remove other MSI versions</b>.',
+    '<b>Update Channels:</b> <i>Current</i> (fastest features), <i>Monthly Enterprise</i> (balanced production), <i>Semi-Annual Enterprise</i> (strict stability).',
+    'Manage <b>Microsoft Edge</b> extensions, bookmarks, homepage &amp; smartscreen directly in <b>Settings Catalog</b>!'
+  ])},
+
+{m:'Mod 8 • App Management', t:'Enterprise App Management (3rd-Party Auto-Patching)', b:()=>
+  st('Manually repackaging Chrome, Zoom, Adobe Reader, and 7-Zip every single time a vulnerability hits takes hours every week! <b>Enterprise App Management (EAM)</b> gives you Microsoft-hosted pre-packaged installers with auto-updating supersedence.')+
+  ul([
+    'Reduces third-party CVE patching turnaround from weeks down to roughly same-day / next-day.',
+    'Includes pre-built silent install strings &amp; detection rules.',
+    'Requires Intune Suite / EAM add-on license — verify current tenant eligibility.'
+  ])},
+
+// MODULE 9: MAM (73–76)
+{m:'Mod 9 • MAM', t:'MAM-WE: Protecting BYOD Without Enrolling Phones', b:()=>
+  st('Employees hate IT wiping their personal phones! <b>App Protection Policies (MAM-WE)</b> draw a “safety bubble” around ONLY Outlook, Teams, and OneDrive — leaving WhatsApp, photos, and personal Gmail completely untouched!')+
+  im('mam','Official Microsoft MAM App Protection Bubble','<b>See the orange border:</b> Intune protects Corporate documents inside Word/Excel/PowerPoint/Outlook while blocking saves or copy/paste down into personal apps below!','https://learn.microsoft.com/en-us/intune/app-management/protection/overview',['Work Outlook','Policy Container','Block Copy/Paste','Personal Apps Safe'])+
+  wn('Assign App Protection Policies to <b>USER Groups ONLY</b> (never Device Groups!).')},
+
+{m:'Mod 9 • MAM', t:'Data Transfer (DLP), App PIN & Conditional Launch', b:()=>
+  ul([
+    '<b>Data Protection:</b> Block <i>Save As</i> to personal Drive/iCloud; restrict Cut/Copy/Paste strictly to <i>Policy-managed apps</i>; disable printing/screenshots.',
+    '<b>Access Requirements:</b> Require 4–6 digit App PIN (or FaceID/Fingerprint).',
+    '<b>Conditional Launch:</b> Block/Wipe work app data if device is <b>Rooted/Jailbroken</b>, OS too old, or offline past 90 days!'
+  ])},
+
+{m:'Mod 9 • MAM', t:'Multi-Identity & Managed Edge Links', b:()=>
+  ul([
+    '<b>Multi-Identity:</b> Outlook can hold both personal Gmail AND corporate work mail — Intune rules trigger ONLY when touching corporate emails/files!',
+    '<b>Managed Browser:</b> Force links clicked inside work Outlook/Teams to open inside <b>Microsoft Edge</b> so corporate web docs never spill into personal Chrome/Safari.'
+  ])},
+
+{m:'Mod 9 • MAM', t:'App Configuration & Selective Wipe (Leavers!)', b:()=>
+  pt('Apps &rsaquo; App selective wipe &rsaquo; Create wipe request')+
+  ul([
+    '<b>App Config Policies:</b> Pre-configure Outlook server settings, disable Focused Inbox, or pass custom keys silently.',
+    '<b>Selective Wipe:</b> When a BYOD employee resigns, select User + Device &rarr; Intune erases ONLY corporate Outlook/Teams cache the next time the app connects — zero damage to personal photos!'
+  ])},
+
+// MODULE 10: WINDOWS UPDATES (77–81)
+{m:'Mod 10 • Windows Updates', t:'Update Rings (WUfB), Deferrals & Deadlines', b:()=>
+  st('Never patch 5,000 laptops on the same night! Roll out monthly updates in safe concentric waves called <b>Update Rings</b>.')+
+  fl(['Ring 0: IT Test (0d)','Ring 1: Pilot 10% (4d)','Ring 2: Broad Prod (7–10d)','Ring 3: Critical/VIP (14d)'])+
+  ul([
+    '<b>Quality Deferral:</b> 0–30 days (monthly Patch Tuesday security updates).',
+    '<b>Feature Deferral:</b> 0–365 days (big annual Win11 upgrades).',
+    '<b>Deadlines &amp; Grace:</b> Force install + gentle reboot reminder after X days so laptops stop skipping patches for months!'
+  ])},
+
+{m:'Mod 10 • Windows Updates', t:'Feature Updates, Expedite & Driver Policies', b:()=>
+  ul([
+    '<b>Feature Updates Policy:</b> Pins your target Windows version (e.g., Win11 24H2 / 25H2) cleanly — set Ring Feature Deferral = <b>0 days</b> when using it!',
+    '<b>Expedited Quality Updates:</b> Emergency zero-day override pushing critical patches immediately ahead of normal rings.',
+    '<b>Driver &amp; Firmware Management:</b> Review, approve, or pause OEM driver/BIOS updates per ring.'
+  ])},
+
+{m:'Mod 10 • Windows Updates', t:'Windows Autopatch (Automated Update Rings!)', b:()=>
+  st('Tired of manually shuffling devices between Update Ring spreadsheets every month? <b>Windows Autopatch</b> automates Test, First, Fast, and Broad rings + pauses automatically if updates cause crashes!')+
+  im('apatch','Official Windows Autopatch Groups Architecture','<b>How Autopatch manages waves:</b> Cloud service groups automatically keep balanced ratios of hardware models inside Test &rarr; First &rarr; Fast &rarr; Broad rings across OS, Drivers, Edge, and M365 Apps!','https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview',['Test Ring','First Ring','Fast Ring','Broad Ring'])+
+  tp('Verify Windows/M365 E3/E5 eligibility before enabling Autopatch.')},
+
+{m:'Mod 10 • Windows Updates', t:'Delivery Optimization & Connected Cache', b:()=>
+  ul([
+    '<b>Delivery Optimization (DO):</b> Lets laptops on the same office Wi-Fi share downloaded Windows update chunks peer-to-peer over LAN instead of 100 laptops pulling 4 GB from the internet separately!',
+    'Recommended Mode: <code>HTTP blended with peering behind same NAT (1)</code>.',
+    '<b>Connected Cache (MCC):</b> Local branch server caching Win updates, Store apps &amp; Win32 packages.'
+  ])},
+
+{m:'Mod 10 • Windows Updates', t:'Patch Reporting, Logs & Rollbacks', b:()=>
+  ul([
+    '<b>Reports:</b> <code>Reports &rsaquo; Windows updates</code> shows ready, installing, failed, &amp; alert rings.',
+    '<b>Readable Update Log:</b> Run <code>Get-WindowsUpdateLog</code> in PowerShell to convert ETW traces to Desktop TXT.',
+    '<b>Emergency Pause/Rollback:</b> Inside Update Ring Overview, click <b>Pause</b> (up to 35 days) or <b>Uninstall</b> (Feature/Quality rollback window).'
+  ])},
+
+// MODULE 11: ENDPOINT SECURITY, LAPS, EPM, ANALYTICS, REMEDIATIONS (82–94)
+{m:'Mod 11 • Security', t:'Security Baselines (One-Click Hardening)', b:()=>
+  st('Microsoft Security Baselines bundle hundreds of expert-recommended hardening switches (Defender, Edge, BitLocker defaults) aligned to enterprise benchmarks.')+
+  wn('Baselines frequently overlap with your Settings Catalog policies — always pilot on a test group first and resolve any duplicate Conflicts cleanly!')},
+
+{m:'Mod 11 • Security', t:'Antivirus, Firewall & Attack Surface Reduction', b:()=>
+  ul([
+    '<b>Defender Antivirus:</b> Real-time protection, Cloud-delivered protection, PUA blocking, scheduled quick scans.',
+    '<b>Windows Firewall:</b> Domain/Private/Public ON + custom inbound/outbound port rules.',
+    '<b>ASR Rules:</b> Blocks common malware tricks (Office spawning PowerShell, credential stealing). <b>Golden rule:</b> Run in <b>Audit Mode</b> for 2–4 weeks first, inspect false positives, THEN flip to <b>Block</b>!'
+  ])},
+
+{m:'Mod 11 • Security', t:'MDE Integration & Security Tasks Loop', b:()=>
+  fl(['Defender Spots CVE','SecOps Creates Task','Shows in Intune Portal','IT Updates App','Syncs Closed!'])+
+  pt('Endpoint security &rsaquo; Security tasks')+
+  ul(['Connects Security Operations (SecOps) and IT Endpoint Engineers directly inside one portal — goodbye messy vulnerability Excel sheets!'])},
+
+{m:'Mod 11 • Security', t:'Windows LAPS Overview (No Permanent Admin!)', b:()=>
+  st('If 1,000 laptops share the SAME local Admin password, ONE leaked password compromises the whole company! <b>Windows LAPS</b> gives every laptop a unique, rotating 16-character password backed up safely in Entra ID!')+
+  ul([
+    'Automatically rotates local admin password every X days (e.g., 30 days) or after each help desk use.',
+    'Replaces shared static passwords completely!'
+  ])},
+
+{m:'Mod 11 • Security', t:'Official Windows LAPS Architecture Diagram', b:()=>
+  im('laps','Official Microsoft Windows LAPS Architecture','<b>Trace the backup arrow:</b> Managed device runs <code>laps.dll</code> (via Intune CSP policy) &rarr; rotates local admin password &rarr; escrows encrypted password + expiry straight up to <b>Microsoft Entra ID</b> (or on-prem AD). Authorized admins read it with full audit logging!','https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview',['Intune Policy','laps.dll Rotates','Entra Backup','Audited Admin View'])+
+  wn('<b>Major Real-World Catch:</b> Built-in Intune roles (even Intune Admin!) typically lack the <b>Rotate Local Admin Password</b> button — build a Custom RBAC role!')},
+
+{m:'Mod 11 • Security', t:'Windows LAPS Policy Settings (Quick Lab)', b:()=>
+  pt('Endpoint security &rsaquo; Account protection &rsaquo; Create Policy &rsaquo; Local admin password solution (LAPS)')+
+  cm('Backup Directory: Backup the password to Azure AD only\nPassword Age Days: 30\nPassword Complexity: Large + Small + Numbers + Special\nPassword Length: 16 to 20\nPost Auth Action: Reset password &amp; logoff managed account (8 hrs)')+
+  tp('View key on test PC: <code>Devices &rsaquo; All devices &rsaquo; [PC] &rsaquo; Local admin password</code>.')},
+
+{m:'Mod 11 • Security', t:'Endpoint Privilege Management (EPM) Overview', b:()=>
+  st('Developers and field techs always beg for “local admin rights” — huge security risk! <b>EPM</b> keeps them as safe <b>Standard Users</b> while granting audited, just-in-time elevation ONLY for approved tools or network settings!')+
+  tb(['Elevation Type','How It Works'],[
+    ['<b>Automatic</b>','Trusted signed apps elevate silently'],
+    ['<b>User Confirmed</b>','User enters business reason + optional MFA'],
+    ['<b>Support Approved</b>','Help desk approves ticketed request (works for shared PCs too!)']
+  ])+
+  tp('Requires Intune Suite / EPM add-on license.')},
+
+{m:'Mod 11 • Security', t:'EPM Guardrails & Deny Rules (Safety First!)', b:()=>
+  ul([
+    'Match approved installers by <b>Certificate Publisher + File Hash</b> — NEVER by bare filename (malware can rename itself <code>setup.exe</code>!).',
+    'Create explicit <b>Deny</b> rules blocking arbitrary elevation of <code>cmd.exe</code> or raw <code>powershell.exe</code>.',
+    'Review EPM audit reports monthly to catch risky child-process spawns.'
+  ])},
+
+{m:'Mod 11 • Security', t:'Remote Help vs Quick Assist vs TeamViewer', b:()=>
+  tb(['Tool','UAC Elevation?','Intune RBAC &amp; Audit?','Cost'],[
+    ['<b>Intune Remote Help</b>','<b>Yes!</b>','Yes + Compliance warning','Add-on license'],
+    ['<b>Quick Assist</b>','No','No','Free built-in'],
+    ['<b>TeamViewer Connector</b>','Yes','Via TeamViewer','Paid license']
+  ])},
+
+{m:'Mod 11 • Security', t:'Endpoint Analytics — Catching Slow Laptops Early', b:()=>
+  pt('Reports &rsaquo; Endpoint analytics')+
+  ul([
+    '<b>Startup Performance:</b> Shows exact boot time &amp; slow login scripts dragging productivity.',
+    '<b>Application Reliability:</b> Spots crashing apps across 1,000 PCs before users flood Help Desk.',
+    '<b>Work from Anywhere:</b> Windows 11 hardware readiness (TPM 2.0, CPU, RAM) &amp; battery scores!'
+  ])},
+
+{m:'Mod 11 • Security', t:'Using Analytics Scores for Budget & Fixes', b:()=>
+  ul([
+    'Compare your org baseline directly against Microsoft global medians.',
+    'Export CPU/RAM bottleneck scores to prove to management WHICH old laptops need replacement.',
+    'Connect top crashing issues directly to automated <b>Intune Remediations</b>!'
+  ])},
+
+{m:'Mod 11 • Security', t:'Platform Scripts vs Intune Remediations', b:()=>
+  tb(['Feature','Platform Scripts','Intune Remediations'],[
+    ['Runs','<b>Once</b> (unless edited)','<b>Scheduled</b> (hourly/daily/weekly) or <b>On-demand</b>'],
+    ['Pair','1 single .ps1 file','<b>Detection.ps1 + Remediation.ps1</b>'],
+    ['Help Desk Button','No','Yes! (<i>Run Remediation</i> remote task)']
+  ])+
+  tp('Logic rule: Detection returns <code>Exit 0</code> = Healthy (stop). Returns <code>Exit 1</code> = Problem found (auto-runs Remediation.ps1!).')},
+
+{m:'Mod 11 • Security', t:'Self-Healing Remediation Examples (PowerShell)', b:()=>
+  pt('Devices &rsaquo; Manage devices &rsaquo; Scripts and remediations')+
+  cm('# Sample Detection.ps1 — Flag uptime &gt; 14 days\n$up = (Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime\nif ($up.TotalDays -gt 14) { Write-Output "Uptime &gt; 14d"; exit 1 }\nelse { Write-Output "Healthy"; exit 0 }')+
+  ul([
+    '<b>Built-in Microsoft packages:</b> Clear expired user certs, refresh stale Group Policy (&gt;7 days).',
+    '<b>Custom IT wins:</b> Clean bloated <code>%TEMP%</code> folders, restart broken Print Spooler or VPN service, show user reboot toast!',
+    'Keep Detection output strings static (no changing timestamps) for crisp reporting.'
+  ])},
+
+// MODULE 12: BITLOCKER (95–100) — PAGE 98 IS BITLOCKER POLICY CREATION!!
+{m:'Mod 12 • BitLocker', t:'Disk Encryption Basics & Hardware Prerequisites', b:()=>
+  st('If a company laptop is stolen on a train, <b>BitLocker</b> scrambles the entire hard drive so the thief cannot pull out the SSD and read company files!')+
+  bx('4 Mandatory Checks Before Turning On BitLocker',[
+    '<b>1. OS &amp; Identity:</b> Windows 10/11 Pro/Ent/Edu + <b>Entra Joined</b> or <b>Hybrid Joined</b>.',
+    '<b>2. TPM Chip:</b> TPM 1.2+ (<b>TPM 2.0 required</b> for Win11) — check via <code>tpm.msc</code>.',
+    '<b>3. UEFI + Secure Boot:</b> Native UEFI BIOS (NOT Legacy CSM) + Secure Boot ON.',
+    '<b>4. WinRE Enabled:</b> Confirm with <code>reagentc /info</code>!'
+  ])+
+  wn('Verify NO 3rd-party encryption (McAfee/Sophos) is already running — stacking two encryptors causes boot loops!')},
+
+{m:'Mod 12 • BitLocker', t:'Cipher Strength & OS/Fixed/USB Drive Modes', b:()=>
+  tb(['Drive / Setting','Best Practice Choice'],[
+    ['<b>Cipher Strength</b>','<b>XTS-AES 256-bit</b> (strongest standard for modern SSDs)'],
+    ['<b>OS Drive (C:)</b>','Used-Space on factory-new PCs; Full Encryption on reused PCs'],
+    ['<b>Fixed Data Drive (D:)</b>','Encrypt + Auto-unlock + Escrow key to Entra ID'],
+    ['<b>Removable USB</b>','Require encryption (BitLocker To Go) to stop data leaks']
+  ])+
+  tp('Need explicit Used-Space vs Full control? Configure that setting inside <b>Settings Catalog &rsaquo; BitLocker</b>.')},
+
+{m:'Mod 12 • BitLocker', t:'How Silent BitLocker Works (2 Intune Policy Paths)', b:()=>
+  st('Employees get confused if Windows pops up “Save your BitLocker key to USB!” — <b>Silent BitLocker</b> encrypts the drive quietly in the background and saves the 48-digit recovery key straight to Microsoft Entra ID!')+
+  tb(['Intune Path','Best Fit'],[
+    ['<b>Endpoint security &rsaquo; Disk encryption</b>','Cloud-native Entra-joined laptops (modern clean UI + PDE!)'],
+    ['<b>Devices &rsaquo; Config &rsaquo; Endpoint protection template</b>','Hybrid Entra-joined PCs needing granular AD/Entra backup switches']
+  ])+
+  bx('Exact Silent Rule Checklist (Zero User Popups!)',[
+    'Require Device Encryption = <b>Enabled</b>',
+    'Allow Warning For Other Disk Encryption = <b>Disabled / Block</b>',
+    'Allow Standard Users to Enable Encryption = <b>Allow</b>',
+    'TPM Startup PIN / Key / Key+PIN = <b>Do not allow</b>; TPM Startup = <b>Allow/Require TPM</b>.'
+  ])},
+
+{m:'Mod 12 • BitLocker', t:'BitLocker Encryption Policy Creation (Step-by-Step!)', b:()=>
+  st('Follow these exact 6 clicks inside Microsoft Intune to create a silent, production-ready BitLocker policy:')+
+  im('bl','Official Intune Disk Encryption Policy Creation Screen','<b>Exact Clicks:</b> Left Menu &rsaquo; <b>Endpoint security</b> &rsaquo; <b>Disk encryption</b> &rsaquo; <b>+ Create Policy</b> &rsaquo; Platform: <b>Windows</b> &rsaquo; Profile: <b>BitLocker</b>!','https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows',['Endpoint Security','Disk Encryption','+ Create Policy','Windows > BitLocker'])+
+  ul([
+    '<b>Step 1 (Basics):</b> Name: <code>WIN11-BitLocker-Silent-AES256</code> &rarr; Next.',
+    '<b>Step 2 (Base Settings):</b> Require device encryption = <b>Enable</b>; Warning for other disk encryption = <b>Block</b>; Standard user encryption during Entra join = <b>Allow</b>.',
+    '<b>Step 3 (OS Drive):</b> Encryption method = <b>XTS-AES 256-bit</b>; Recovery password = <b>Required (48-digit)</b>; Save recovery info to Entra ID = <b>Yes</b>; TPM startup = <b>Allow TPM</b> (PIN/Key = Do not allow).',
+    '<b>Step 4 (Fixed Drives):</b> Encrypt fixed data drives + backup keys to Entra ID.',
+    '<b>Step 5 (Assign):</b> Test on a <b>Pilot Device Group</b> first &rarr; Review + Create!'
+  ])+
+  cm('# Verify on pilot PC (Admin CMD):\nmanage-bde -status C:\n# Confirm: XTS-AES 256 | 100% Encrypted | Key Protectors: TPM + Numerical Password')},
+
+{m:'Mod 12 • BitLocker', t:'Recovery Keys, Self-Service & Help Desk RBAC', b:()=>
+  pt('Devices &rsaquo; Monitor &rsaquo; Encryption report &amp; All devices &rsaquo; [PC] &rsaquo; Recovery keys')+
+  ul([
+    '<b>Admin View:</b> Click <b>Show Recovery Key</b> (automatically writes an audit log entry under <code>KeyManagement</code> so nobody peeks secretly!).',
+    '<b>User Self-Service:</b> Controlled in Entra Device Settings — <code>No</code> lets users retrieve their own key at <code>myaccount.microsoft.com</code>; <code>Yes</code> locks recovery strictly to IT admins.',
+    '<b>Least Privilege:</b> Give L1 Help Desk a custom RBAC role with ONLY BitLocker view/rotate permissions!'
+  ])},
+
+{m:'Mod 12 • BitLocker', t:'Personal Data Encryption (PDE) & Troubleshooting', b:()=>
+  ul([
+    '<b>Personal Data Encryption (PDE):</b> Extra file-level encryption layer protecting Desktop/Documents/Pictures linked to Windows Hello credentials (sits right next to BitLocker in Disk encryption!).',
+    '<b>Stuck “Not Encrypted”? Check 4 Things:</b> (1) <code>reagentc /info</code> Enabled? (2) <code>manage-bde -protectors -get C:</code> shows TPM + Numerical Password? (3) Check <code>Event Viewer &rsaquo; Microsoft &rsaquo; Windows &rsaquo; BitLocker-API &rsaquo; Management</code>. (4) Confirm Entra device object exists so key escrow succeeds first!'
+  ])},
+
+// MODULE 13: OPS, REPORTING, GRAPH & MIGRATION (101–104)
+{m:'Mod 13 • Ops & Graph', t:'Remote Actions Matrix (Retire vs Wipe vs Fresh Start!)', b:()=>
+  st('Click the wrong button on a personal BYOD phone and you just erased an employee’s wedding photos! Memorize this table before touching Remote Actions:')+
+  tb(['Button','Personal Files','Work Data &amp; Apps','Enrolled After?'],[
+    ['<b>Sync</b>','Kept','Refreshes policies now','Yes'],
+    ['<b>Retire</b>','<b>Kept safe!</b>','Removes work mail/apps','No'],
+    ['<b>Wipe</b>','<b>ERASED!</b>','Factory reset','No'],
+    ['<b>Fresh Start</b>','Optional keep','Removes OEM bloatware','Yes (optional)']
+  ])+
+  wn('BYOD leaver = <b>Retire</b> (or MAM Selective Wipe). Lost/returned corporate laptop = <b>Wipe</b>!')},
+
+{m:'Mod 13 • Ops & Graph', t:'Azure Log Analytics & KQL Queries', b:()=>
+  pt('Tenant administration &rsaquo; Diagnostic settings &rsaquo; Send to Log Analytics')+
+  ul([
+    'Stream <b>AuditLogs</b>, <b>OperationalLogs</b>, <b>DeviceComplianceOrg</b>, &amp; <b>Devices</b> to keep history long-term &amp; fire instant Teams alerts when risky role edits happen!'
+  ])+
+  cm('// KQL: Non-compliant Windows PCs in last 24h\nIntuneDevices\n| where TimeGenerated &gt; ago(24h) and OS == "Windows" and CompliantState != "Compliant"\n| summarize count() by DeviceName, Model, LastContact')},
+
+{m:'Mod 13 • Ops & Graph', t:'Microsoft Graph PowerShell SDK Automation', b:()=>
+  st('Stop clicking 500 times inside the portal! <b>Microsoft Graph API</b> lets PowerShell talk straight to Intune cloud data in seconds.')+
+  cm('Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All"\n$cut = (Get-Date).AddDays(-90)\nGet-MgDeviceManagementManagedDevice -All |\n  Where-Object { $_.OperatingSystem -eq "Windows" -and $_.LastSyncDateTime -lt $cut } |\n  Select DeviceName, UserPrincipalName, LastSyncDateTime | Export-Csv stale_pcs.csv -NoType')+
+  tp('Production rule: Run automation with an <b>Entra App Registration / Managed Identity</b> (least-privilege permissions), never your personal admin password!')},
+
+{m:'Mod 13 • Ops & Graph', t:'15,000-Device SCCM Migration & Offboarding Plan', b:()=>
+  bx('4-Phase Enterprise Migration',[
+    '<b>1. Prep:</b> Co-Management Cloud Attach, licenses, Entra Hybrid Sync &amp; firewall endpoints.',
+    '<b>2. Pilot (1–5%):</b> Move Compliance &amp; Endpoint Protection first; migrate GPOs via GP Analytics.',
+    '<b>3. Waves (10/25/50%):</b> Shift Windows Updates (Autopatch) &amp; Win32 Apps monitored by Endpoint Analytics.',
+    '<b>4. Steady State:</b> All new buys ship 100% <b>Autopilot</b>!'
+  ])+
+  bx('Quick Employee Offboarding Sequence',[
+    'Block Entra sign-in + Revoke tokens &rarr; Retire/Selective Wipe BYOD &rarr; Remote Lock/Wipe corporate laptop upon return &rarr; Rotate LAPS/BitLocker keys if exposed.'
+  ])},
+
+// MODULE 14: INTERVIEW Q&A (105–114) — 30 PRACTICAL BEGINNER-TO-L3 SPOKEN ANSWERS!
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — L1 Basics (Q1–Q3)', b:()=>
+  qa('L1','What is Microsoft Intune in simple words, and how is it different from SCCM?','Intune is Microsoft’s cloud service for managing laptops and phones over the normal internet — no office servers or VPN needed. SCCM excels at on-prem imaging and big LAN apps, while Intune handles remote devices, mobile MDM/MAM, and Autopilot. Companies often run both together via Co-Management.','SaaS cloud, HTTPS 443, multi-OS, Co-Management')+
+  qa('L1','What is the difference between MDM and MAM?','MDM manages the whole device — great for company laptops where IT controls BitLocker, Wi-Fi, and full Wipe. MAM protects ONLY work data inside apps like Outlook and Teams — ideal for personal phones so IT never touches personal photos or WhatsApp.','Full device vs app container, BYOD privacy')+
+  qa('L1','Configuration Profile vs Compliance Policy — explain simply.','A Configuration Profile pushes and ENFORCES settings, like turning Firewall ON. A Compliance Policy simply CHECKS rules — like checking if Firewall IS ON — and sends a Compliant or Non-compliant signal to Conditional Access.','Enforces vs Checks')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — L1 Enrollment & BYOD (Q4–Q6)', b:()=>
+  qa('L1','List the prerequisites for Windows Automatic MDM enrollment.','Five checks: Intune license, Entra ID P1 or P2 license, MDM user scope set to All or Some including that user, Enrollment Restrictions allowing Windows MDM and ownership type, and outbound HTTPS 443 access.','Entra P1/P2 + MDM scope + restrictions')+
+  qa('L1','Name the 3 options inside Settings > Access work or school > Connect.','First, typing work email directly makes it Entra Registered for personal BYOD. Second, the Alternate link “Join this device to Entra ID” creates a corporate Entra Join. Third, “Enroll only in device management” enrolls into MDM without joining Entra. Users can also use Company Portal or the M365 app popup.','Registered vs Joined vs MDM-Only')+
+  qa('L1','What happens if a user is in both MDM and WIP user scopes?','On a corporate laptop, MDM wins and enrolls into Intune. On a personal BYOD laptop, WIP wins and blocks Intune enrollment! That is why we normally set WIP scope to None.','WIP precedence on personal devices')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — Event Viewer L1/L2 (Q7–Q9)', b:()=>
+  qa('L1','Where do you find Intune enrollment logs and what are IDs 4, 6, 8, 10, 16, 72, 75?','In Event Viewer under Applications and Services Logs > Microsoft > Windows > DeviceManagement-Enterprise-Diagnostics-Provider > Admin. Like a relay race: 4 sends policy request, 6 processes response, 8 sends cert request, 10 parses cert response, 16 configures OMA-DM, 72 confirms MDM Enroll succeeded, and 75 confirms Auto MDM Enroll succeeded.','Sequential reading + Event 72/75 hr=0x0')+
+  qa('L2','A device shows Event ID 76 with 0x8018002b or 0x80180026. How do you troubleshoot?','I first read Event ID 90 right above it for token errors, then run dsregcmd /status to check Join state, PRT, and MDM URLs. I verify license propagation, remove stale accounts under Access work or school, and check for leftover GUID keys under HKLM\\SOFTWARE\\Microsoft\\Enrollments.','Event 90 + dsregcmd + stale registry')+
+  qa('L2','Does Task Scheduler Event 102 prove auto-enrollment succeeded?','No! Event 107 means the task started and 102 only means it finished running — even if enrollment failed! I always confirm success using MDM Event ID 72 or 75, or failure via ID 76.','102 != success')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — Autopilot & ESP L2 (Q10–Q12)', b:()=>
+  qa('L2','Classic Autopilot V1 vs Device Preparation — what changed?','V1 needs a 4K Hardware Hash uploaded beforehand and supports Hybrid Join and Pre-Provisioning. Device Preparation needs NO hardware hash, works on Entra-joined Win11 with Device Association/Corporate Identifiers, deploys up to 25 apps/scripts via enrollment-time grouping, and has near real-time monitoring.','Zero-hash + enrollment-time grouping')+
+  qa('L2','Autopilot gets stuck on ESP Account Setup. What do you do?','Press Shift+F10, export diagnostics with mdmdiagnosticstool.exe, and open IME logs in CMTrace. Usually it is mixing LOB MSI and Win32 apps (installer lock), a Conditional Access policy blocking before compliance finishes, a bad silent Win32 command, or a firewall dropping endpoints.','Shift+F10 + MSI/Win32 contention + CA')+
+  qa('L2','Why does Autopilot Hybrid Join throw 0x80070774?','Almost always either the laptop cannot reach an on-prem Domain Controller during OOBE for the offline domain join blob, OR the linked Entra ID device object was accidentally deleted — fixed by deleting the Autopilot entry and re-importing the hash.','DC line-of-sight vs deleted Entra object')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — Win32 Apps & IME L2 (Q13–Q15)', b:()=>
+  qa('L2','A Win32 app installed fine locally, yet Intune says Failed (0x87D1041C). Why?','The installer returned exit code 0, but IME checked my Detection Rule afterward and could not find it! Common causes are a wrong version string, 32-bit vs 64-bit registry mismatch (WOW6432Node), or User vs System context mismatch.','Detection rule mismatch + WOW6432Node')+
+  qa('L2','How do you force a Win32 app retry immediately on a test PC?','Delete that app’s GUID key under HKLM\\SOFTWARE\\Microsoft\\IntuneManagementExtension\\Win32Apps\\<UserSID>\\<AppGUID>, then run Restart-Service IntuneManagementExtension and watch IntuneManagementExtension.log in CMTrace.','Registry key + service restart + IME log')+
+  qa('L2','Why choose Assignment Filters over Dynamic Groups?','Dynamic groups update on a background schedule with latency. Assignment Filters evaluate in real time right at device check-in — great for cleanly excluding BYOD or specific laptop models without building dozens of slow nested groups.','Real-time evaluation + simpler architecture')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — Conflicts & CA L2 (Q16–Q18)', b:()=>
+  qa('L2','500 laptops show Configuration Profile Conflict. How do you fix it?','Open one device > Device configuration > click the conflicted setting > view Conflicting profiles. Consolidate into ONE clean Settings Catalog policy, strip duplicate keys from old templates/baselines, and use Exclude groups or Filters cleanly.','Conflicting profiles blade + Settings Catalog')+
+  qa('L2','A compliant-looking laptop is still blocked from Outlook by Conditional Access. Why?','I check Entra Sign-in Logs > Conditional Access tab to see which rule fired, verify compliance policy assignment & grace period, confirm the laptop holds a valid Primary Refresh Token (AzureAdPrt: YES via dsregcmd /status), and verify the user isn’t in an unmanaged browser profile.','Sign-in Logs + PRT + browser identity')+
+  qa('L2','How do you roll out a new Conditional Access policy safely?','Always deploy in Report-only mode for 1 to 2 weeks first to review real user impact in Sign-in Logs, and ALWAYS exclude two emergency cloud-only Break-Glass accounts so admins can never lock themselves out!','Report-only + Break-Glass accounts')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — BitLocker, LAPS & EPM (Q19–Q21)', b:()=>
+  qa('L2','How do you make BitLocker encrypt silently with zero prompts?','Confirm TPM, UEFI, Secure Boot, WinRE, Entra/Hybrid Join, and no 3rd-party encryption. In the policy enable Require Device Encryption, Block warning for other encryption, Allow standard user encryption, Allow/Require TPM startup, and set all PIN/Key options to Do not allow — backing up the 48-digit recovery key to Entra ID.','Exact silent flags + WinRE + Entra escrow')+
+  qa('L3','Your Help Desk holds Intune Administrator, yet cannot see “Rotate Local Admin Password” for LAPS. Why?','By design, neither built-in Help Desk nor Intune Administrator includes that remote task permission by default! You must build a Custom RBAC Role, enable Rotate Local Admin Password under Remote tasks, and assign it with clean scope.','Custom RBAC gap')+
+  qa('L3','How do you remove permanent local admin rights from 2,000 developers smoothly?','Convert them to Standard Users, layer Windows LAPS for audited break-glass IT passwords, configure EPM rules matching Certificate Publisher + File Hash for approved dev installers (plus Support-approved requests for exceptions), and add Deny rules blocking raw cmd/powershell elevations.','Standard User + LAPS + signed EPM rules')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — Hybrid, GPO & Offboarding L3 (Q22–Q24)', b:()=>
+  qa('L3','GPO auto-enroll throws Task Scheduler 7016 / 2149056522. What happened?','Orphaned registry keys remained under HKLM\\SOFTWARE\\Microsoft\\Enrollments from an old MDM or failed enroll. Backing up and removing the stale GUID subkey, running gpupdate /force, and verifying Event ID 75 fixes it cleanly.','Stale enrollment GUID + backup first')+
+  qa('L3','How do you migrate 300 legacy AD GPOs to Intune safely?','Export GPO XMLs, upload to Group Policy Analytics, retire obsolete OS rules, group supported settings cleanly into modular Settings Catalog policies, pilot with MDMWinsOverGP = 1, and unlink old GPOs only after confirming zero business impact.','Rationalize + GP Analytics + MDMWinsOverGP')+
+  qa('L3','An employee quits abruptly with a BYOD phone AND corporate laptop. Your steps?','Immediately block Entra sign-in and revoke refresh tokens. Trigger MAM Selective Wipe or Retire on the personal phone — NEVER Wipe personal data! Lock/Wipe the corporate laptop upon return (or hold for legal eDiscovery), and rotate LAPS/BitLocker keys if exposed.','Revoke tokens + Retire vs Wipe')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — PKI, KQL & Graph L3 (Q25–Q27)', b:()=>
+  qa('L3','Compare SCEP/NDES vs Cloud PKI for Wi-Fi certs on remote laptops.','SCEP + NDES requires on-prem ADCS, NDES servers, Intune Connector, and DMZ patching — great when legacy AD CA trust is mandatory. Cloud PKI removes all on-prem PKI infra with 100% cloud Root/Issuing CAs (Intune Suite add-on). Always push Trusted Root cert first in both!','Infra cost vs licensing + Root first')+
+  qa('L3','Design an automatic Teams alert if someone gets privileged role rights outside PIM.','Stream AuditLogs to Azure Log Analytics, run a scheduled KQL query catching non-PIM role assignments, fire an Azure Monitor Alert into Logic Apps or Power Automate, and post an Adaptive Card with Approve/Revoke buttons to the Security Teams channel using Graph API.','Diagnostics > KQL > Alert > Graph')+
+  qa('L3','Why never run production Intune Graph scripts with your personal admin account?','Personal accounts break during MFA/password changes, violate least privilege, muddy audit logs, and stop working if you leave. Production scripts use an Entra App Registration or Managed Identity with scoped Graph permissions and certificate rotation.','Service Principal + least privilege')},
+
+{m:'Mod 14 • Interview Q&A', t:'Interview Q&A — L3 Case Studies (Q28–Q30)', b:()=>
+  qa('L3','Case Study: Migrate 15,000 PCs from SCCM to Intune with zero downtime.','Stage 1: Enable Co-Management + Cloud Attach &amp; verify licenses/Hybrid sync. Stage 2: Pilot 1–5%, slide Compliance &amp; Endpoint Protection first. Stage 3: Move Updates (Autopatch) &amp; Apps in 10/25/50% waves gated by Endpoint Analytics. Stage 4: Ship all new refreshes via Autopilot until SCCM retires.','Phased workload sliders + analytics gates')+
+  qa('L3','Case Study: APNs expired overnight &amp; 800 iPhones stopped syncing. Why &amp; fix?','Either renewal missed the 365-day window OR someone renewed using a DIFFERENT Apple ID (changing the cert topic UID). Once broken past grace period, iPhones must be re-enrolled! Prevention: shared corporate Apple ID + 60/30/14-day Graph/calendar expiry alerts.','Same Apple ID UID rule + proactive alerts')+
+  qa('L3','Case Study: Which KPIs prove your Intune automation helped the business?','Measure before-vs-after across 4 metrics: (1) Zero-touch provisioning minutes per laptop (e.g., 90 min &rarr; 5 min), (2) Monthly ticket deflection after Self-Service + EPM + Remediations, (3) Patch compliance SLA days via Autopatch/EAM, and (4) Provisioning failure rate &amp; MTTR.','Ties IT automation directly to cost &amp; reliability')},
+];
+
+// =========================================================================
+// BOOK 2: WINDOWS AUTOPILOT — SEPARATE STANDALONE COPY (28 PAGES!)
+// =========================================================================
+const AUTOPILOT_PAGES = [
+// 1: Cover
+{cover:true, m:'Cover', t:'Windows Autopilot'},
+// 2: Welcome Story
+{m:'Start Here', t:'Why Windows Autopilot Replaced Old Imaging!', b:()=>
+  st('Remember the old days? A company bought 100 brand-new Dell laptops, shipped them ALL to the IT office, techs sat plugging USB sticks into every single one for 2 hours to wipe &amp; image them, boxed them back up, and couriered them again to employees! <b>Windows Autopilot kills ALL of that.</b> The laptop ships straight from Dell/HP/Lenovo to the employee’s home, connects to Wi-Fi, recognizes its own company identity in Microsoft’s cloud, installs apps/BitLocker automatically, and opens ready for work!')+
+  bx('What Is Inside This Separate Autopilot Copy',[
+    '<b>Pg 3:</b> Clickable Autopilot Index &amp; Live Search',
+    '<b>Pg 4–10:</b> Lifecycle Diagram, V1 vs Device Prep, Prereqs, Hash Capture &amp; Group Tags',
+    '<b>Pg 11–17:</b> All 4 Autopilot V1 Modes (User-Driven, Hybrid, Self-Deploying, Pre-Prov) + ESP!',
+    '<b>Pg 18–20:</b> Modern Zero-Hash <b>Autopilot Device Preparation</b>!',
+    '<b>Pg 21–25:</b> App Strategy, Reset vs Fresh Start, Diagnostics, Event IDs &amp; 500-PC Rollout',
+    '<b>Pg 26–28:</b> 12 Real Autopilot Interview Q&amp;As (L1–L3 Spoken Scripts!)'
+  ])+
+  say('“Windows Autopilot transforms factory-new Windows devices into business-ready corporate endpoints directly over the internet — eliminating custom golden images, shipping hops, and manual technician setup.”')},
+// 3: Auto-generated Clickable Index
+{idx:1, m:'Index', t:'Autopilot Copy — Master Clickable Index (Pg 4–28)'},
+
+{m:'Architecture', t:'The Complete Autopilot Lifecycle (Diagram)', b:()=>
+  im('aplife','Official Microsoft Windows Autopilot Lifecycle','<b>Trace the exact 3 steps:</b> (1) Vendor uploads Hardware ID (or admin harvests hash from existing PCs) &rarr; (2) Admin creates cloud Profile + Apps + ESP &rarr; (3) Employee simply unboxes, signs into Wi-Fi + work email, and gets a locked, compliant work PC!','https://learn.microsoft.com/en-us/autopilot/manual-registration',['1. Hardware ID','2. Cloud Profile','3. Direct Ship','4. Ready PC!'])+
+  im('apflow','Modern End-to-End Autopilot Flow (Visual Walkthrough)','<b>Great beginner view:</b> Follow dotted arrow 1 (Procure) &rarr; 2 (Upload to Intune) &rarr; 3 (Assign Groups, Apps, Security, Patching) &rarr; User boots PC &rarr; Ready!','https://cdn.sanity.io/images/0mv3wgxn/production/0f1b9cb11515e99f1ac565b83c5e62298475d225-919x807.png?w=919&auto=format',['Procure','Upload ID','Assign Policy','User Sign-in'])},
+
+{m:'Architecture', t:'Autopilot V1 vs Device Preparation (Compare!)', b:()=>
+  st('Microsoft now offers TWO Autopilot generations! Know both so interviewers see you are completely up-to-date:')+
+  tb(['Feature','Classic Autopilot (V1)','Autopilot Device Preparation'],[
+    ['<b>Hardware Hash?</b>','<b>YES</b> (4K CSV required)','<b>NO! Zero hash needed</b>'],
+    ['<b>OS Support</b>','Win10 &amp; Win11','Win11 (24H2+ / updated 22H2–23H2)'],
+    ['<b>Join Types</b>','Entra Joined + Hybrid AD','Entra Joined (cloud-native)'],
+    ['<b>Pre-Provisioning</b>','Yes (White Glove Win&times;5)','Not applicable (streamlined)'],
+    ['<b>App Delivery</b>','Unlimited via ESP','Up to <b>25 apps/scripts</b> via Enrollment-time group'],
+    ['<b>Monitoring</b>','ESP logs / Diagnostics','<b>Near real-time Monitor blade!</b>']
+  ])+
+  say('“I use classic Autopilot V1 when an org needs Hybrid Join, Pre-Provisioning, or OEM hash governance, and Device Preparation for cloud-native Win11 teams wanting fast zero-hash deployment and real-time reporting.”')},
+
+{m:'Setup', t:'Autopilot Prerequisites Checklist', b:()=>
+  bx('Check All 5 Before Running Your First Build',[
+    '<b>1. OS Edition:</b> Windows 10/11 Pro, Enterprise, or Education (NOT Home!).',
+    '<b>2. Identity &amp; Auto-Enroll:</b> Entra ID P1/P2 + Intune license + MDM User Scope = All/Some.',
+    '<b>3. Hardware:</b> TPM 2.0 required for Self-Deploying &amp; Pre-Provisioning (VM Hyper-V works too!).',
+    '<b>4. Network:</b> Outbound HTTPS 443 open with NO SSL inspection blocking Autopilot endpoints.',
+    '<b>5. Device Readiness:</b> Must sit at fresh <b>OOBE</b> (reset PC before testing!).'
+  ])+
+  tp('Lab tip: In Hyper-V, enable <b>TPM 2.0</b> inside VM Settings &rsaquo; Security, install Win11 Pro, take a clean <b>Checkpoint at OOBE region screen</b> — infinite fast Autopilot resets!')},
+
+{m:'Setup', t:'Required Network Ports & Endpoints', b:()=>
+  ul([
+    '<b>Autopilot Service:</b> <code>ztd.dds.microsoft.com</code>, <code>cs.dds.microsoft.com</code>, <code>login.live.com</code>',
+    '<b>Entra ID &amp; Intune:</b> <code>login.microsoftonline.com</code>, <code>enrollment.manage.microsoft.com</code>, regional <code>fef.*.manage.microsoft.com</code>',
+    '<b>TPM Attestation (Self-Deploy / Pre-Prov):</b> Vendor TPM endpoint URLs (Intel/AMD/Microsoft) on HTTPS 443!',
+    '<b>Time Sync:</b> UDP 123 (NTP) — bad clock breaks attestation certificates immediately!'
+  ])+
+  wn('Self-Deploying &amp; Pre-Provisioning often fail on strict guest Wi-Fi because TPM attestation URLs are blocked!')},
+
+{m:'Registration', t:'Step-by-Step: Capturing the 4K Hardware Hash', b:()=>
+  st('Every motherboard has a unique digital fingerprint called a <b>4K Hardware Hash (ZTDID)</b>. In a lab (or on existing laptops), grab it right at the OOBE screen:')+
+  ul([
+    '<b>Step 1:</b> At Windows OOBE Region screen, press <b><code>Shift + F10</code></b> to open Command Prompt.',
+    '<b>Step 2:</b> Type <code>powershell.exe</code> and hit Enter.',
+    '<b>Step 3:</b> Run the 3 commands below:'
+  ])+
+  cm('Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force\nInstall-Script -Name Get-WindowsAutopilotInfo -Force\n# Save to CSV (USB drive or C:\\HWID):\nGet-WindowsAutopilotInfo -OutputFile C:\\HWID\\hash.csv\n\n# OR upload DIRECTLY online into Intune (prompts Graph login):\nGet-WindowsAutopilotInfo -Online -GroupTag "BLR-LAPTOP"')},
+
+{m:'Registration', t:'Bulk Import, OEM Partners & Group Tags', b:()=>
+  pt('Devices &rsaquo; Enrollment &rsaquo; Windows Autopilot &rsaquo; Devices &rsaquo; Import')+
+  ul([
+    '<b>Option 1 — OEM / Reseller (Production!):</b> Give Dell/HP/Lenovo/CDW your Partner Center ID — they upload every newly purchased laptop’s hash directly to your tenant before shipping!',
+    '<b>Option 2 — Manual CSV Import:</b> Upload <code>hash.csv</code> (format: Serial, Windows Product ID, Hardware Hash, Group Tag).',
+    '<b>Option 3 — Convert Existing PCs:</b> Turn ON <i>“Convert all targeted devices to Autopilot”</i> inside Deployment Profile so existing Intune laptops register automatically!'
+  ])+
+  tp('<b>Power of Group Tags (OrderID):</b> Stamp laptops with tags like <code>IND-CORP</code>, <code>KIOSK</code>, or <code>DEV</code> — dynamic groups instantly apply the exact right profile &amp; apps!')},
+
+{m:'Registration', t:'Dynamic Entra Groups for Autopilot Tags', b:()=>
+  pt('Groups &rsaquo; New group &rsaquo; Security &rsaquo; Dynamic Device')+
+  cm('// ALL Autopilot registered devices\n(device.devicePhysicalIDs -any (_ -contains "[ZTDId]"))\n\n// ONLY devices tagged "IND-CORP"\n(device.devicePhysicalIds -any (_ -eq "[OrderID]:IND-CORP"))\n\n// ONLY Kiosk Self-Deploying devices\n(device.devicePhysicalIds -any (_ -eq "[OrderID]:KIOSK"))')+
+  wn('Wait ~15–30 minutes after importing a hash before rebooting OOBE — confirm <b>Profile status = Assigned</b> inside Intune Autopilot Devices first!')},
+
+{m:'Profiles', t:'Building an Autopilot V1 Deployment Profile', b:()=>
+  pt('Devices &rsaquo; Enrollment &rsaquo; Deployment profiles &rsaquo; Create profile &rsaquo; Windows PC')+
+  tb(['Profile Setting','Recommended Production Value'],[
+    ['<b>Convert targeted devices</b>','Yes (auto-captures existing PCs)'],
+    ['<b>Deployment mode</b>','User-Driven (employee laptops)'],
+    ['<b>Join to Entra ID as</b>','<b>Microsoft Entra joined</b> (cloud-native best!)'],
+    ['<b>License terms / Privacy</b>','<b>Hide</b> (clean fast user UX)'],
+    ['<b>User account type</b>','<b>Standard!</b> (NEVER Administrator!)'],
+    ['<b>Allow pre-provisioned</b>','Yes (only if tech pre-staging apps)'],
+    ['<b>Device name template</b>','e.g., <code>CORP-%SERIAL%</code> (max 15 chars!)']
+  ])},
+
+{m:'Modes', t:'Mode 1: User-Driven Microsoft Entra Join', b:()=>
+  st('This is the #1 everyday Autopilot mode — used by ~85% of modern cloud companies!')+
+  fl(['Unbox Laptop','Pick Country/Wi-Fi','Company Branded Welcome','Work Email + MFA','ESP Installs Apps','Ready Desktop!'])+
+  ul([
+    'Laptop shows <b>your company logo &amp; welcome name</b> right on the sign-in screen — instantly builds employee trust!',
+    'Employee types work email + password + MFA.',
+    'ESP locks desktop until required BitLocker/security/apps finish cleanly.'
+  ])+
+  tp('Assign user-friendly device naming like <code>BLR-%RAND:5%</code> or <code>CORP-%SERIAL%</code> (keep total length &le; 15 characters!).')},
+
+{m:'Modes', t:'Mode 2: User-Driven Hybrid Entra Join (AD)', b:()=>
+  st('Use this ONLY when your company still relies on legacy on-premises Active Directory Domain Join — it requires an extra bridge called the <b>Intune Connector for Active Directory (ODJ Connector)</b>!')+
+  ul([
+    '<b>Prereqs:</b> Install ODJ Connector on an AD-joined server, delegate Create Computer Object rights on target OU, create <b>Domain Join profile</b> in Intune.',
+    '<b>Catch:</b> Laptop MUST reach your on-prem Domain Controller during or right after OOBE (office LAN or pre-logon VPN!) — otherwise <code>0x80070774</code> fires!',
+    '<b>Best Practice:</b> Skip AD Domain Join check inside profile if shipping remote laptops with Always On VPN.'
+  ])},
+
+{m:'Modes', t:'Mode 3: Self-Deploying Mode (Kiosks & Signage)', b:()=>
+  st('No employee signs in at all! Turn the laptop/mini-PC on, plug in Ethernet (or Wi-Fi), walk away, and 15 minutes later it boots straight into a locked lobby kiosk or warehouse screen!')+
+  ul([
+    '<b>Strict Requirement:</b> Physical <b>TPM 2.0</b> + working TPM Attestation over internet!',
+    'No user affinity — assign ALL apps &amp; settings to <b>Device Groups</b>.',
+    'Pair with Windows Kiosk Mode configuration profile for locked single/multi-app display.'
+  ])+
+  wn('Self-Deploying does NOT support Hyper-V easily without hardware TPM attestation — test on real physical TPM 2.0 hardware!')},
+
+{m:'Modes', t:'Mode 4: Pre-Provisioning / White Glove (Win &times; 5)', b:()=>
+  st('Got heavy 5 GB CAD or ERP apps that take 45 minutes to download? Let IT technicians run the heavy part in the warehouse, <b>Reseal</b> the laptop, and ship it — the employee logs in and reaches desktop in 5 minutes!')+
+  fl(['Boot OOBE','Press Win Key 5 Times!','Pick Pre-Provisioning','Device Setup Runs','Click RESEAL (Green!)','Ship to Employee'])+
+  ul([
+    '<b>Tech Phase:</b> Installs all Device-targeted policies &amp; apps (SYSTEM context). Turns bright <b>GREEN</b> when done!',
+    '<b>User Phase:</b> Employee turns laptop on, logs in, runs brief Account Setup (user policies), done!'
+  ])+
+  wn('Red error <code>ZtdProfileValidationWhiteGloveDisabled</code> in Event ID 52? You forgot to toggle <b>Allow pre-provisioned deployment = Yes</b> inside the Autopilot profile!')},
+
+{m:'ESP Deep Dive', t:'Enrollment Status Page (ESP) & Registry Proof', b:()=>
+  st('The <b>ESP</b> is the progress checklist screen holding the employee politely while apps and security policies finish — so they don’t land on a half-broken empty desktop!')+
+  im('esp','Real Autopilot ESP Screen + Registry ExpectedPolicies Key','<b>Goldmine L3 view:</b> Top = classic 3 ESP phases (Device prep &rarr; Device setup &rarr; Account setup). Bottom = exact Registry key where Windows tracks expected policies: <code>HKLM\\SOFTWARE\\Microsoft\\Windows\\Autopilot\\EnrollmentStatusTracking\\ESPTrackingInfo\\Diagnostics\\ExpectedPolicies</code>!','https://patchmypc.com/blog/autopilot-identifying-security-policies-esp/',['Device Prep','Device Setup','Account Setup','Registry Proof'])+
+  tp('Enable <b>Show app and profile configuration progress</b> + <b>Allow users to collect logs</b> inside ESP settings!')},
+
+{m:'ESP Deep Dive', t:'ESP Golden Rules (Prevent 90% of Failures!)', b:()=>
+  bx('4 Rules Experienced Intune Engineers Never Break',[
+    '<b>1. Never Mix MSI LOB + Win32 Apps:</b> Windows Installer locks out IME during ESP! Wrap ALL MSIs as <b>Win32 <code>.intunewin</code></b> apps!',
+    '<b>2. Keep Blocking App List Small:</b> Block ESP ONLY on essentials (M365, VPN, Company Portal, Defender/AV) — push big optional tools afterward!',
+    '<b>3. Don’t Require MFA/Compliance Mid-ESP:</b> Exclude enrollment/ESP apps if Conditional Access triggers a catch-22 block during Account Setup.',
+    '<b>4. Set Realistic Timeout:</b> 60–90 min default prevents premature false failures on slow home Wi-Fi.'
+  ])},
+
+{m:'Device Prep', t:'Autopilot Device Preparation (Zero-Hash Step-by-Step!)', b:()=>
+  st('Microsoft’s modern V2 evolution! No more chasing CSV hardware hashes from vendors — configure ONE policy, set a device group, and ship Win11 laptops!')+
+  pt('Devices &rsaquo; Enrollment &rsaquo; Device preparation policies &rsaquo; Create')+
+  ul([
+    '<b>Step 1:</b> Create an Entra <b>Assigned Device Security Group</b> — set Owner = <b>Intune Provisioning Client</b> (App ID <code>f1346770-5b25-470b-88bd-d5744ab7952c</code>).',
+    '<b>Step 2:</b> Create Device Preparation policy &rarr; assign User group + select that Device group.',
+    '<b>Step 3:</b> Add up to <b>25 required Apps</b> (Win32 / LOB / EAM) &amp; <b>PowerShell Scripts</b> right inside the policy!',
+    '<b>Step 4:</b> Watch progress in near real-time under <code>Devices &rsaquo; Enrollment &rsaquo; Monitor</code>!'
+  ])},
+
+{m:'Device Prep', t:'Device Association & Corporate Identifiers', b:()=>
+  st('If your tenant blocks personal Windows enrollment, how does Device Preparation trust a new laptop without a hardware hash? Use <b>Device Association / Corporate Identifiers</b>!')+
+  ul([
+    'Upload a lightweight CSV with <code>Manufacturer,Model,SerialNumber</code> inside <code>Devices &rsaquo; Enrollment &rsaquo; Corporate device identifiers</code>.',
+    'Automatically stamps the PC as <b>Corporate-owned</b> during enrollment and applies corporate policies cleanly.',
+    'Supports assigning naming templates or unique per-device names seamlessly!'
+  ])},
+
+{m:'Device Prep', t:'Enrollment-Time Grouping & Real-Time Monitoring', b:()=>
+  bx('Why Admins Switch to Device Prep Monitoring',[
+    'Classic V1 ESP only told you “App 3 failed — dig into a ZIP log!”.',
+    '<b>Device Prep Monitor</b> shows exact per-device step status (Enrollment &rarr; Apps &rarr; Scripts), failure details, time taken, and exportable CSV reports minutes after launch!',
+    '<b>Enrollment-time grouping</b> puts the device into your dedicated group FIRST so targeted apps/scripts install reliably before the user even reaches the Start menu.'
+  ])},
+
+{m:'Apps & Ops', t:'Autopilot App Packaging Strategy (Zero Reboots!)', b:()=>
+  ul([
+    '<b>Suppress Unexpected Reboots:</b> Use <code>/norestart</code> in install commands! Only let IME trigger controlled Soft Reboot (return code <code>3010</code>) if truly mandatory.',
+    '<b>Test in SYSTEM Context:</b> Remember Device Setup runs as <code>NT AUTHORITY\\SYSTEM</code> with zero user profile!',
+    '<b>Limit Dependencies:</b> Deep chains (A &rarr; B &rarr; C &rarr; D) magnify ESP failures — bundle clean prereqs via PSADT when possible.'
+  ])},
+
+{m:'Apps & Ops', t:'Autopilot Reset vs Fresh Start vs Wipe vs Retire', b:()=>
+  tb(['Action','Keeps Entra + Intune?','Best Real-World Scenario'],[
+    ['<b>Autopilot Reset</b>','<b>YES!</b> (keeps Wi-Fi &amp; certs too)','Reassigning a laptop to a new hire fast!'],
+    ['<b>Wipe (Keep state)</b>','Wipes OS, keeps enrollment','Deep OS corruption repair'],
+    ['<b>Wipe (Full)</b>','No — clean factory OOBE','Returning stolen/decommissioned PC'],
+    ['<b>Fresh Start</b>','Optional keep user data','Removing ugly OEM bloatware']
+  ])},
+
+{m:'Troubleshooting', t:'Autopilot Troubleshooting Toolkit (Shift+F10!)', b:()=>
+  cm('# 1. Press Shift + F10 during failed OOBE / ESP screen\n# 2. Export FULL Autopilot + MDM diagnostic bundle:\nmdmdiagnosticstool.exe -area "DeviceEnrollment;DeviceProvisioning;Autopilot" -zip "C:\\Users\\Public\\Documents\\APDiag.zip"\n\n# 3. Install &amp; run the legendary community diagnostic script:\nInstall-Script Get-AutopilotDiagnostics -Force\nGet-AutopilotDiagnostics -Online\n\n# Or inspect saved ZIP offline:\nGet-AutopilotDiagnostics -CABFile "C:\\APDiag.zip"')+
+  tp('Also run <b>AutopilotDiag</b> against ESP logs to decode obscure App GUIDs into real app names in 2 seconds!')},
+
+{m:'Troubleshooting', t:'Autopilot Error Codes & Quick Fixes', b:()=>
+  tb(['Error Code','What It Means','Fix First'],[
+    ['<code>0x80070774</code>','DC missing / deleted Entra obj','Check VPN/DC sight (Hybrid) or re-import hash'],
+    ['<code>0x80180014</code>','Windows MDM restricted','Allow Windows MDM / check personal block'],
+    ['<code>0x81036502</code>','ESP timeout hit','Find stalling app in IME log / raise timeout'],
+    ['<code>0x800705B4</code>','TPM attestation timeout','Check NTP clock, BIOS TPM 2.0, network URLs'],
+    ['<code>WhiteGloveDisabled</code>','Event 52 on Win&times;5','Enable Allow Pre-Provisioning in Profile']
+  ])},
+
+{m:'Case Study', t:'Real-World Rollout: 500 Laptops to Remote Hires', b:()=>
+  bx('Step-by-Step Company Playbook',[
+    '<b>Step 1:</b> OEM uploads all 500 hardware hashes with Group Tag <code>IND-NEW</code>.',
+    '<b>Step 2:</b> Dynamic Entra group collects all <code>IND-NEW</code> devices &rarr; assigns User-Driven Entra Join profile + <code>IND-%SERIAL%</code> naming + Standard user.',
+    '<b>Step 3:</b> Assign silent <b>BitLocker</b> + Defender + Compliance + ESP blocking only 5 core Win32 apps.',
+    '<b>Step 4:</b> Send 1-page welcome PDF with Wi-Fi + MFA instructions. Pilot 10 laptops first — confirm avg build time &amp; 0 ESP failures before shipping the remaining 490!'
+  ])},
+
+{m:'Interview Q&A', t:'Autopilot Interview Q&A — Part 1 (Q1–Q4)', b:()=>
+  qa('L1','What is Windows Autopilot and what problem does it solve?','Windows Autopilot sets up factory-new Windows devices directly over the internet using cloud profiles — eliminating custom golden images, USB imaging benches, and extra IT warehouse shipping hops.','Zero-touch provisioning, OEM direct ship, no PXE')+
+  qa('L1','What is a Hardware Hash and how do you capture it manually?','It is a unique 4K device fingerprint (ZTDID) identifying the motherboard. On a test PC at OOBE, press Shift+F10, open PowerShell, install Get-WindowsAutopilotInfo, and run it with -OutputFile to create a CSV or -Online to upload straight into Intune.','ZTDID + Shift+F10 + Get-WindowsAutopilotInfo')+
+  qa('L2','What is a Group Tag (OrderID) and why is it so powerful?','It is a custom label attached to each Autopilot device entry — like BLR-DEV or KIOSK. Dynamic Entra groups read that OrderID tag to automatically assign the right deployment profile, apps, and policies with zero manual group clicks.','Dynamic targeting + [OrderID]: tag')+
+  qa('L2','Explain the difference between User-Driven, Self-Deploying, and Pre-Provisioning.','User-Driven assigns a laptop to an employee who signs in; Self-Deploying configures kiosks/shared devices with zero user login (needs TPM 2.0 attestation); Pre-Provisioning lets a tech press Win 5 times to pre-install heavy Device apps, reseal, and ship for a fast 5-minute user finish.','3 modes + Win×5 + TPM 2.0')},
+
+{m:'Interview Q&A', t:'Autopilot Interview Q&A — Part 2 (Q5–Q8)', b:()=>
+  qa('L2','What are the 3 phases of ESP and what fails most often?','Device Preparation (join + MDM), Device Setup (SYSTEM policies &amp; apps), and Account Setup (User policies &amp; apps). Most failures come from mixing LOB MSI + Win32 apps, broken silent install commands, Conditional Access loops, or blocked firewall URLs.','3 phases + MSI/Win32 lock')+
+  qa('L2','Compare Autopilot V1 vs Device Preparation.','V1 requires a hardware hash CSV and supports Hybrid Join and Pre-Provisioning. Device Preparation requires NO hash, targets cloud-native Win11 using Device Association/Corporate Identifiers, deploys up to 25 apps/scripts via enrollment-time grouping, and provides near real-time monitoring.','Zero-hash + 25 apps + Monitor blade')+
+  qa('L2','How do you troubleshoot a stuck ESP screen right on the laptop?','Press Shift+F10, run mdmdiagnosticstool.exe to export the Autopilot/MDM ZIP, inspect IntuneManagementExtension.log in CMTrace, and run Get-AutopilotDiagnostics to read exact stalling app GUIDs and status codes.','Shift+F10 + mdmdiagnosticstool + Get-AutopilotDiagnostics')+
+  qa('L2','When do you use Autopilot Reset vs Full Wipe?','Autopilot Reset wipes personal/user files and restores the PC quickly for a new employee while preserving Entra Join, Intune enrollment, Wi-Fi profiles, and certs. Full Wipe returns it to bare OOBE factory state — best when retiring or suspecting deep OS corruption.','Fast reassignment vs factory wipe')},
+
+{m:'Interview Q&A', t:'Autopilot Interview Q&A — Part 3 (Q9–Q12)', b:()=>
+  qa('L3','Why must you set User Account Type = Standard in Autopilot profiles?','To uphold Zero Trust least privilege! If users enroll as local Administrators, malware gets full admin privileges instantly. Keep them Standard, rotate break-glass IT passwords with Windows LAPS, and elevate approved installers cleanly with EPM.','Least privilege + LAPS + EPM')+
+  qa('L3','Why does Pre-Provisioning fail with ZtdProfileValidationWhiteGloveDisabled in Event 52?','Because “Allow pre-provisioned deployment” is toggled No inside the assigned Autopilot Deployment Profile — flip it to Yes, wait for sync, and restart the Win×5 flow!','Event 52 + exact profile toggle')+
+  qa('L3','Hybrid Autopilot fails remotely with 0x80070774. Explain the architecture gap.','Hybrid Join requires the laptop to reach an on-premises Domain Controller to validate the offline domain join blob. Remote home Wi-Fi cannot see the DC unless pre-logon VPN is configured — or the linked Entra device object was deleted. Long-term fix: migrate toward cloud-native Entra Join!','ODJ connector + DC sight + cloud-native shift')+
+  qa('L3','Design a zero-touch Autopilot rollout for 500 laptops across 3 offices.','Use OEM hash upload tagged by office (BLR/HYD/PNQ) &rarr; dynamic Entra groups &rarr; regional profiles + silent BitLocker + ESP blocking only 5 core Win32 apps &rarr; pilot 10 machines measuring build time and failure % before releasing the remaining 490!','OEM tags + small blocking list + pilot metrics')}
+];
+
+// =========================================================================
+// STATE & MULTI-BOOK CONTROLLER (A4 TWO-PAGE OPEN SPREAD + REAL 3D FLIP)
+// =========================================================================
+const BOOKS = {
+  intune: { name:'Microsoft Intune — Master Copy', pages:INTUNE_PAGES, qaStart:105, idxStart:3, idxEnd:5, wm:'MICROSOFT INTUNE CLASSBOOK' },
+  ap:     { name:'Windows Autopilot — Separate Copy', pages:AUTOPILOT_PAGES, qaStart:26, idxStart:3, idxEnd:3, wm:'WINDOWS AUTOPILOT COPY' }
+};
+
+let curBook = 'intune';
+let curPg = 1; // 1 = closed Cover; >=2 maps to spread pair [even, even+1]
+let flipping = false;
+
+function getBook(){ return BOOKS[curBook]; }
+function getTotal(){ return getBook().pages.length; }
+function spreadLeft(pg){ return pg <= 1 ? 1 : (pg % 2 === 0 ? pg : pg - 1); }
+function isMobile(){ return window.innerWidth <= 980; }
+
+// Build 18 double-wire spiral rings down center gutter
+const spEl = document.getElementById('spineSpiral');
+for(let i=0;i<18;i++){ const r=document.createElement('div'); r.className='s-ring'; spEl.appendChild(r); }
+
+// Live Date & Time
+function fmtNow(){
+  const d = new Date();
+  return {
+    date: d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}),
+    time: d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})
+  };
+}
+function tickClock(){
+  const {date,time} = fmtNow();
+  document.getElementById('liveClock').textContent = `${date} | ${time}`;
+  document.querySelectorAll('.dt-date').forEach(el=>el.textContent=date);
+  document.querySelectorAll('.dt-time').forEach(el=>el.textContent=time);
+}
+
+// Pen Handwriting Selector
+function changePen(val){
+  const root = document.documentElement.style;
+  if(val==='patrick'){ root.setProperty('--font-hand',"'Patrick Hand','Kalam','Segoe Print',cursive"); root.setProperty('--hand-size','19.5px'); }
+  else if(val==='kalam'){ root.setProperty('--font-hand',"'Kalam','Segoe Print','Bradley Hand',cursive"); root.setProperty('--hand-size','17.5px'); }
+  else { root.setProperty('--font-hand',"'Caveat','Segoe Print',cursive"); root.setProperty('--hand-size','23px'); }
+  try{ localStorage.setItem('intune_pen', val); }catch(e){}
+}
+
+// Auto-generated Clickable Index (Guaranteed 100% Exact Page Match!)
+function buildIndexHTML(bookKey, part, query=''){
+  const bk = BOOKS[bookKey];
+  const pages = bk.pages;
+  const q = query.trim().toLowerCase();
+  let start = 2, end = bk.pages.length;
+  if(bookKey==='intune' && !q){
+    if(part===1){ start=6; end=42; }
+    else if(part===2){ start=43; end=81; }
+    else { start=82; end=114; }
+  } else if(bookKey==='ap' && !q){
+    start=4; end=bk.pages.length;
+  }
+
+  let html = '';
+  if(bookKey==='intune'){
+    html += `<div style="display:flex;gap:5px;margin-bottom:6px;flex-wrap:wrap">
+      <button class="tb-btn ${part===1&&!q?'active':''}" onclick="goPage(3)">Mod 1–4 (Pg 6–42)</button>
+      <button class="tb-btn ${part===2&&!q?'active':''}" onclick="goPage(4)">Mod 5–10 (Pg 43–81)</button>
+      <button class="tb-btn ${part===3&&!q?'active':''}" onclick="goPage(5)">Mod 11–14 (Pg 82–114)</button>
+    </div>`;
+  }
+  html += `<input class="idx-search" placeholder="Search any topic in ${bk.name} (e.g., BitLocker, 75, Win32, ESP)..." value="${query.replace(/"/g,'&quot;')}" oninput="liveFilterIdx(this.value,'${bookKey}',${part})">`;
+  html += `<div id="idxRes_${part}">`;
+  html += renderIdxRows(pages, start, end, q);
+  html += `</div>`;
+  return html;
+}
+
+function renderIdxRows(pages, start, end, q){
+  let lastMod = '', html = '', hits = 0;
+  for(let pg=start; pg<=end; pg++){
+    const p = pages[pg-1]; if(!p || p.cover || p.idx) continue;
+    if(q && !(p.t.toLowerCase().includes(q) || p.m.toLowerCase().includes(q))) continue;
+    hits++;
+    if(p.m !== lastMod){ html += `<div class="idx-sec">${p.m}</div>`; lastMod = p.m; }
+    html += `<div class="idx-row" onclick="goPage(${pg})"><span>${p.t}</span><span class="idx-dots"></span><span class="idx-pg">Pg ${pg}</span></div>`;
+  }
+  if(!hits) html += `<p style="color:#64748b;padding:8px">No matching topics found.</p>`;
+  return html;
+}
+
+window.liveFilterIdx = function(val, bookKey, part){
+  const box = document.getElementById(`idxRes_${part}`);
+  if(!box) return;
+  const bk = BOOKS[bookKey];
+  const q = val.trim().toLowerCase();
+  let start = 2, end = bk.pages.length;
+  if(bookKey==='intune' && !q){
+    if(part===1){ start=6; end=42; }
+    else if(part===2){ start=43; end=81; }
+    else { start=82; end=114; }
+  }
+  box.innerHTML = renderIdxRows(bk.pages, start, end, q);
+};
+
+// Render any single page HTML
+function renderSheet(pgNum, glow=false){
+  const bk = getBook();
+  const total = bk.pages.length;
+  const {date,time} = fmtNow();
+
+  // Blank personal scratchpad facing the last even page!
+  if(pgNum > total){
+    const k = `intune_notes_${curBook}`;
+    let saved = ''; try{ saved = localStorage.getItem(k)||''; }catch(e){}
+    return `<div class="sheet">
+      <div class="sheet-head">
+        <div><span class="mod-tag">My Lab Notes</span><div class="pg-title">Personal Scratchpad (${curBook==='ap'?'Autopilot':'Intune'})</div></div>
+        <div class="meta-box">Date: <b class="dt-date">${date}</b><br>Time: <b class="dt-time">${time}</b></div>
+      </div>
+      <div class="sheet-body">
+        <p style="font-size:0.9em;color:#64748b">Write your own tenant IDs, lab IP notes, or interview practice lines here — saves automatically offline in your browser!</p>
+        <textarea class="notes-pad" placeholder="Start typing your handwritten notes..." oninput="saveNote('${k}',this.value)">${saved.replace(/</g,'&lt;')}</textarea>
+      </div>
+      <div class="sheet-foot"><span>${bk.name}</span><span class="pgno">Notes</span></div>
+    </div>`;
+  }
+
+  const p = bk.pages[pgNum-1];
+  const body = p.idx ? buildIndexHTML(curBook, p.idx) : p.b();
+  return `<div class="sheet ${glow?'target-glow':''}">
+    <div class="sheet-head">
+      <div>
+        <span class="mod-tag">${p.m}</span>
+        <div class="pg-title">${p.t}</div>
+      </div>
+      <div class="meta-box">Date: <b class="dt-date">${date}</b><br>Time: <b class="dt-time">${time}</b></div>
+    </div>
+    <div class="sheet-body">${body}</div>
+    <div class="sheet-foot">
+      <span>${bk.name}</span>
+      <span class="pgno">Page ${pgNum} of ${total}</span>
+    </div>
+  </div>`;
+}
+
+function renderCover(){
+  const bk = getBook();
+  const total = bk.pages.length;
+  const {date,time} = fmtNow();
+  const isAP = curBook==='ap';
+  return `<div class="cover" data-wm="${isAP?'AUTOPILOT':'INTUNE'}">
+    <div class="cov-top">
+      <span class="cov-pill">${isAP?'Separate Standalone Copy':'Open A4 Two-Page Copy'} &bull; ${total} Pages</span>
+      <span class="dt-date">${date}</span>
+    </div>
+    <div class="cov-card">
+      <div class="cov-kicker">
+        <span class="ms-logo"><i></i><i></i><i></i><i></i></span>
+        ${isAP?'Microsoft Intune Series &bull; Book 2 of 2':'Microsoft Intune Series &bull; Book 1 of 2'}
+      </div>
+      <div class="cov-title">${isAP?'Windows Autopilot':'Microsoft Intune'}</div>
+      <div class="cov-sub">${isAP?'From Unboxing to Zero-Touch Deployment':'From Complete Beginner to L3 Admin'}</div>
+      <hr class="cov-rule">
+      <div class="cov-grid">
+        ${isAP ? `
+          <div><b>V1 &amp; Device Prep:</b> Hash + Zero-Hash</div>
+          <div><b>All 4 Modes:</b> User, Hybrid, Kiosk, Win&times;5</div>
+          <div><b>ESP &amp; Logs:</b> Real screenshots &amp; Shift+F10</div>
+          <div><b>Interview Q&amp;A:</b> 12 Spoken L1–L3 Answers</div>
+        ` : `
+          <div><b>14 Modules:</b> Beginner teacher flow</div>
+          <div><b>Real Diagrams:</b> 13 Microsoft Learn visuals</div>
+          <div><b>Event IDs:</b> 4, 6, 7, 8, 10, 16, 56, 72, 75+</div>
+          <div><b>BitLocker Lab:</b> Page 98 Step-by-Step</div>
+          <div><b>Interview Q&amp;A:</b> 30 Spoken L1–L3 Answers</div>
+          <div><b>Autopilot:</b> Separate 28-page Copy tab!</div>
+        `}
+      </div>
+      <div class="cov-btns">
+        <button class="btn-open" onclick="goPage(2)">Open Copy &rarr;</button>
+        <button class="btn-alt" onclick="openIndex()">Clickable Index</button>
+        <button class="btn-alt" onclick="openQA()">Interview Q&amp;A</button>
+        ${isAP
+          ? `<button class="btn-alt" onclick="switchBook('intune')">&#8592; Back to Intune Copy</button>`
+          : `<button class="btn-alt" onclick="goPage(98)">BitLocker (Pg 98)</button>`}
+      </div>
+    </div>
+    <div class="cov-foot">
+      <span>Use &larr; / &rarr; arrow keys or click page corners to 3D flip</span>
+      <span>Live Time: <b class="dt-time">${time}</b></span>
+    </div>
+  </div>`;
+}
+
+window.saveNote = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
+window.openLB = function(src){ document.getElementById('lbImg').src = src; document.getElementById('lightbox').classList.add('open'); };
+
+function syncHeader(){
+  const bk = getBook();
+  const total = bk.pages.length;
+  document.getElementById('jumpIn').max = total;
+  document.getElementById('jumpIn').value = curPg;
+  document.getElementById('bkIntune').classList.toggle('active', curBook==='intune');
+  document.getElementById('bkAp').classList.toggle('active', curBook==='ap');
+  document.body.classList.toggle('book-ap', curBook==='ap');
+  document.getElementById('stageWm').innerHTML = `<span class="ms-logo" style="opacity:.65"><i></i><i></i><i></i><i></i></span> ${bk.wm}`;
+  document.getElementById('btnCover').classList.toggle('active', curPg===1);
+  document.getElementById('btnIndex').classList.toggle('active', curPg>=bk.idxStart && curPg<=bk.idxEnd);
+  document.getElementById('btnQA').classList.toggle('active', curPg>=bk.qaStart);
+
+  if(curPg===1) document.getElementById('topPg').textContent = `Cover / ${total}`;
+  else if(isMobile()) document.getElementById('topPg').textContent = `Pg ${curPg} / ${total}`;
+  else {
+    const L = spreadLeft(curPg);
+    document.getElementById('topPg').textContent = L+1<=total ? `Pg ${L}–${L+1} / ${total}` : `Pg ${L} / ${total}`;
+  }
+  try{ localStorage.setItem(`intune_pg_${curBook}`, String(curPg)); }catch(e){}
+}
+
+function paintInstant(glowPg=0){
+  const cw = document.getElementById('coverWrap');
+  const sw = document.getElementById('spreadWrap');
+  if(curPg === 1){
+    cw.style.display = 'block';
+    sw.style.display = 'none';
+    cw.innerHTML = renderCover();
+  } else {
+    cw.style.display = 'none';
+    sw.style.display = 'grid';
+    const LSlot = document.getElementById('leftSlot');
+    const RSlot = document.getElementById('rightSlot');
+    if(isMobile()){
+      LSlot.classList.remove('mob-hide');
+      RSlot.classList.add('mob-hide');
+      LSlot.innerHTML = renderSheet(curPg, glowPg===curPg);
+    } else {
+      LSlot.classList.remove('mob-hide');
+      RSlot.classList.remove('mob-hide');
+      const L = spreadLeft(curPg);
+      LSlot.innerHTML = renderSheet(L, glowPg===L);
+      RSlot.innerHTML = renderSheet(L+1, glowPg===L+1);
+    }
+  }
+  syncHeader();
+}
+
+function goPage(target){
+  const total = getTotal();
+  target = Math.max(1, Math.min(total, parseInt(target,10)||1));
+  if(flipping) return;
+
+  // Instant clean transition if mobile, from cover, or to cover
+  if(isMobile() || curPg===1 || target===1){
+    curPg = target;
+    paintInstant(target);
+    return;
+  }
+
+  const oldL = spreadLeft(curPg);
+  const newL = spreadLeft(target);
+  if(oldL === newL){
+    curPg = target;
+    paintInstant(target);
+    return;
+  }
+
+  const fwd = newL > oldL;
+  flipping = true;
+  const leaf = document.getElementById('flipLeaf');
+  const fFront = document.getElementById('flipFront');
+  const fBack = document.getElementById('flipBack');
+  const LSlot = document.getElementById('leftSlot');
+  const RSlot = document.getElementById('rightSlot');
+
+  if(fwd){
+    // Right leaf flips across center spine to the left!
+    LSlot.innerHTML = renderSheet(oldL);
+    RSlot.innerHTML = renderSheet(newL+1);
+    fFront.innerHTML = renderSheet(oldL+1);
+    fBack.innerHTML = renderSheet(newL);
+    leaf.className = 'flip-leaf fwd';
+  } else {
+    // Left leaf flips across center spine to the right!
+    LSlot.innerHTML = renderSheet(newL);
+    RSlot.innerHTML = renderSheet(oldL+1);
+    fFront.innerHTML = renderSheet(oldL);
+    fBack.innerHTML = renderSheet(newL+1);
+    leaf.className = 'flip-leaf bwd';
+  }
+
+  curPg = target;
+  syncHeader();
+
+  setTimeout(()=>{
+    leaf.className = 'flip-leaf';
+    paintInstant(target);
+    flipping = false;
+  }, 690);
+}
+
+function nextSpread(){
+  const total = getTotal();
+  if(curPg===1) goPage(2);
+  else if(isMobile()) goPage(Math.min(total, curPg+1));
+  else { const L = spreadLeft(curPg); if(L+2 <= total) goPage(L+2); }
+}
+function prevSpread(){
+  if(curPg<=1) return;
+  if(isMobile()) goPage(curPg-1);
+  else { const L = spreadLeft(curPg); goPage(L<=2 ? 1 : L-2); }
+}
+function openIndex(){ goPage(getBook().idxStart); }
+function openQA(){ goPage(getBook().qaStart); }
+function jumpTo(){ goPage(document.getElementById('jumpIn').value); }
+
+function switchBook(key){
+  if(curBook===key || flipping) return;
+  curBook = key;
+  let saved = 1;
+  try{ saved = parseInt(localStorage.getItem(`intune_pg_${key}`)||'1',10); }catch(e){}
+  curPg = (saved>=1 && saved<=getTotal()) ? saved : 1;
+  paintInstant();
+}
+
+// Keyboard Shortcuts
+document.addEventListener('keydown', e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight' || e.key==='PageDown') nextSpread();
+  else if(e.key==='ArrowLeft' || e.key==='PageUp') prevSpread();
+  else if(e.key==='Home') goPage(1);
+  else if(e.key.toLowerCase()==='i') openIndex();
+});
+
+// Touch swipe for tablets/phones
+let tx=0;
+document.getElementById('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.getElementById('stage').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>70){ if(dx<0) nextSpread(); else prevSpread(); }
+},{passive:true});
+
+window.addEventListener('resize', ()=>paintInstant());
+
+// Boot
+try{
+  const sp = localStorage.getItem('intune_pen');
+  if(sp){ document.getElementById('penSel').value = sp; changePen(sp); }
+  const savedPg = parseInt(localStorage.getItem('intune_pg_intune')||'1',10);
+  if(savedPg>=1 && savedPg<=INTUNE_PAGES.length) curPg = savedPg;
+}catch(e){}
+paintInstant();
+tickClock();
+setInterval(tickClock, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Finance Dashboard — Rakesh Sahu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(at 10% 10%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.12) 0px, transparent 48%),
+        radial-gradient(at 50% 95%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+        #f1f5f9;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphism executive card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Subtle inline editable inputs */
+    .inline-input {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .inline-input:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #cbd5e1;
+    }
+    .inline-input:focus {
+      background: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      outline: none;
+    }
+
+    /* Hierarchical family-tree connector lines */
+    .tree-wrapper {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+    .tree-wrapper::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: -0.75rem;
+      bottom: 1.25rem;
+      width: 2px;
+      background: linear-gradient(180deg, #0284c7 0%, #94a3b8 100%);
+      border-radius: 2px;
+    }
+    .tree-branch-node {
+      position: relative;
+    }
+    .tree-branch-node::before {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: 1.15rem;
+      width: 1rem;
+      height: 2px;
+      background: #0284c7;
+    }
+
+    /* Horizontal connector from sub-box grid to right-side Summary Card on desktop */
+    @media (min-width: 1024px) {
+      .summary-connector {
+        position: relative;
+      }
+      .summary-connector::before {
+        content: '';
+        position: absolute;
+        left: -1.15rem;
+        top: 2.25rem;
+        width: 1.15rem;
+        height: 2px;
+        background: #0ea5e9;
+      }
+      .summary-connector::after {
+        content: '';
+        position: absolute;
+        left: -1.3rem;
+        top: 2.02rem;
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 9999px;
+        background: #0284c7;
+      }
+    }
+
+    /* Custom scrollbar for wide table on smaller screens */
+    ::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.6);
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 8px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+      }
+      .inline-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <!-- Top Header Card -->
+    <header class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+
+        <!-- Brand & Inline SVG Wealth Emblem Logo -->
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-600 via-teal-600 to-emerald-500 p-0.5 shadow-lg shadow-sky-500/20 shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+              <!-- Inline SVG Wealth Emblem -->
+              <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Wealth Emblem Logo">
+                <defs>
+                  <linearGradient id="wealthGrad" x1="6" y1="42" x2="42" y2="6" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0284C7" />
+                    <stop offset="1" stop-color="#10B981" />
+                  </linearGradient>
+                </defs>
+                <path d="M24 4L40 10V22C40 32.5 32.8 40.7 24 44C15.2 40.7 8 32.5 8 22V10L24 4Z" fill="url(#wealthGrad)" fill-opacity="0.14" stroke="url(#wealthGrad)" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M16 30L21 24L26 27L33 17" stroke="url(#wealthGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M28 17H33V22" stroke="url(#wealthGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="24" cy="14" r="2.2" fill="#0EA5E9" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Personal Finance Dashboard</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">
+                Offline Auto-Saved
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Interactive Monthly &amp; Yearly (&times;12) Budget Planner with Hierarchical Sub-Branch Tracking
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls: Owner Name + Preset Selector + Monthly Salary Input -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-end gap-3">
+          <!-- Profile / Owner Name -->
+          <div class="w-full sm:w-56">
+            <label for="ownerNameInput" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              Profile / Owner Name
+            </label>
+            <div class="flex gap-1.5">
+              <input
+                id="ownerNameInput"
+                type="text"
+                value="Rakesh Sahu"
+                placeholder="Enter name"
+                class="w-full px-3 py-2.5 rounded-xl bg-white/90 border border-slate-300 text-slate-900 font-semibold text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+              />
+              <select
+                id="ownerPresetSelect"
+                title="Quick Profile Preset"
+                class="px-2 py-2.5 rounded-xl bg-white/90 border border-slate-300 text-slate-700 text-xs font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer no-print"
+              >
+                <option value="">Preset</option>
+                <option value="Rakesh Sahu">Rakesh Sahu</option>
+                <option value="Family Budget">Family Budget</option>
+                <option value="Personal Plan">Personal Plan</option>
+                <option value="Savings Mode">Savings Mode</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Monthly Salary Input -->
+          <div class="w-full sm:w-52">
+            <label for="salaryInput" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              Monthly Salary (&#8377;)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold">&#8377;</span>
+              <input
+                id="salaryInput"
+                type="number"
+                min="0"
+                step="500"
+                value="130000"
+                class="w-full pl-8 pr-3 py-2.5 rounded-xl bg-white/90 border border-slate-300 text-slate-900 font-bold text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                placeholder="130000"
+              />
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 px-0.5">
+              <span>Annual (&times; 12):</span>
+              <span id="headerAnnualSalary" class="font-bold text-sky-700">&#8377;15,60,000/yr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="globalHideEmptyBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
+            </svg>
+            <span id="globalHideEmptyLabel">Hide Empty Sub-Boxes: OFF</span>
+          </button>
+          <span class="text-xs text-slate-500 hidden sm:inline">
+            &bull; Sub-items never change parent row totals or Grand Total.
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="exportCsvBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Export CSV (&times;12)
+          </button>
+          <button
+            id="printBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+            </svg>
+            Print / Save PDF
+          </button>
+          <button
+            id="resetBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4 KPI Summary Cards (Monthly + Yearly x12) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Monthly & Annual Salary -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly &amp; Annual Salary</span>
+          <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 10v2m9-6a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div id="kpiSalary" class="text-2xl sm:text-3xl font-extrabold text-slate-900">&#8377;1,30,000</div>
+          <p class="text-xs font-semibold text-sky-700 mt-1 flex items-center gap-1.5">
+            <span id="kpiSalaryYearly">&#8377;15,60,000/yr</span>
+            <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 text-[10px] font-bold">&times;12</span>
+          </p>
+          <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            <span id="kpiOwnerLabel">Rakesh Sahu</span> &bull; 100% Base
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Total Allocated -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Allocated</span>
+          <span id="kpiAllocatedPct" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">96.0%</span>
+        </div>
+        <div>
+          <div id="kpiAllocatedAmt" class="text-2xl sm:text-3xl font-extrabold text-slate-900">&#8377;1,24,800</div>
+          <p class="text-xs font-semibold text-indigo-700 mt-1 flex items-center gap-1.5">
+            <span id="kpiAllocatedAmtYearly">&#8377;14,97,600/yr</span>
+            <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">&times;12</span>
+          </p>
+          <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden mt-2">
+            <div id="kpiProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 96%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 3: Remaining Unallocated Buffer -->
+      <div id="kpiBufferCard" class="glass-card rounded-2xl p-5 border border-amber-200/80 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Remaining Buffer</span>
+          <span id="kpiBufferIcon" class="w-9 h-9 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div id="kpiRemainingAmt" class="text-2xl sm:text-3xl font-extrabold text-amber-600">&#8377;5,200</div>
+          <p id="kpiRemainingAmtYearlyWrap" class="text-xs font-semibold text-amber-700 mt-1 flex items-center gap-1.5">
+            <span id="kpiRemainingAmtYearly">&#8377;62,400/yr</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[10px] font-bold">&times;12</span>
+          </p>
+          <p id="kpiRemainingPct" class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            4.0% Unallocated Buffer
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Total Tracked Categories -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tracked Categories</span>
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div id="kpiRowCount" class="text-2xl sm:text-3xl font-extrabold text-slate-900">6</div>
+          <p class="text-xs font-semibold text-emerald-700 mt-1">Main Budget Groups</p>
+          <p id="kpiSubFilledTotal" class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            0 itemized sub-boxes filled
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editable Allocation Table with Hierarchical Sub-Branches -->
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200/80">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Editable Allocation Table (Monthly &amp; Yearly &times; 12)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Edit any cell directly. Share (%) and Monthly (&#8377;) stay synced both ways; Yearly (&times;12) updates automatically.
+          </p>
+        </div>
+        <button
+          id="addRowBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer no-print"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          + Add New Row
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[1080px]">
+          <thead>
+            <tr class="bg-slate-900/5 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200/80">
+              <th class="py-3.5 pl-5 pr-2 font-semibold text-center w-[7%]">Branch</th>
+              <th class="py-3.5 px-2 font-semibold w-[22%]">Item Name</th>
+              <th class="py-3.5 px-2 font-semibold w-[12%]">Category</th>
+              <th class="py-3.5 px-2 font-semibold text-right w-[9%]">Share (%)</th>
+              <th class="py-3.5 px-2 font-semibold text-right w-[13%]">Monthly (&#8377;)</th>
+              <th class="py-3.5 px-2 font-semibold text-right w-[15%]">Yearly (&#8377; &times; 12)</th>
+              <th class="py-3.5 px-2 font-semibold w-[17%]">Notes</th>
+              <th class="py-3.5 pl-2 pr-5 font-semibold text-center w-[5%] no-print">Del</th>
+            </tr>
+          </thead>
+          <tbody id="allocationTableBody" class="divide-y divide-slate-200/70 text-sm"></tbody>
+          <tfoot id="allocationTableFoot" class="text-sm font-bold"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Chart.js Visualizations -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Doughnut Chart -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 lg:col-span-5 flex flex-col">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Allocation Share (%)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Hover any slice for both Monthly &amp; Yearly (&times;12) amounts</p>
+        </div>
+        <div class="relative flex-1 min-h-[280px] flex items-center justify-center">
+          <canvas id="doughnutChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Bar Chart with Monthly / Yearly (x12) toggle -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 lg:col-span-7 flex flex-col">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Main Budget Breakdown (&#8377;)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Toggle between Monthly and Yearly (&times; 12) — locked parent budgets</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 self-start no-print">
+            <button id="barViewMonthlyBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-sky-700 shadow-sm transition cursor-pointer">Monthly</button>
+            <button id="barViewYearlyBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">Yearly (&times;12)</button>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[280px]">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Non-Blocking Confirm Modal (Never uses native alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm px-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirmMessage" class="text-xs text-slate-600 mt-1">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const STORAGE_KEY = 'rakesh_finance_dashboard_v3';
+    const CATEGORY_OPTIONS = ['Needs', 'Wants', 'Debt', 'Savings', 'Investment'];
+    const PALETTE = ['#0284c7', '#8b5cf6', '#f43f5e', '#f59e0b', '#0d9488', '#10b981', '#ec4899', '#6366f1'];
+    const REMAINING_COLOR = '#cbd5e1';
+
+    function makeSubItems(labels) {
+      return labels.map((label, i) => ({
+        id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '_' + i,
+        label,
+        amount: ''
+      }));
+    }
+
+    // Exact default dataset for ₹1,30,000/mo salary
+    function getDefaultState() {
+      return {
+        ownerName: 'Rakesh Sahu',
+        salary: 130000,
+        globalHideEmpty: false,
+        items: [
+          {
+            id: 'item_1',
+            name: 'Monthly Expense & Essentials',
+            category: 'Needs',
+            pct: 55,
+            notes: 'Room rent, utilities, food, family needs',
+            color: '#0284c7',
+            expanded: true,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'Room Rent',
+              'Electricity & Utilities',
+              'Internet & Mobile',
+              'Food & Groceries',
+              "Son's Education / Expenses",
+              'Cosmetic & Household'
+            ])
+          },
+          {
+            id: 'item_2',
+            name: 'Guilt-Free Spending Money',
+            category: 'Wants',
+            pct: 5,
+            notes: 'Dining, movies, personal fun',
+            color: '#8b5cf6',
+            expanded: false,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'Dining Out',
+              'Movies & Entertainment',
+              'Shopping',
+              'Weekend Outings',
+              'Subscriptions',
+              'Personal Care'
+            ])
+          },
+          {
+            id: 'item_3',
+            name: 'Extra EMI Payment',
+            category: 'Debt',
+            pct: 1,
+            notes: 'Accelerate loan principal reduction',
+            color: '#f43f5e',
+            expanded: false,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'EMI 1 (Extra)',
+              'EMI 2 (Extra)',
+              'Credit Card Prepay',
+              'Personal Loan Top-Up',
+              'Vehicle Loan Top-Up',
+              'Other Debt'
+            ])
+          },
+          {
+            id: 'item_4',
+            name: 'Short-Term Goal Savings',
+            category: 'Savings',
+            pct: 5,
+            notes: 'Emergency fund, travel, gadgets',
+            color: '#f59e0b',
+            expanded: false,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'Emergency Fund',
+              'Travel / Vacation',
+              'Festival Fund',
+              'Gadgets & Electronics',
+              'Insurance Buffer',
+              'Misc Goal'
+            ])
+          },
+          {
+            id: 'item_5',
+            name: 'Short-Term Investment',
+            category: 'Investment',
+            pct: 15,
+            notes: 'Debt funds, FD, liquid funds',
+            color: '#0d9488',
+            expanded: false,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'Liquid Mutual Fund',
+              'Short-Term Debt Fund',
+              'Fixed Deposit (FD)',
+              'Recurring Deposit (RD)',
+              'Arbitrage Fund',
+              'Gold ETF / SGB'
+            ])
+          },
+          {
+            id: 'item_6',
+            name: 'Long-Term Investment',
+            category: 'Investment',
+            pct: 15,
+            notes: 'Index funds, equity SIP, PPF/NPS',
+            color: '#10b981',
+            expanded: false,
+            hideEmpty: false,
+            subItems: makeSubItems([
+              'Nifty 50 Index Fund',
+              'Mid-Cap / Flexi-Cap SIP',
+              'PPF Contribution',
+              'NPS Tier-1',
+              'Direct Equity',
+              'Child Education Fund'
+            ])
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save to localStorage:', e);
+      }
+    }
+
+    function formatINR(num) {
+      const value = Math.round(Number(num) || 0);
+      const sign = value < 0 ? '-' : '';
+      return sign + '₹' + Math.abs(value).toLocaleString('en-IN');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Calculate sub-branch statistics without mutating parent budget
+    function getSubStats(item) {
+      const salary = Number(state.salary) || 0;
+      const parentBudget = Math.round((salary * (Number(item.pct) || 0)) / 100);
+      const subs = Array.isArray(item.subItems) ? item.subItems : [];
+      let subTotal = 0;
+      let filledCount = 0;
+      subs.forEach(s => {
+        const val = parseFloat(s.amount);
+        if (!isNaN(val) && val > 0) {
+          subTotal += val;
+          filledCount++;
+        }
+      });
+      const diff = parentBudget - subTotal;
+      const pctUsed = parentBudget > 0 ? (subTotal / parentBudget) * 100 : (subTotal > 0 ? 100 : 0);
+      return {
+        parentBudget,
+        subTotal,
+        filledCount,
+        totalCount: subs.length,
+        diff,
+        pctUsed
+      };
+    }
+
+    // Non-blocking confirmation modal helper
+    let confirmCallback = null;
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function hideConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    let state = loadState();
+    let doughnutChart = null;
+    let barChart = null;
+    let barChartMode = 'monthly';
+
+    function initCharts() {
+      const dCtx = document.getElementById('doughnutChart').getContext('2d');
+      doughnutChart = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: [],
+          datasets: [{
+            data: [],
+            backgroundColor: [],
+            borderWidth: 2,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                padding: 12,
+                font: { family: 'Inter', size: 11, weight: '600' },
+                color: '#334155'
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  const pct = Number(ctx.raw || 0);
+                  const amt = (state.salary * pct) / 100;
+                  return ` ${formatINR(amt)}/mo | ${formatINR(amt * 12)}/yr (${pct.toFixed(1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const bCtx = document.getElementById('barChart').getContext('2d');
+      barChart = new Chart(bCtx, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Monthly Amount (₹)',
+            data: [],
+            backgroundColor: [],
+            borderRadius: 8,
+            maxBarThickness: 56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  const val = Number(ctx.raw || 0);
+                  const monthlyAmt = barChartMode === 'yearly' ? val / 12 : val;
+                  const yearlyAmt = monthlyAmt * 12;
+                  const pct = state.salary > 0 ? (monthlyAmt / state.salary) * 100 : 0;
+                  return ` ${formatINR(monthlyAmt)}/mo | ${formatINR(yearlyAmt)}/yr (${pct.toFixed(1)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#475569',
+                font: { family: 'Inter', size: 11, weight: '600' }
+              },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                color: '#64748b',
+                font: { family: 'Inter', size: 11 },
+                callback: v => '₹' + Number(v).toLocaleString('en-IN')
+              },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' }
+            }
+          }
+        }
+      });
+    }
+
+    // Updates KPI cards, table footer, and charts (strictly from parent rows ONLY)
+    function updateComputedUI() {
+      const salary = Number(state.salary) || 0;
+      const annualSalary = salary * 12;
+      const totalPct = state.items.reduce((sum, item) => sum + (Number(item.pct) || 0), 0);
+      const totalAmt = (salary * totalPct) / 100;
+      const totalYearlyAmt = totalAmt * 12;
+      const remainingPct = 100 - totalPct;
+      const remainingAmt = salary - totalAmt;
+      const remainingYearlyAmt = remainingAmt * 12;
+
+      const totalSubFilled = state.items.reduce((sum, item) => sum + getSubStats(item).filledCount, 0);
+
+      document.getElementById('headerAnnualSalary').textContent = `${formatINR(annualSalary)}/yr`;
+      document.getElementById('kpiOwnerLabel').textContent = state.ownerName.trim() || 'Owner';
+      document.getElementById('kpiSalary').textContent = formatINR(salary);
+      document.getElementById('kpiSalaryYearly').textContent = `${formatINR(annualSalary)}/yr`;
+      document.getElementById('kpiAllocatedPct').textContent = `${totalPct.toFixed(1)}%`;
+      document.getElementById('kpiAllocatedAmt').textContent = formatINR(totalAmt);
+      document.getElementById('kpiAllocatedAmtYearly').textContent = `${formatINR(totalYearlyAmt)}/yr`;
+      document.getElementById('kpiRowCount').textContent = `${state.items.length}`;
+      document.getElementById('kpiSubFilledTotal').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${totalSubFilled} itemized sub-${totalSubFilled === 1 ? 'box' : 'boxes'} filled`;
+
+      // Global hide empty toggle button styling
+      const gBtn = document.getElementById('globalHideEmptyBtn');
+      const gLbl = document.getElementById('globalHideEmptyLabel');
+      if (state.globalHideEmpty) {
+        gBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white border border-sky-700 shadow-sm transition cursor-pointer';
+        gLbl.textContent = 'Hide Empty Sub-Boxes: ON';
+      } else {
+        gBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 transition cursor-pointer';
+        gLbl.textContent = 'Hide Empty Sub-Boxes: OFF';
+      }
+
+      const bar = document.getElementById('kpiProgressBar');
+      bar.style.width = `${Math.min(100, Math.max(0, totalPct))}%`;
+      bar.className = totalPct > 100
+        ? 'h-full bg-rose-500 rounded-full transition-all duration-300'
+        : 'h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300';
+
+      const remAmtEl = document.getElementById('kpiRemainingAmt');
+      const remYearlyEl = document.getElementById('kpiRemainingAmtYearly');
+      const remYearlyWrap = document.getElementById('kpiRemainingAmtYearlyWrap');
+      const remPctEl = document.getElementById('kpiRemainingPct');
+      const remCard = document.getElementById('kpiBufferCard');
+      const remIcon = document.getElementById('kpiBufferIcon');
+
+      remAmtEl.textContent = formatINR(remainingAmt);
+      remYearlyEl.textContent = `${formatINR(remainingYearlyAmt)}/yr`;
+      if (remainingAmt < 0) {
+        remAmtEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-600';
+        remYearlyWrap.className = 'text-xs font-semibold text-rose-700 mt-1 flex items-center gap-1.5';
+        remPctEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span>${remainingPct.toFixed(1)}% Over-allocated!`;
+        remCard.classList.add('border-rose-300');
+        remCard.classList.remove('border-amber-200/80');
+        remIcon.className = 'w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center';
+      } else {
+        remAmtEl.className = 'text-2xl sm:text-3xl font-extrabold text-amber-600';
+        remYearlyWrap.className = 'text-xs font-semibold text-amber-700 mt-1 flex items-center gap-1.5';
+        remPctEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span>${remainingPct.toFixed(1)}% Unallocated Buffer`;
+        remCard.classList.remove('border-rose-300');
+        remCard.classList.add('border-amber-200/80');
+        remIcon.className = 'w-9 h-9 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center';
+      }
+
+      const tfoot = document.getElementById('allocationTableFoot');
+      tfoot.innerHTML = `
+        <tr class="bg-emerald-50/90 border-t-2 border-emerald-200/80">
+          <td colspan="3" class="py-3.5 pl-5 pr-2 text-emerald-900">Total Allocated (Main Budgets Only)</td>
+          <td class="py-3.5 px-2 text-right text-emerald-800">${totalPct.toFixed(1)}%</td>
+          <td class="py-3.5 px-2 text-right text-emerald-900">${formatINR(totalAmt)}/mo</td>
+          <td class="py-3.5 px-2 text-right text-emerald-900 whitespace-nowrap">${formatINR(totalYearlyAmt)}/yr <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-200/70 text-emerald-800 text-[10px] font-bold">&times;12</span></td>
+          <td colspan="2" class="py-3.5 pl-2 pr-5 text-xs font-medium text-emerald-700">Locked — unaffected by sub-items</td>
+        </tr>
+        <tr class="${remainingAmt < 0 ? 'bg-rose-50/90' : 'bg-amber-50/90'}">
+          <td colspan="3" class="py-3.5 pl-5 pr-2 ${remainingAmt < 0 ? 'text-rose-900' : 'text-amber-900'}">Remaining Unallocated Buffer</td>
+          <td class="py-3.5 px-2 text-right ${remainingAmt < 0 ? 'text-rose-800' : 'text-amber-800'}">${remainingPct.toFixed(1)}%</td>
+          <td class="py-3.5 px-2 text-right ${remainingAmt < 0 ? 'text-rose-900' : 'text-amber-900'}">${formatINR(remainingAmt)}/mo</td>
+          <td class="py-3.5 px-2 text-right ${remainingAmt < 0 ? 'text-rose-900' : 'text-amber-900'} whitespace-nowrap">${formatINR(remainingYearlyAmt)}/yr <span class="ml-1 px-1.5 py-0.5 rounded ${remainingAmt < 0 ? 'bg-rose-200/70 text-rose-800' : 'bg-amber-200/70 text-amber-800'} text-[10px] font-bold">&times;12</span></td>
+          <td colspan="2" class="py-3.5 pl-2 pr-5 text-xs font-medium ${remainingAmt < 0 ? 'text-rose-700' : 'text-amber-700'}">
+            ${remainingAmt < 0 ? 'Exceeds monthly salary' : 'Free cash / extra buffer'}
+          </td>
+        </tr>
+      `;
+
+      const labels = state.items.map(i => i.name || 'Untitled');
+      const pcts = state.items.map(i => Math.max(0, Number(i.pct) || 0));
+      const amts = state.items.map(i => Math.max(0, (salary * (Number(i.pct) || 0)) / 100));
+      const barData = barChartMode === 'yearly' ? amts.map(a => a * 12) : amts;
+      const colors = state.items.map((i, idx) => i.color || PALETTE[idx % PALETTE.length]);
+
+      if (remainingPct > 0) {
+        labels.push('Remaining Buffer');
+        pcts.push(Number(remainingPct.toFixed(2)));
+        amts.push(Math.max(0, remainingAmt));
+        barData.push(barChartMode === 'yearly' ? Math.max(0, remainingYearlyAmt) : Math.max(0, remainingAmt));
+        colors.push(REMAINING_COLOR);
+      }
+
+      if (doughnutChart) {
+        doughnutChart.data.labels = labels;
+        doughnutChart.data.datasets[0].data = pcts;
+        doughnutChart.data.datasets[0].backgroundColor = colors;
+        doughnutChart.update();
+      }
+      if (barChart) {
+        barChart.data.labels = labels;
+        barChart.data.datasets[0].label = barChartMode === 'yearly' ? 'Yearly Amount (₹ × 12)' : 'Monthly Amount (₹)';
+        barChart.data.datasets[0].data = barData;
+        barChart.data.datasets[0].backgroundColor = colors;
+        barChart.update();
+      }
+    }
+
+    // Updates ONLY the live figures for a single row & its sub-branch summary card (preserves input focus)
+    function updateBranchSummaryDOM(idx) {
+      const item = state.items[idx];
+      if (!item) return;
+      const stats = getSubStats(item);
+
+      const yearlyCell = document.querySelector(`[data-row-yearly="${idx}"]`);
+      if (yearlyCell) yearlyCell.textContent = `${formatINR(stats.parentBudget * 12)}/yr`;
+
+      const pillEl = document.querySelector(`[data-sub-pill="${idx}"]`);
+      if (pillEl) {
+        if (stats.filledCount > 0) {
+          pillEl.textContent = `Sub-Total: ${formatINR(stats.subTotal)}/mo (${formatINR(stats.subTotal * 12)}/yr)`;
+          pillEl.className = stats.diff < 0
+            ? 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 whitespace-nowrap'
+            : 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200 whitespace-nowrap';
+        } else {
+          pillEl.textContent = '0 filled';
+          pillEl.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap';
+        }
+      }
+
+      const card = document.querySelector(`[data-branch-summary="${idx}"]`);
+      if (!card) return;
+
+      const isOver = stats.diff < 0;
+      const isClose = !isOver && stats.pctUsed >= 85;
+      const barColor = isOver ? 'bg-rose-500' : (isClose ? 'bg-amber-500' : 'bg-emerald-500');
+      const statusTextColor = isOver ? 'text-rose-700' : (isClose ? 'text-amber-700' : 'text-emerald-700');
+      const statusBg = isOver ? 'bg-rose-50 border-rose-200' : (isClose ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200');
+      const statusLabel = isOver ? 'Over Budget by' : 'Unallocated Inside Budget';
+
+      card.querySelector('[data-sum-subtotal]').textContent = `${formatINR(stats.subTotal)}/mo`;
+      card.querySelector('[data-sum-subtotal-yr]').textContent = `${formatINR(stats.subTotal * 12)}/yr`;
+      card.querySelector('[data-sum-parent]').textContent = `${formatINR(stats.parentBudget)}/mo`;
+      card.querySelector('[data-sum-parent-yr]').textContent = `${formatINR(stats.parentBudget * 12)}/yr`;
+
+      const diffBox = card.querySelector('[data-sum-diff-box]');
+      diffBox.className = `rounded-xl p-2.5 border ${statusBg}`;
+      card.querySelector('[data-sum-diff-label]').textContent = statusLabel;
+      card.querySelector('[data-sum-diff-label]').className = `text-[10px] font-semibold uppercase tracking-wide ${statusTextColor}`;
+      card.querySelector('[data-sum-diff-val]').textContent = `${formatINR(Math.abs(stats.diff))}/mo`;
+      card.querySelector('[data-sum-diff-val]').className = `text-base font-extrabold ${statusTextColor}`;
+      card.querySelector('[data-sum-diff-yr]').textContent = `${formatINR(Math.abs(stats.diff) * 12)}/yr ×12`;
+      card.querySelector('[data-sum-diff-yr]').className = `text-[11px] font-semibold ${statusTextColor}`;
+
+      const progress = card.querySelector('[data-sum-progress]');
+      progress.style.width = `${Math.min(100, Math.max(0, stats.pctUsed))}%`;
+      progress.className = `h-full rounded-full transition-all duration-300 ${barColor}`;
+      card.querySelector('[data-sum-pct-label]').textContent = `${stats.pctUsed.toFixed(1)}% of parent budget itemized`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('allocationTableBody');
+
+      if (state.items.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-slate-500 text-sm">
+              No items yet. Click <strong>+ Add New Row</strong> above to start planning.
+            </td>
+          </tr>
+        `;
+        updateComputedUI();
+        return;
+      }
+
+      tbody.innerHTML = state.items.map((item, idx) => {
+        const stats = getSubStats(item);
+        const amount = stats.parentBudget;
+        const yearlyAmount = amount * 12;
+        const effectiveHideEmpty = state.globalHideEmpty || item.hideEmpty;
+
+        const optionsHtml = CATEGORY_OPTIONS.map(cat =>
+          `<option value="${cat}" ${item.category === cat ? 'selected' : ''}>${cat}</option>`
+        ).join('');
+
+        const pillHtml = stats.filledCount > 0
+          ? `<span data-sub-pill="${idx}" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${stats.diff < 0 ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-sky-100 text-sky-800 border border-sky-200'} whitespace-nowrap">Sub-Total: ${formatINR(stats.subTotal)}/mo (${formatINR(stats.subTotal * 12)}/yr)</span>`
+          : `<span data-sub-pill="${idx}" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap">0 filled</span>`;
+
+        const parentRowHtml = `
+          <tr class="hover:bg-sky-50/40 transition-colors ${item.expanded ? 'bg-sky-50/30' : ''}" data-index="${idx}">
+            <td class="py-2.5 pl-5 pr-2 text-center">
+              <button
+                type="button"
+                data-action="toggle-branch"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${item.expanded ? 'bg-sky-600 text-white shadow-sm' : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200'}"
+                title="Expand / Collapse Sub-Items"
+              >
+                <svg class="w-3.5 h-3.5 transition-transform ${item.expanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+                ${stats.filledCount}/${stats.totalCount}
+              </button>
+            </td>
+            <td class="py-2.5 px-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full shrink-0 shadow-sm" style="background-color: ${item.color || PALETTE[idx % PALETTE.length]}"></span>
+                <div class="flex-1 min-w-0">
+                  <input
+                    type="text"
+                    data-field="name"
+                    value="${escapeHtml(item.name)}"
+                    placeholder="Item name"
+                    class="inline-input w-full px-2 py-1 rounded-lg font-semibold text-slate-800 text-sm"
+                  />
+                  <div class="mt-0.5 pl-2">${pillHtml}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-2.5 px-2">
+              <select
+                data-field="category"
+                class="inline-input w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 cursor-pointer"
+              >
+                ${optionsHtml}
+              </select>
+            </td>
+            <td class="py-2.5 px-2">
+              <div class="relative">
+                <input
+                  type="number"
+                  data-field="pct"
+                  step="0.1"
+                  min="0"
+                  max="100"
+                  value="${Number(item.pct)}"
+                  class="inline-input w-full pl-2 pr-6 py-1.5 rounded-lg text-right font-semibold text-slate-800 text-sm"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">%</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-2">
+              <div class="relative">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">&#8377;</span>
+                <input
+                  type="number"
+                  data-field="amount"
+                  step="100"
+                  min="0"
+                  value="${amount}"
+                  class="inline-input w-full pl-6 pr-2.5 py-1.5 rounded-lg text-right font-bold text-slate-900 text-sm"
+                />
+              </div>
+            </td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap">
+              <span data-row-yearly="${idx}" class="font-bold text-sky-800 text-sm">${formatINR(yearlyAmount)}/yr</span>
+              <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 text-[10px] font-bold">&times;12</span>
+            </td>
+            <td class="py-2.5 px-2">
+              <input
+                type="text"
+                data-field="notes"
+                value="${escapeHtml(item.notes)}"
+                placeholder="Add a note..."
+                class="inline-input w-full px-2 py-1.5 rounded-lg text-xs text-slate-600"
+              />
+            </td>
+            <td class="py-2.5 pl-2 pr-5 text-center no-print">
+              <button
+                type="button"
+                data-action="delete"
+                title="Delete main row"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m-7 0V5a1 1 0 011-1h4a1 1 0 011 1v2" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        `;
+
+        if (!item.expanded) return parentRowHtml;
+
+        const isOver = stats.diff < 0;
+        const isClose = !isOver && stats.pctUsed >= 85;
+        const barColor = isOver ? 'bg-rose-500' : (isClose ? 'bg-amber-500' : 'bg-emerald-500');
+        const statusTextColor = isOver ? 'text-rose-700' : (isClose ? 'text-amber-700' : 'text-emerald-700');
+        const statusBg = isOver ? 'bg-rose-50 border-rose-200' : (isClose ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200');
+        const statusLabel = isOver ? 'Over Budget by' : 'Unallocated Inside Budget';
+
+        const subsHtml = (item.subItems || []).map((sub, sIdx) => {
+          const val = parseFloat(sub.amount);
+          const isFilled = !isNaN(val) && val > 0;
+          if (effectiveHideEmpty && !isFilled) return '';
+          const yearlySub = isFilled ? val * 12 : 0;
+
+          return `
+            <div class="tree-branch-node rounded-xl bg-white border ${isFilled ? 'border-sky-300 shadow-sm' : 'border-slate-200/90'} p-2.5 flex flex-col gap-1.5 transition hover:border-sky-400">
+              <div class="flex items-center justify-between gap-1">
+                <input
+                  type="text"
+                  data-sub-label="${sIdx}"
+                  value="${escapeHtml(sub.label)}"
+                  placeholder="Sub-item label"
+                  class="inline-input flex-1 min-w-0 px-1.5 py-0.5 rounded text-xs font-semibold text-slate-700"
+                />
+                <button
+                  type="button"
+                  data-action="delete-sub"
+                  data-sub-idx="${sIdx}"
+                  title="Remove sub-box"
+                  class="text-slate-300 hover:text-rose-500 transition cursor-pointer shrink-0 no-print"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="relative">
+                <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 pointer-events-none">&#8377;</span>
+                <input
+                  type="number"
+                  data-sub-amount="${sIdx}"
+                  min="0"
+                  step="100"
+                  value="${escapeHtml(sub.amount)}"
+                  placeholder="0 / mo"
+                  class="w-full pl-5 pr-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-right text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                />
+              </div>
+              <div class="flex items-center justify-between text-[10px] px-0.5">
+                <span class="text-slate-400 font-medium">&times; 12 / yr</span>
+                <span data-sub-yearly="${sIdx}" class="font-bold ${isFilled ? 'text-sky-700' : 'text-slate-400'}">${formatINR(yearlySub)}/yr</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const emptyHiddenNotice = effectiveHideEmpty && stats.filledCount === 0
+          ? `<div class="col-span-full py-4 text-center text-xs text-slate-500 bg-white/80 rounded-xl border border-dashed border-slate-300">All empty sub-boxes are hidden. Click <strong>Show All</strong> to edit or add amounts.</div>`
+          : '';
+
+        const branchRowHtml = `
+          <tr class="bg-slate-50/90" data-branch-for="${idx}">
+            <td colspan="8" class="px-4 sm:px-6 py-4">
+              <div class="tree-wrapper">
+                <!-- Branch Toolbar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-800">${escapeHtml(item.name)} — Sub-Branch Breakdown</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                      Non-Destructive (Does not change parent total)
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 no-print">
+                    <button
+                      type="button"
+                      data-action="toggle-branch-hide"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${item.hideEmpty ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}"
+                    >
+                      ${item.hideEmpty ? 'Show All' : 'Hide Empty'}
+                    </button>
+                    <button
+                      type="button"
+                      data-action="add-sub"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+                    >
+                      + Add Sub-Item
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Grid + Right-Side Summary Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <!-- LEFT: Responsive Sub-Box Grid -->
+                  <div class="lg:col-span-8 xl:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pl-2">
+                    ${subsHtml || emptyHiddenNotice}
+                  </div>
+
+                  <!-- RIGHT: Connected Sub-Branch Total Summary Card -->
+                  <div class="lg:col-span-4 xl:col-span-3 summary-connector" data-branch-summary="${idx}">
+                    <div class="rounded-2xl bg-white border border-sky-200/90 shadow-sm p-4 space-y-3">
+                      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Sub-Branch Summary</span>
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      </div>
+
+                      <div>
+                        <div class="flex items-baseline justify-between">
+                          <span class="text-xs text-slate-500 font-medium">Itemized Sub-Total</span>
+                          <span data-sum-subtotal class="text-sm font-extrabold text-slate-900">${formatINR(stats.subTotal)}/mo</span>
+                        </div>
+                        <div class="text-right">
+                          <span data-sum-subtotal-yr class="text-[11px] font-bold text-sky-700">${formatINR(stats.subTotal * 12)}/yr</span>
+                          <span class="text-[10px] text-slate-400">(&times;12)</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-baseline justify-between">
+                          <span class="text-xs text-slate-500 font-medium">Parent Budget (Locked)</span>
+                          <span data-sum-parent class="text-sm font-bold text-slate-700">${formatINR(stats.parentBudget)}/mo</span>
+                        </div>
+                        <div class="text-right">
+                          <span data-sum-parent-yr class="text-[11px] font-semibold text-slate-500">${formatINR(stats.parentBudget * 12)}/yr</span>
+                          <span class="text-[10px] text-slate-400">(&times;12)</span>
+                        </div>
+                      </div>
+
+                      <div data-sum-diff-box class="rounded-xl p-2.5 border ${statusBg}">
+                        <div data-sum-diff-label class="text-[10px] font-semibold uppercase tracking-wide ${statusTextColor}">${statusLabel}</div>
+                        <div data-sum-diff-val class="text-base font-extrabold ${statusTextColor}">${formatINR(Math.abs(stats.diff))}/mo</div>
+                        <div data-sum-diff-yr class="text-[11px] font-semibold ${statusTextColor}">${formatINR(Math.abs(stats.diff) * 12)}/yr &times;12</div>
+                      </div>
+
+                      <div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div data-sum-progress class="h-full rounded-full transition-all duration-300 ${barColor}" style="width: ${Math.min(100, Math.max(0, stats.pctUsed))}%"></div>
+                        </div>
+                        <p data-sum-pct-label class="text-[11px] text-slate-500 mt-1 text-right">${stats.pctUsed.toFixed(1)}% of parent budget itemized</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+
+        return parentRowHtml + branchRowHtml;
+      }).join('');
+
+      updateComputedUI();
+    }
+
+    function exportCSV() {
+      const salary = Number(state.salary) || 0;
+      const rows = [
+        ['Profile', state.ownerName],
+        ['Monthly Salary (INR)', salary],
+        ['Annual Salary (x12) (INR)', salary * 12],
+        [],
+        ['Type', 'Main Category / Item', 'Category', 'Share (%)', 'Monthly Amount (INR)', 'Yearly Amount (x12) (INR)', 'Notes']
+      ];
+
+      let totalPct = 0;
+      state.items.forEach(item => {
+        const pct = Number(item.pct) || 0;
+        totalPct += pct;
+        const amt = Math.round((salary * pct) / 100);
+        rows.push(['MAIN', item.name, item.category, pct.toFixed(2), amt, amt * 12, item.notes || '']);
+
+        (item.subItems || []).forEach(sub => {
+          const sAmt = parseFloat(sub.amount);
+          if (!isNaN(sAmt) && sAmt > 0) {
+            rows.push(['  SUB-ITEM', `  ↳ ${sub.label}`, item.category, '', sAmt, sAmt * 12, 'Sub-branch breakdown (non-destructive)']);
+          }
+        });
+      });
+
+      const totalAmt = Math.round((salary * totalPct) / 100);
+      rows.push([]);
+      rows.push(['TOTAL', 'Total Allocated (Main Budgets Only)', '', totalPct.toFixed(2), totalAmt, totalAmt * 12, '']);
+      rows.push(['BUFFER', 'Remaining Unallocated Buffer', '', (100 - totalPct).toFixed(2), salary - totalAmt, (salary - totalAmt) * 12, '']);
+
+      const csvContent = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeName = (state.ownerName || 'finance').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      a.download = `${safeName}_finance_plan.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.onload = function () {
+      initCharts();
+
+      const ownerInput = document.getElementById('ownerNameInput');
+      const ownerPreset = document.getElementById('ownerPresetSelect');
+      const salaryInput = document.getElementById('salaryInput');
+      const tbody = document.getElementById('allocationTableBody');
+
+      ownerInput.value = state.ownerName;
+      salaryInput.value = state.salary;
+
+      renderTable();
+
+      // Confirm modal listeners
+      document.getElementById('confirmCancelBtn').addEventListener('click', hideConfirm);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        hideConfirm();
+      });
+
+      // Owner name edit & preset
+      ownerInput.addEventListener('input', e => {
+        state.ownerName = e.target.value;
+        saveState();
+        updateComputedUI();
+      });
+      ownerPreset.addEventListener('change', e => {
+        if (e.target.value) {
+          state.ownerName = e.target.value;
+          ownerInput.value = e.target.value;
+          saveState();
+          updateComputedUI();
+        }
+        e.target.value = '';
+      });
+
+      // Salary edit
+      salaryInput.addEventListener('input', e => {
+        const val = parseFloat(e.target.value);
+        state.salary = isNaN(val) || val < 0 ? 0 : val;
+        saveState();
+        // Sync all row Monthly Amount inputs & Yearly text without losing focus on salaryInput
+        state.items.forEach((item, idx) => {
+          const amt = Math.round((state.salary * (Number(item.pct) || 0)) / 100);
+          const amtEl = tbody.querySelector(`tr[data-index="${idx}"] input[data-field="amount"]`);
+          if (amtEl) amtEl.value = amt;
+          updateBranchSummaryDOM(idx);
+        });
+        updateComputedUI();
+      });
+
+      // Global Hide Empty Sub-Boxes toggle
+      document.getElementById('globalHideEmptyBtn').addEventListener('click', () => {
+        state.globalHideEmpty = !state.globalHideEmpty;
+        saveState();
+        renderTable();
+      });
+
+      // Add New Main Row
+      document.getElementById('addRowBtn').addEventListener('click', () => {
+        state.items.push({
+          id: 'item_' + Date.now(),
+          name: 'New Budget Item',
+          category: 'Savings',
+          pct: 0,
+          notes: '',
+          color: PALETTE[state.items.length % PALETTE.length],
+          expanded: false,
+          hideEmpty: false,
+          subItems: makeSubItems(['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6'])
+        });
+        saveState();
+        renderTable();
+      });
+
+      // Reset to Defaults
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        showConfirm(
+          'Reset to Defaults?',
+          'This will restore Rakesh Sahu’s default ₹1,30,000/mo plan with all 6 original categories and 6 starter sub-boxes each.',
+          () => {
+            state = getDefaultState();
+            ownerInput.value = state.ownerName;
+            salaryInput.value = state.salary;
+            saveState();
+            renderTable();
+          }
+        );
+      });
+
+      // Print & CSV Export
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+
+      // Bar chart Monthly / Yearly (x12) toggle
+      const barMonthlyBtn = document.getElementById('barViewMonthlyBtn');
+      const barYearlyBtn = document.getElementById('barViewYearlyBtn');
+      const activeToggleCls = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white text-sky-700 shadow-sm transition cursor-pointer';
+      const inactiveToggleCls = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+      barMonthlyBtn.addEventListener('click', () => {
+        barChartMode = 'monthly';
+        barMonthlyBtn.className = activeToggleCls;
+        barYearlyBtn.className = inactiveToggleCls;
+        updateComputedUI();
+      });
+      barYearlyBtn.addEventListener('click', () => {
+        barChartMode = 'yearly';
+        barYearlyBtn.className = activeToggleCls;
+        barMonthlyBtn.className = inactiveToggleCls;
+        updateComputedUI();
+      });
+
+      // Table delegated input handler (bidirectional sync + non-destructive sub-items)
+      tbody.addEventListener('input', e => {
+        const branchRow = e.target.closest('tr[data-branch-for]');
+        if (branchRow) {
+          const idx = Number(branchRow.dataset.branchFor);
+          const item = state.items[idx];
+          if (!item) return;
+
+          if (e.target.dataset.subLabel !== undefined) {
+            const sIdx = Number(e.target.dataset.subLabel);
+            item.subItems[sIdx].label = e.target.value;
+            saveState();
+            return;
+          }
+          if (e.target.dataset.subAmount !== undefined) {
+            const sIdx = Number(e.target.dataset.subAmount);
+            item.subItems[sIdx].amount = e.target.value;
+            saveState();
+            const val = parseFloat(e.target.value);
+            const isFilled = !isNaN(val) && val > 0;
+            const yrEl = branchRow.querySelector(`[data-sub-yearly="${sIdx}"]`);
+            if (yrEl) {
+              yrEl.textContent = `${formatINR(isFilled ? val * 12 : 0)}/yr`;
+              yrEl.className = `font-bold ${isFilled ? 'text-sky-700' : 'text-slate-400'}`;
+            }
+            updateBranchSummaryDOM(idx);
+            updateComputedUI();
+            return;
+          }
+          return;
+        }
+
+        const parentRow = e.target.closest('tr[data-index]');
+        if (!parentRow) return;
+        const idx = Number(parentRow.dataset.index);
+        const item = state.items[idx];
+        const field = e.target.dataset.field;
+        if (!item || !field) return;
+
+        if (field === 'pct') {
+          const val = parseFloat(e.target.value);
+          item.pct = isNaN(val) ? 0 : Math.max(0, val);
+          const amtEl = parentRow.querySelector('input[data-field="amount"]');
+          if (amtEl) amtEl.value = Math.round((state.salary * item.pct) / 100);
+        } else if (field === 'amount') {
+          const amt = parseFloat(e.target.value);
+          const safeAmt = isNaN(amt) ? 0 : Math.max(0, amt);
+          item.pct = state.salary > 0 ? Number(((safeAmt / state.salary) * 100).toFixed(2)) : 0;
+          const pctEl = parentRow.querySelector('input[data-field="pct"]');
+          if (pctEl) pctEl.value = item.pct;
+        } else {
+          item[field] = e.target.value;
+        }
+
+        saveState();
+        updateBranchSummaryDOM(idx);
+        updateComputedUI();
+      });
+
+      // Table delegated click handler (expand/collapse, add/delete sub-box, delete main row)
+      tbody.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        const branchRow = btn.closest('tr[data-branch-for]');
+        if (branchRow) {
+          const idx = Number(branchRow.dataset.branchFor);
+          const item = state.items[idx];
+          if (!item) return;
+
+          if (action === 'toggle-branch-hide') {
+            item.hideEmpty = !item.hideEmpty;
+            saveState();
+            renderTable();
+          } else if (action === 'add-sub') {
+            item.subItems.push({
+              id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              label: `Sub-Item ${item.subItems.length + 1}`,
+              amount: ''
+            });
+            saveState();
+            renderTable();
+          } else if (action === 'delete-sub') {
+            const sIdx = Number(btn.dataset.subIdx);
+            item.subItems.splice(sIdx, 1);
+            saveState();
+            renderTable();
+          }
+          return;
+        }
+
+        const parentRow = btn.closest('tr[data-index]');
+        if (!parentRow) return;
+        const idx = Number(parentRow.dataset.index);
+
+        if (action === 'toggle-branch') {
+          state.items[idx].expanded = !state.items[idx].expanded;
+          saveState();
+          renderTable();
+        } else if (action === 'delete') {
+          const rowName = state.items[idx]?.name || 'this item';
+          showConfirm(
+            'Delete Budget Row?',
+            `Remove "${rowName}" and its sub-items from your plan?`,
+            () => {
+              state.items.splice(idx, 1);
+              saveState();
+              renderTable();
+            }
+          );
+        }
+      });
+    };
+  </script>
+</body>
+</html>
