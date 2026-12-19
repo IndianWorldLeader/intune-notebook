@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Notes Studio — Speak, Listen & Save</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(at 8% 12%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
+        radial-gradient(at 92% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
+        radial-gradient(at 50% 95%, rgba(254, 243, 199, 0.55) 0px, transparent 55%),
+        #f8fafc;
+      min-height: 100vh;
+    }
+
+    /* Frosted Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 34px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Microphone pulse animation when listening */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .mic-listening {
+      animation: micPulse 1.4s infinite;
+    }
+
+    /* Animated soundwave bars while speaking */
+    @keyframes waveBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .soundwave-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #0284c7, #6366f1);
+      transition: height 0.2s ease;
+    }
+    .speaking .soundwave-bar:nth-child(1) { animation: waveBounce 0.7s ease-in-out infinite 0.0s; }
+    .speaking .soundwave-bar:nth-child(2) { animation: waveBounce 0.7s ease-in-out infinite 0.15s; }
+    .speaking .soundwave-bar:nth-child(3) { animation: waveBounce 0.7s ease-in-out infinite 0.3s; }
+    .speaking .soundwave-bar:nth-child(4) { animation: waveBounce 0.7s ease-in-out infinite 0.18s; }
+    .speaking .soundwave-bar:nth-child(5) { animation: waveBounce 0.7s ease-in-out infinite 0.05s; }
+
+    /* Clean custom scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(226, 232, 240, 0.5); border-radius: 8px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <!-- 1. Top Executive Header -->
+    <header class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-500 p-0.5 shadow-lg shadow-sky-500/20 shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Voice Notes Studio Logo">
+                <defs>
+                  <linearGradient id="vnsGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0284C7" />
+                    <stop offset="1" stop-color="#6366F1" />
+                  </linearGradient>
+                </defs>
+                <rect x="17" y="7" width="14" height="22" rx="7" fill="url(#vnsGrad)" fill-opacity="0.18" stroke="url(#vnsGrad)" stroke-width="2.6" />
+                <path d="M11 22C11 29.1797 16.8203 35 24 35C31.1797 35 37 29.1797 37 22" stroke="url(#vnsGrad)" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M24 35V41M18 41H30" stroke="url(#vnsGrad)" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="38" cy="11" r="3" fill="#0EA5E9" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Voice Notes Studio</h1>
+              <span id="storageBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">
+                Browser Storage (Auto-Saved)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Speak, Listen in Indian Female Voice &amp; Save to JSON File
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="saveFileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+            Save to File (.json)
+          </button>
+
+          <button id="openFileBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
+            </svg>
+            Open File (.json)
+          </button>
+          <input id="fallbackFileInput" type="file" accept=".json,application/json" class="hidden" />
+
+          <button id="exportBackupBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Export Backup
+          </button>
+
+          <button id="readAllBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            Read All Notes
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Two-Column Main Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT PANEL: Voice Dictation & Editor -->
+      <section class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Voice Dictation &amp; Editor</h2>
+            <p class="text-xs text-slate-500">Speak directly or type your notes below</p>
+          </div>
+          <select id="langSelect" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="en-IN">English (India • en-IN)</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+            <option value="en-US">English (US • en-US)</option>
+          </select>
+        </div>
+
+        <!-- Animated Microphone Button -->
+        <div class="flex flex-col items-center justify-center py-4 px-3 rounded-2xl bg-gradient-to-br from-sky-50/90 via-white/80 to-indigo-50/90 border border-sky-100">
+          <button
+            id="micBtn"
+            type="button"
+            class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-lg shadow-sky-500/30 flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95"
+            aria-label="Start Voice Note"
+          >
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+            </svg>
+          </button>
+          <span id="micLabel" class="mt-3 text-sm font-bold text-slate-800">Start Voice Note</span>
+          <p id="voiceStatus" class="text-[11px] text-slate-500 mt-1 text-center">Click mic and speak. Auto-restarts while active.</p>
+
+          <!-- Voice Command Hints -->
+          <div class="mt-3 flex flex-wrap justify-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-slate-200 text-slate-600">Say: "save note"</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-slate-200 text-slate-600">Say: "clear box"</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-slate-200 text-slate-600">Say: "read note"</span>
+          </div>
+        </div>
+
+        <!-- Note Title / Category Input + Quick Pills -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="noteTitleInput" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Note Title / Category</label>
+            <span id="editingBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Editing Note</span>
+          </div>
+          <input
+            id="noteTitleInput"
+            type="text"
+            placeholder="e.g., Monthly Budget Reminder, Work Task..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-300 text-sm font-medium text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <div class="flex flex-wrap gap-1.5" id="categoryPills">
+            <button type="button" data-cat="General" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-sky-600 text-white border border-sky-600 transition cursor-pointer">General</button>
+            <button type="button" data-cat="Work" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Work</button>
+            <button type="button" data-cat="Finance" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Finance</button>
+            <button type="button" data-cat="Study" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Study</button>
+            <button type="button" data-cat="Personal" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer">Personal</button>
+          </div>
+        </div>
+
+        <!-- Textarea Editor -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="noteTextInput" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Note Content</label>
+            <button id="readDraftBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              Read Draft
+            </button>
+          </div>
+          <textarea
+            id="noteTextInput"
+            rows="6"
+            placeholder="Start speaking or type your note here..."
+            class="w-full p-3.5 rounded-2xl bg-white/90 border border-slate-300 text-sm text-slate-800 leading-relaxed shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-2.5">
+          <button id="saveNoteBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white shadow-md shadow-sky-500/20 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span id="saveNoteLabel">Add / Save Note</span>
+          </button>
+          <button id="clearBoxBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300/80 transition cursor-pointer">
+            Clear Box
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Indian Female Voice Studio & Saved Notes -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <!-- Dedicated Indian Female Voice Reader Control Bar -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="soundwave" class="flex items-center gap-1 h-7 px-2.5 rounded-xl bg-sky-50 border border-sky-200/80">
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+                <div class="soundwave-bar"></div>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Indian Female Voice Reader</h2>
+                <p id="voiceDetectedText" class="text-[11px] text-slate-500">Detecting system voices...</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="testVoiceBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer">
+                Test Voice
+              </button>
+              <button id="stopSpeechBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
+                Stop
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <!-- Voice Selector -->
+            <div class="md:col-span-6">
+              <label for="voiceSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Voice Selection</label>
+              <select id="voiceSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"></select>
+            </div>
+
+            <!-- Rate Slider -->
+            <div class="md:col-span-3">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                <span>Speed</span>
+                <span id="rateValue" class="text-indigo-700">1.0x</span>
+              </div>
+              <input id="rateSlider" type="range" min="0.7" max="1.5" step="0.1" value="1.0" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <!-- Pitch Slider -->
+            <div class="md:col-span-3">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                <span>Pitch</span>
+                <span id="pitchValue" class="text-sky-700">1.05</span>
+              </div>
+              <input id="pitchSlider" type="range" min="0.8" max="1.3" step="0.05" value="1.05" class="w-full accent-sky-600 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Notes List Card -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Saved Notes</h2>
+              <span id="noteCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">0</span>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search notes..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/90 border border-slate-300 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="filterPills" class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="All" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition cursor-pointer">All</button>
+            <button type="button" data-filter="General" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">General</button>
+            <button type="button" data-filter="Work" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">Work</button>
+            <button type="button" data-filter="Finance" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">Finance</button>
+            <button type="button" data-filter="Study" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">Study</button>
+            <button type="button" data-filter="Personal" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">Personal</button>
+          </div>
+
+          <!-- Scrollable List of Notes -->
+          <div id="notesList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1 custom-scroll"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl backdrop-blur-sm"></div>
+
+  <!-- Custom Non-Blocking Confirm Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm px-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
+      <div>
+        <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Delete Note?</h3>
+        <p id="confirmMsg" class="text-xs text-slate-600 mt-1">This action cannot be undone.</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'voice_notes_studio_v1';
+    const PREFERRED_INDIAN_FEMALE_KEYWORDS = ['neerja', 'heera', 'swara', 'ananya', 'aditi', 'priya', 'kavya', 'raveena', 'veena', 'female'];
+
+    const STARTER_NOTES = [
+      {
+        id: 'sample_1',
+        title: 'Welcome to Voice Notes Studio',
+        category: 'General',
+        text: 'Namaste! Welcome to Voice Notes Studio. Click the Read Aloud button on any note to hear it in an Indian female voice, or click the microphone button on the left to dictate new notes hands-free.',
+        createdAt: new Date().toLocaleString('en-IN')
+      },
+      {
+        id: 'sample_2',
+        title: 'Monthly Budget Check-in',
+        category: 'Finance',
+        text: 'Review room rent, utility bills, and monthly SIP investments before the 5th of every month. Keep saving 15 percent for long-term goals and export a JSON backup file regularly.',
+        createdAt: new Date().toLocaleString('en-IN')
+      }
+    ];
+
+    let notes = loadNotes();
+    let selectedCategory = 'General';
+    let activeFilter = 'All';
+    let editingNoteId = null;
+    let fileHandle = null;
+    let voices = [];
+    let recognition = null;
+    let isListening = false;
+    let manualStop = false;
+    let confirmAction = null;
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+      }
+      return [...STARTER_NOTES];
+    }
+
+    function persistLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function setStorageBadge(text, type = 'ok') {
+      const badge = document.getElementById('storageBadge');
+      badge.textContent = text;
+      badge.className = type === 'file'
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 border border-sky-200'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCategoryBadgeStyle(cat) {
+      const map = {
+        General: 'bg-sky-100 text-sky-700 border-sky-200',
+        Work: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+        Finance: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+        Study: 'bg-amber-100 text-amber-800 border-amber-200',
+        Personal: 'bg-rose-100 text-rose-700 border-rose-200'
+      };
+      return map[cat] || map.General;
+    }
+
+    /* ---------------- Indian Female Voice Engine ---------------- */
+    function isIndianVoice(v) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      return lang.includes('en-in') || lang.includes('hi-in') || lang.includes('-in') || name.includes('india');
+    }
+
+    function scoreVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      let score = 0;
+      if (isIndianVoice(v)) score += 100;
+      if (lang === 'en-in') score += 30;
+      if (lang === 'hi-in') score += 20;
+      for (let i = 0; i < PREFERRED_INDIAN_FEMALE_KEYWORDS.length; i++) {
+        if (name.includes(PREFERRED_INDIAN_FEMALE_KEYWORDS[i])) {
+          score += (50 - i * 3);
+          break;
+        }
+      }
+      return score;
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceDetectedText').textContent = 'Speech synthesis not supported in this browser.';
+        return;
+      }
+
+      const rawVoices = window.speechSynthesis.getVoices();
+      if (!rawVoices.length) return;
+
+      const sorted = [...rawVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      voices = sorted;
+
+      const select = document.getElementById('voiceSelect');
+      const indianVoices = sorted.filter(isIndianVoice);
+      const otherVoices = sorted.filter(v => !isIndianVoice(v));
+
+      let html = '';
+      if (indianVoices.length) {
+        html += `<optgroup label="Indian Voices (Recommended)">` +
+          indianVoices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('') +
+          `</optgroup>`;
+      }
+      if (otherVoices.length) {
+        html += `<optgroup label="Other Available Voices">` +
+          otherVoices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('') +
+          `</optgroup>`;
+      }
+      select.innerHTML = html;
+
+      // Auto-select highest-scored voice (prioritizing Indian female voice)
+      const best = sorted[0];
+      if (best) {
+        select.value = best.name;
+        document.getElementById('voiceDetectedText').textContent =
+          `Selected: ${best.name} (${best.lang})`;
+      }
+    }
+
+    function setSpeakingVisual(active) {
+      const wave = document.getElementById('soundwave');
+      if (active) wave.classList.add('speaking');
+      else wave.classList.remove('speaking');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        showToast('Nothing to read aloud.');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      const chosenName = document.getElementById('voiceSelect').value;
+      const chosenVoice = voices.find(v => v.name === chosenName);
+      if (chosenVoice) utterance.voice = chosenVoice;
+
+      utterance.rate = parseFloat(document.getElementById('rateSlider').value) || 1.0;
+      utterance.pitch = parseFloat(document.getElementById('pitchSlider').value) || 1.05;
+      utterance.lang = chosenVoice ? chosenVoice.lang : 'en-IN';
+
+      utterance.onstart = () => setSpeakingVisual(true);
+      utterance.onend = () => setSpeakingVisual(false);
+      utterance.onerror = () => setSpeakingVisual(false);
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setSpeakingVisual(false);
+    }
+
+    /* ---------------- Voice Dictation & Commands ---------------- */
+    function initSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return null;
+
+      const rec = new SpeechRec();
+      rec.continuous = true;
+      rec.interimResults = false;
+
+      rec.onstart = () => {
+        isListening = true;
+        const btn = document.getElementById('micBtn');
+        btn.classList.remove('from-sky-600', 'to-indigo-600');
+        btn.classList.add('from-rose-500', 'to-red-600', 'mic-listening');
+        document.getElementById('micLabel').textContent = 'Stop Listening';
+        document.getElementById('voiceStatus').textContent = 'Listening... speak your note or command.';
+      };
+
+      rec.onresult = (event) => {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (!event.results[i].isFinal) continue;
+          const transcript = event.results[i][0].transcript.trim();
+          const cmd = transcript.toLowerCase().replace(/[.,!?]/g, '');
+
+          if (cmd === 'save note' || cmd === 'add note') {
+            saveCurrentNote();
+            showToast('Voice command: Note saved!');
+            continue;
+          }
+          if (cmd === 'clear box' || cmd === 'clear note') {
+            clearEditor();
+            showToast('Voice command: Box cleared.');
+            continue;
+          }
+          if (cmd === 'read note' || cmd === 'read draft') {
+            speakText(document.getElementById('noteTextInput').value);
+            showToast('Voice command: Reading draft...');
+            continue;
+          }
+
+          const box = document.getElementById('noteTextInput');
+          box.value = box.value ? `${box.value} ${transcript}` : transcript;
+        }
+      };
+
+      rec.onerror = (e) => {
+        if (e.error !== 'no-speech' && e.error !== 'aborted') {
+          document.getElementById('voiceStatus').textContent = `Mic status: ${e.error}`;
+        }
+      };
+
+      rec.onend = () => {
+        if (!manualStop && isListening) {
+          try {
+            rec.lang = document.getElementById('langSelect').value;
+            rec.start();
+            return;
+          } catch (err) {
+            // Fall through to reset UI
+          }
+        }
+        isListening = false;
+        const btn = document.getElementById('micBtn');
+        btn.classList.add('from-sky-600', 'to-indigo-600');
+        btn.classList.remove('from-rose-500', 'to-red-600', 'mic-listening');
+        document.getElementById('micLabel').textContent = 'Start Voice Note';
+        document.getElementById('voiceStatus').textContent = 'Click mic and speak. Auto-restarts while active.';
+      };
+
+      return rec;
+    }
+
+    function toggleMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Voice recognition requires Chrome or Edge.');
+        return;
+      }
+      if (!recognition) recognition = initSpeechRecognition();
+
+      if (isListening) {
+        manualStop = true;
+        isListening = false;
+        recognition.stop();
+      } else {
+        manualStop = false;
+        recognition.lang = document.getElementById('langSelect').value;
+        try {
+          recognition.start();
+        } catch (e) {
+          showToast('Microphone is already active.');
+        }
+      }
+    }
+
+    /* ---------------- Notes CRUD ---------------- */
+    function setSelectedCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-sky-600 text-white border border-sky-600 transition cursor-pointer';
+        } else {
+          btn.className = 'cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-sky-300 transition cursor-pointer';
+        }
+      });
+    }
+
+    function clearEditor() {
+      document.getElementById('noteTitleInput').value = '';
+      document.getElementById('noteTextInput').value = '';
+      editingNoteId = null;
+      document.getElementById('editingBadge').classList.add('hidden');
+      document.getElementById('saveNoteLabel').textContent = 'Add / Save Note';
+    }
+
+    function saveCurrentNote() {
+      const text = document.getElementById('noteTextInput').value.trim();
+      const title = document.getElementById('noteTitleInput').value.trim() || `${selectedCategory} Note`;
+      if (!text) {
+        showToast('Please speak or type a note first.');
+        return;
+      }
+
+      if (editingNoteId) {
+        const target = notes.find(n => n.id === editingNoteId);
+        if (target) {
+          target.title = title;
+          target.category = selectedCategory;
+          target.text = text;
+          target.createdAt = new Date().toLocaleString('en-IN');
+          showToast('Note updated!');
+        }
+      } else {
+        notes.unshift({
+          id: 'note_' + Date.now(),
+          title,
+          category: selectedCategory,
+          text,
+          createdAt: new Date().toLocaleString('en-IN')
+        });
+        showToast('Note added!');
+      }
+
+      persistLocal();
+      clearEditor();
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = notes.filter(n => {
+        const matchesCat = activeFilter === 'All' || n.category === activeFilter;
+        const matchesText = !query ||
+          (n.title || '').toLowerCase().includes(query) ||
+          (n.text || '').toLowerCase().includes(query) ||
+          (n.category || '').toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      document.getElementById('noteCountBadge').textContent = filtered.length;
+      const list = document.getElementById('notesList');
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="py-10 text-center text-xs text-slate-500 bg-white/60 rounded-2xl border border-dashed border-slate-300">No matching notes found. Speak or type a new note on the left.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(n => `
+        <article class="rounded-2xl bg-white/90 border border-slate-200/90 hover:border-sky-300 shadow-sm p-4 space-y-2.5 transition" data-id="${escapeHtml(n.id)}">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeStyle(n.category)}">${escapeHtml(n.category)}</span>
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(n.title)}</h3>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(n.createdAt)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="read" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer">
+                Read Aloud
+              </button>
+              <button type="button" data-action="edit" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                Edit
+              </button>
+              <button type="button" data-action="delete" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+                Delete
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">${escapeHtml(n.text)}</p>
+        </article>
+      `).join('');
+    }
+
+    /* ---------------- File Save / Open (.json) ---------------- */
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'voice_notes_backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded voice_notes_backup.json');
+    }
+
+    async function saveToDiskFile() {
+      const data = JSON.stringify(notes, null, 2);
+      if ('showSaveFilePicker' in window) {
+        try {
+          if (!fileHandle) {
+            fileHandle = await window.showSaveFilePicker({
+              suggestedName: 'voice_notes_data.json',
+              types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+            });
+          }
+          const writable = await fileHandle.createWritable();
+          await writable.write(data);
+          await writable.close();
+          setStorageBadge(`Saved File: ${fileHandle.name}`, 'file');
+          showToast(`Saved directly to ${fileHandle.name}`);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      downloadJsonBackup();
+    }
+
+    async function openFromDiskFile() {
+      if ('showOpenFilePicker' in window) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: 'JSON Files', accept: { 'application/json': ['.json'] } }]
+          });
+          fileHandle = handle;
+          const file = await handle.getFile();
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed)) {
+            notes = parsed;
+            persistLocal();
+            renderNotes();
+            setStorageBadge(`Linked File: ${handle.name}`, 'file');
+            showToast(`Loaded ${notes.length} notes from ${handle.name}`);
+          } else {
+            showToast('Invalid JSON format.');
+          }
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      document.getElementById('fallbackFileInput').click();
+    }
+
+    /* ---------------- Initialize App ---------------- */
+    window.onload = function () {
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      renderNotes();
+
+      // Header Actions
+      document.getElementById('saveFileBtn').addEventListener('click', saveToDiskFile);
+      document.getElementById('openFileBtn').addEventListener('click', openFromDiskFile);
+      document.getElementById('exportBackupBtn').addEventListener('click', downloadJsonBackup);
+      document.getElementById('readAllBtn').addEventListener('click', () => {
+        if (!notes.length) return showToast('No notes to read.');
+        const combined = notes.map(n => `${n.title}. ${n.text}`).join('. Next note: ');
+        speakText(combined);
+      });
+
+      document.getElementById('fallbackFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed)) {
+              notes = parsed;
+              persistLocal();
+              renderNotes();
+              setStorageBadge(`Loaded: ${file.name}`, 'file');
+              showToast(`Loaded ${notes.length} notes from ${file.name}`);
+            }
+          } catch {
+            showToast('Could not parse JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Left Panel Controls
+      document.getElementById('micBtn').addEventListener('click', toggleMic);
+      document.getElementById('saveNoteBtn').addEventListener('click', saveCurrentNote);
+      document.getElementById('clearBoxBtn').addEventListener('click', clearEditor);
+      document.getElementById('readDraftBtn').addEventListener('click', () => {
+        speakText(document.getElementById('noteTextInput').value);
+      });
+
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (btn) setSelectedCategory(btn.dataset.cat);
+      });
+
+      // Voice Studio Controls
+      document.getElementById('voiceSelect').addEventListener('change', (e) => {
+        const v = voices.find(item => item.name === e.target.value);
+        if (v) {
+          document.getElementById('voiceDetectedText').textContent = `Selected: ${v.name} (${v.lang})`;
+        }
+      });
+      document.getElementById('rateSlider').addEventListener('input', (e) => {
+        document.getElementById('rateValue').textContent = `${parseFloat(e.target.value).toFixed(1)}x`;
+      });
+      document.getElementById('pitchSlider').addEventListener('input', (e) => {
+        document.getElementById('pitchValue').textContent = parseFloat(e.target.value).toFixed(2);
+      });
+      document.getElementById('testVoiceBtn').addEventListener('click', () => {
+        speakText('Hello! This is a preview of your selected Indian female voice in Voice Notes Studio.');
+      });
+      document.getElementById('stopSpeechBtn').addEventListener('click', stopSpeech);
+
+      // Search & Filter
+      document.getElementById('searchInput').addEventListener('input', renderNotes);
+      document.getElementById('filterPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.className = p.dataset.filter === activeFilter
+            ? 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition cursor-pointer'
+            : 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer';
+        });
+        renderNotes();
+      });
+
+      // Saved Notes Actions
+      document.getElementById('notesList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        const card = e.target.closest('article[data-id]');
+        if (!btn || !card) return;
+        const id = card.dataset.id;
+        const note = notes.find(n => n.id === id);
+        if (!note) return;
+
+        if (btn.dataset.action === 'read') {
+          speakText(`${note.title}. ${note.text}`);
+        } else if (btn.dataset.action === 'edit') {
+          editingNoteId = note.id;
+          document.getElementById('noteTitleInput').value = note.title;
+          document.getElementById('noteTextInput').value = note.text;
+          setSelectedCategory(note.category || 'General');
+          document.getElementById('editingBadge').classList.remove('hidden');
+          document.getElementById('saveNoteLabel').textContent = 'Update Note';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (btn.dataset.action === 'delete') {
+          confirmAction = () => {
+            notes = notes.filter(n => n.id !== id);
+            persistLocal();
+            renderNotes();
+            showToast('Note deleted.');
+          };
+          const modal = document.getElementById('confirmModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      });
+
+      // Confirm Modal
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        document.getElementById('confirmModal').classList.remove('flex');
+        confirmAction = null;
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (typeof confirmAction === 'function') confirmAction();
+        document.getElementById('confirmModal').classList.add('hidden');
+        document.getElementById('confirmModal').classList.remove('flex');
+        confirmAction = null;
+      });
+    };
+  </script>
+</body>
+</html>
