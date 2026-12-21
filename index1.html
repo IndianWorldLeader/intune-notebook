@@ -79,6 +79,18 @@ main{padding:27px 0 54px}
  box-shadow:var(--shadow);position:relative
 }
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px;padding-bottom:12px;border-bottom:1px solid #e0e7ed}
+
+.section-head1 {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e7ed;
+  border-radius: 6px;
+} 
 h2{margin:0;font-size:1.25rem;letter-spacing:-.02em;color:#143a5a}
 .section-kicker{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7892a8;font-weight:800}
 .summary{margin:0;color:#4b657b}
@@ -174,17 +186,23 @@ h1{letter-spacing:-.045em}
 </section>
 
 <section class="section" id="competencies">
+   
  <div class="section-head"><h2>Core Competencies</h2><span class="section-kicker">Leadership · Technology · Delivery</span></div>
- <div class="skill-grid">
+<div class="skill-grid">
   <div class="skill"><strong>Windows &amp; macOS Troubleshooting and Device Management</strong><span>Operating system support, device configuration and end-user computing.</span></div>
   <div class="skill"><strong>Global Team Leadership &amp; Technical Escalations</strong><span>Support team coordination, technical guidance and escalated issue ownership.</span></div>
   <div class="skill"><strong>Microsoft Intune &amp; Microsoft Entra ID</strong><span>Endpoint-management concepts, device lifecycle, enrollment workflows and identity fundamentals.</span></div>
   <div class="skill"><strong>Hardware, Software &amp; Application Support</strong><span>Hardware diagnostics, software installation, deployment and troubleshooting.</span></div>
-  <div class="skill"><strong>L2 Desktop Support &amp; End-User Computing</strong><span>Enterprise desktop support and user productivity services.</span></div>
+  <div class="skill"><strong>L1,L2, SR Desktop Support &amp; End-User Computing</strong><span>Enterprise desktop support and user productivity services.</span></div>
   <div class="skill"><strong>IT Asset Inventory &amp; Lifecycle Management</strong><span>Asset allocation, stock tracking, refresh, return and reconciliation.</span></div>
   <div class="skill"><strong>ITIL, Incident Management &amp; SLA Governance</strong><span>Incident, problem, service request and SLA management.</span></div>
   <div class="skill"><strong>User Provisioning &amp; Joiner/Mover/Leaver Processes</strong><span>Account access, onboarding, role changes and offboarding coordination.</span></div>
- </div>
+  <div class="skill"><strong>Azure Infrastructure Administration</strong><span>Virtual machines (VMs), virtual networking, storage, Azure Monitor and cloud fundamentals.</span></div>
+  <div class="skill"><strong>VMware &amp; Hyper-V Virtualization</strong><span>Hyper-V (Gen 2) lab administration, VMware Workspace ONE and virtual machine management.</span></div>
+  <div class="skill"><strong>Windows Server &amp; Active Directory</strong><span>DNS, DHCP, user/group administration, domain services and server fundamentals.</span></div>
+  <div class="skill"><strong>SCCM / Configuration Manager &amp; Group Policy (GPO)</strong><span>Endpoint policy management, software deployment, patching and compliance remediation.</span></div>
+</div>
+  </div>
 </section>
 
 <section class="section" id="experience">
@@ -217,7 +235,8 @@ h1{letter-spacing:-.045em}
      <li><strong>Global IT Support Operations &amp; Team Leadership:</strong> Led day-to-day global desktop support operations, managing a team of 6 support engineers across multiple business locations and regions. Assigned daily workloads, monitored ticket queues, reviewed team performance, provided technical guidance, and ensured timely resolution of end-user issues.</li>
      <li><strong>Incident, Problem &amp; Escalation Management:</strong> Managed L1/L2 incident and service request escalations through ITSM platforms, conducted ticket reviews, prioritized business-critical incidents, coordinated troubleshooting activities, and ensured timely resolution within defined SLA commitments.</li>
      <li><strong>Windows &amp; macOS Administration and Endpoint Support:</strong> Managed day-to-day desktop administration and end-user computing support across Windows and macOS environments, including OS troubleshooting, system configuration, hardware diagnostics, application installation, software upgrades, patching, peripheral connectivity, network troubleshooting, and endpoint performance issues.</li>
-     <li><strong>Microsoft Intune &amp; Entra ID Administration:</strong> Supported endpoint management and identity lifecycle operations using Microsoft Intune and Microsoft Entra ID, including device enrollment, configuration and compliance monitoring, user account provisioning, access management, device assignment, and employee onboarding/offboarding activities.</li>
+     <li><strong>Azure Infrastructure & Identity Administration (Intune / Entra ID):</strong> Supported enterprise endpoint management and JML identity lifecycle operations using Microsoft Intune and Microsoft Entra ID (enrollment, compliance monitoring, provisioning, and access management). Administered Azure infrastructure lab environments—including Azure Virtual Machines (AVMs), virtual networking, storage, Azure Monitor, aligned with the AZ-104 track—to validate deployment and security policies prior to rollout.</li>
+	 <li><strong>Microsoft Intune &amp; Entra ID Administration:</strong> Supported endpoint management and identity lifecycle operations using Microsoft Intune and Microsoft Entra ID, including device enrollment, configuration and compliance monitoring, user account provisioning, access management, device assignment, and employee onboarding/offboarding activities.</li>
      <li><strong>IT Asset Lifecycle &amp; Inventory Management:</strong> Oversaw IT asset inventory and lifecycle operations covering approximately 10,000 IT assets, including laptops, desktops, monitors, printers, AV equipment, docking stations, keyboards, mice, and other IT peripherals. Managed asset allocation, stock tracking, transfers, returns, refresh cycles, disposal, and inventory reconciliation.</li>
      <li><strong>SLA Governance &amp; Service Delivery:</strong> Monitored incident and service request queues, tracked SLA performance, reviewed aging tickets, identified recurring issues, and coordinated with technical teams to maintain service quality and minimize end-user downtime.</li>
      <li><strong>VIP &amp; Executive Technical Support:</strong> Coordinated priority technical support for senior management, directors, VPs, and business-critical users, ensuring prompt incident handling, proactive communication, and minimal disruption to business operations.</li>
@@ -280,7 +299,7 @@ h1{letter-spacing:-.045em}
  <div class="detail-card"><h3>B.Tech. in Information Technology</h3><p>Columbia Institute of Engineering and Technology (CIET), Raipur · 2014</p></div>
 </section>
 
-<section class="section" id="technical">
+<!--<section class="section" id="technical">
  <div class="section-head"><h2>Technical Skills</h2><span class="section-kicker">Platforms · Tools · Technologies</span></div>
  <div class="detail-card" style="margin-bottom:13px"><h3>Endpoint Management</h3><p>Microsoft SCCM/MECM, Microsoft Intune, MDM, Jamf (device-level support / familiarity)</p></div>
  <div class="detail-card" style="margin-bottom:13px"><h3>Identity &amp; Access</h3><p>Active Directory, Microsoft Entra ID (Azure AD), IAM</p></div>
@@ -289,9 +308,32 @@ h1{letter-spacing:-.045em}
  <div class="detail-card" style="margin-bottom:13px"><h3>ITSM Platforms</h3><p>ServiceNow, BMC Remedy / Helix ITSM, Jira Service Management</p></div>
  <div class="detail-card" style="margin-bottom:13px"><h3>Automation &amp; Reporting</h3><p>Power Apps, Power Automate, PowerShell, Microsoft Excel, Power BI</p></div>
  <div class="detail-card"><h3>Endpoint Security</h3><p>BitLocker, Antivirus, Device Compliance, Patch Management</p></div>
- <h3 class="subhead">macOS Support Knowledge</h3>
- <p class="summary">FileVault status checks and recovery-key awareness, macOS folder structure, basic Terminal navigation and diagnostics, app troubleshooting, and Jamf-managed device support.</p>
+ <div h3 class="subhead">macOS Support Knowledge</h3> <p class="summary">FileVault status checks and recovery-key awareness, macOS folder structure, basic Terminal navigation and diagnostics, app troubleshooting, and Jamf-managed device support.</p></div>
+</section>// -->
+   
+   </br></br></br>
+<section class="section" id="technical">
+ <div class="section-head"><h2>Technical Skills</h2><span class="section-kicker">Platforms · Tools · Technologies</span></div>
+  
+   
+  <div class="tech-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px;">
+
+	<div class="detail-card"><h3>Endpoint Management</h3><p>Microsoft SCCM/MECM, Microsoft Intune, MDM, Jamf (device-level support / familiarity)</p></div>
+    <div class="detail-card"><h3>Identity &amp; Access</h3><p>Active Directory, Microsoft Entra ID (Azure AD), IAM</p></div>
+    <div class="detail-card"><h3>Operating Systems</h3><p>Windows 10/11, macOS (end-user support and troubleshooting)</p></div>
+    <div class="detail-card"><h3>Enterprise Applications</h3><p>Microsoft 365, Outlook, Teams, OneDrive, SharePoint, Adobe Creative Cloud, VMware / VMware Fusion (user-level support), Webex, SQL Server, SVN</p></div>
+    <div class="detail-card"><h3>ITSM Platforms</h3><p>ServiceNow, BMC Remedy / Helix ITSM, Jira Service Management</p></div>
+    <div class="detail-card"><h3>Automation &amp; Reporting</h3><p>Power Apps, Power Automate, PowerShell, Microsoft Excel, Power BI</p></div>
+    <div class="detail-card"><h3>Endpoint Security</h3><p>BitLocker, Antivirus, Device Compliance, Patch Management</p></div>
+    <div class="detail-card"><h3>macOS Support</h3><p>FileVault, recovery keys, folder structure, Terminal diagnostics, Jamf support</p></div>
+    <div class="detail-card"><h3>Windows &amp; Server Support</h3><p>Windows Server fundamentals, DNS/DHCP, patching, BitLocker, hardware &amp; network diagnostics</p> </div>
+    <div class="detail-card"><h3>Azure &amp; Cloud Identity</h3><p>Azure VMs, Virtual Networking, Storage, Azure Monitor (AZ-104 track), Intune, Entra ID</p>
+    </div>
+  </div>
 </section>
+
+
+
 
 <section class="section" id="contact">
  <div class="section-head"><h2>Professional Contact</h2><span class="section-kicker">Let’s connect</span></div>
