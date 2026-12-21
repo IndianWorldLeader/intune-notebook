@@ -3,203 +3,688 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneNote Clean Workspace</title>
+  <title>OneNote Crystal Workspace</title>
   <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --panel: #ffffff;
-      --border: #dde5f0;
-      --accent: #5b3fa3;
-      --accent-soft: #efe9fa;
-      --text: #1f2937;
+      --bg: #f1f5fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --border: #dfe7f2;
+      --border-strong: #cbd6e6;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      height: 54px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand { font-weight: 700; color: var(--accent); font-size: 16px; display: flex; gap: 10px; align-items: center; }
-    .toolbar { display: flex; gap: 8px; align-items: center; }
-    button {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-    }
-    button:hover { background: #f8fafc; }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    button.primary:hover { opacity: 0.92; }
-    .status { font-size: 12px; color: var(--muted); margin-right: 6px; }
 
-    .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 220px 220px 240px 1fr;
-      overflow: hidden;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .col {
-      background: var(--panel);
-      border-right: 1px solid var(--border);
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #e0e7ff 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, #e0f2fe 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .app {
       display: flex;
       flex-direction: column;
+      height: 100vh;
+      width: 100vw;
       overflow: hidden;
     }
-    .col-header {
-      padding: 10px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+
+    /* TOP NAVIGATION BAR */
+    header {
+      height: 58px;
+      flex-shrink: 0;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      padding: 0 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: #fafcff;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
     }
-    .list { overflow-y: auto; padding: 6px; flex: 1; }
-    .item {
-      padding: 9px 10px;
-      border-radius: 7px;
-      font-size: 13px;
-      cursor: pointer;
-      margin-bottom: 3px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 380px;
     }
-    .item:hover { background: #f1f5f9; }
-    .item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-    .editor-pane {
-      background: var(--bg);
-      padding: 18px 26px;
-      overflow-y: auto;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-dot.online { background: var(--success); }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #f8fafc;
+      border-color: #b6c5da;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.icon-btn {
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+
+    /* MAIN WORKSPACE SHELL */
+    .shell {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* COLLAPSIBLE NAVIGATION SIDEBAR */
+    .sidebar {
+      display: flex;
+      height: 100%;
+      flex-shrink: 0;
+      background: var(--surface-solid);
+      border-right: 1px solid var(--border);
+      transition: width 0.22s ease, opacity 0.2s ease;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sidebar.collapsed {
+      width: 0 !important;
+      border-right: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-col {
+      width: 215px;
+      height: 100%;
       display: flex;
       flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+      background: #fbfdff;
+      transition: width 0.18s ease;
     }
-    .paper {
-      max-width: 900px;
-      width: 100%;
-      min-height: calc(100vh - 110px);
-      margin: 0 auto;
+
+    .nav-col.pages-col {
+      width: 245px;
+      background: #ffffff;
+    }
+
+    .nav-col:last-child {
+      border-right: none;
+    }
+
+    .nav-col.minimized {
+      width: 40px;
+      min-width: 40px;
+      background: #f1f5f9;
+    }
+
+    .nav-col.minimized .col-body,
+    .nav-col.minimized .col-search,
+    .nav-col.minimized .col-title-text,
+    .nav-col.minimized .add-page-btn {
+      display: none;
+    }
+
+    .nav-col.minimized .col-header {
+      justify-content: center;
+      padding: 10px 4px;
+    }
+
+    .col-header {
+      height: 44px;
+      flex-shrink: 0;
+      padding: 0 10px 0 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+
+    .col-title-text {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .col-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .col-search {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 28px 36px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      background-image: linear-gradient(to bottom, transparent 31px, #eef2f7 32px);
-      background-size: 100% 32px;
     }
+
+    .col-search input {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .col-search input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .col-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .nav-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: #eef2f7;
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      padding: 16px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* RIGHT EDITOR AREA - STRICT CONTAINMENT */
+    .editor-area {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .format-bar {
+      height: 44px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .fmt-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fmt-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .fmt-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .fmt-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .meta-info {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* SCROLLABLE PAPER STAGE */
+    .paper-stage {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: auto;
+      padding: 24px 32px 48px;
+      min-height: 0;
+    }
+
+    .paper {
+      max-width: 960px;
+      width: 100%;
+      min-height: calc(100vh - 190px);
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      box-shadow: var(--shadow-md);
+      background-image: linear-gradient(to bottom, transparent 31px, #f1f5f9 32px);
+      background-size: 100% 32px;
+      contain: layout paint;
+      overflow: hidden;
+    }
+
     #pageTitle {
       width: 100%;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
+      color: var(--text);
       border: none;
       border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
       outline: none;
       background: transparent;
     }
+
+    #pageTitle:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    /* SANITIZED ONENOTE CONTENT LOCK */
     #editor {
-      min-height: 420px;
+      min-height: 460px;
       outline: none;
       font-size: 15px;
-      line-height: 32px;
+      line-height: 1.75;
+      color: #1e293b;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      width: 100%;
+      max-width: 100%;
     }
-    .empty { color: var(--muted); font-size: 13px; padding: 12px; }
+
+    #editor * {
+      position: static !important;
+      max-width: 100% !important;
+      float: none !important;
+      z-index: auto !important;
+    }
+
+    #editor table {
+      border-collapse: collapse;
+      width: 100% !important;
+      margin: 12px 0;
+      display: block;
+      overflow-x: auto;
+    }
+
+    #editor td, #editor th {
+      border: 1px solid var(--border-strong);
+      padding: 8px 10px;
+    }
+
+    #editor img {
+      height: auto !important;
+      border-radius: 6px;
+      margin: 8px 0;
+    }
+
+    #editor ul, #editor ol {
+      padding-left: 24px;
+      margin: 8px 0;
+    }
+
+    #editor h1, #editor h2, #editor h3 {
+      margin: 14px 0 6px;
+      color: #0f172a;
+    }
+
+    @media (max-width: 900px) {
+      .nav-col { width: 170px; }
+      .nav-col.pages-col { width: 185px; }
+      .breadcrumb { display: none; }
+      .paper-stage { padding: 14px; }
+      .paper { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">OneNote Clean Workspace</div>
-    <div class="toolbar">
-      <span class="status" id="status">Not signed in</span>
-      <button id="loginBtn" class="primary" onclick="signIn()">Sign in with Microsoft</button>
-      <button id="syncBtn" onclick="loadNotebooks()" style="display:none;">Refresh Sync</button>
-      <button id="saveBtn" class="primary" onclick="saveCurrentPage()" style="display:none;">Save to OneNote</button>
-    </div>
-  </header>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <button class="icon-btn" id="toggleSidebarBtn" onclick="toggleSidebar()" title="Minimize / Expand Navigation">☰</button>
+        <div class="logo">N</div>
+        <div class="brand-title">OneNote Crystal</div>
+        <div class="breadcrumb" id="breadcrumb">Sign in to sync your notebooks</div>
+      </div>
 
-  <div class="workspace">
-    <div class="col">
-      <div class="col-header">Notebooks</div>
-      <div class="list" id="notebooksList"><div class="empty">Sign in to load notebooks</div></div>
-    </div>
-    <div class="col">
-      <div class="col-header">Sections</div>
-      <div class="list" id="sectionsList"></div>
-    </div>
-    <div class="col">
-      <div class="col-header">
-        <span>Pages</span>
-        <button onclick="createNewPage()" style="padding:2px 7px;font-size:11px;">+ New</button>
+      <div class="header-right">
+        <div class="status-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Not signed in</span>
+        </div>
+        <button id="loginBtn" class="primary" onclick="signIn()">Sign in with Microsoft</button>
+        <button id="syncBtn" onclick="loadNotebooks()" style="display:none;">↻ Refresh</button>
+        <button id="saveBtn" class="primary" onclick="saveCurrentPage()" style="display:none;">💾 Save to OneNote</button>
       </div>
-      <div class="list" id="pagesList"></div>
-    </div>
-    <div class="editor-pane">
-      <div class="paper">
-        <input id="pageTitle" placeholder="Select a page..." />
-        <div id="editor" contenteditable="true"></div>
-      </div>
+    </header>
+
+    <div class="shell">
+      <!-- COLLAPSIBLE 3-COLUMN NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-col" id="colNotebooks">
+          <div class="col-header">
+            <span class="col-title-text">Notebooks</span>
+            <div class="col-actions">
+              <button class="mini-btn" onclick="toggleCol('colNotebooks')" title="Minimize column">⟨</button>
+            </div>
+          </div>
+          <div class="col-body" id="notebooksList">
+            <div class="empty-msg">Sign in to load your OneNote notebooks.</div>
+          </div>
+        </div>
+
+        <div class="nav-col" id="colSections">
+          <div class="col-header">
+            <span class="col-title-text">Sections</span>
+            <div class="col-actions">
+              <button class="mini-btn" onclick="toggleCol('colSections')" title="Minimize column">⟨</button>
+            </div>
+          </div>
+          <div class="col-body" id="sectionsList">
+            <div class="empty-msg">Select a notebook first.</div>
+          </div>
+        </div>
+
+        <div class="nav-col pages-col" id="colPages">
+          <div class="col-header">
+            <span class="col-title-text">Pages</span>
+            <div class="col-actions">
+              <button class="mini-btn add-page-btn" onclick="createNewPage()" title="New page">+ New</button>
+              <button class="mini-btn" onclick="toggleCol('colPages')" title="Minimize column">⟨</button>
+            </div>
+          </div>
+          <div class="col-search">
+            <input type="text" id="pageSearch" placeholder="Filter pages..." oninput="filterPages()" />
+          </div>
+          <div class="col-body" id="pagesList">
+            <div class="empty-msg">Select a section to view pages.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ISOLATED RIGHT EDITOR WORKSPACE -->
+      <main class="editor-area">
+        <div class="format-bar">
+          <div class="fmt-group">
+            <button class="fmt-btn" onclick="fmt('bold')" title="Bold"><b>B</b></button>
+            <button class="fmt-btn" onclick="fmt('italic')" title="Italic"><i>I</i></button>
+            <button class="fmt-btn" onclick="fmt('underline')" title="Underline"><u>U</u></button>
+            <span class="fmt-divider"></span>
+            <button class="fmt-btn" onclick="fmt('formatBlock', 'H2')" title="Heading">H2</button>
+            <button class="fmt-btn" onclick="fmt('formatBlock', 'P')" title="Normal text">P</button>
+            <span class="fmt-divider"></span>
+            <button class="fmt-btn" onclick="fmt('insertUnorderedList')" title="Bullet List">• List</button>
+            <button class="fmt-btn" onclick="fmt('insertOrderedList')" title="Numbered List">1. List</button>
+            <span class="fmt-divider"></span>
+            <button class="fmt-btn" onclick="fmt('removeFormat')" title="Clear formatting">Clear</button>
+          </div>
+          <div class="meta-info" id="wordCount">0 words</div>
+        </div>
+
+        <div class="paper-stage">
+          <div class="paper">
+            <input id="pageTitle" placeholder="Select or create a page to start..." />
+            <div id="editor" contenteditable="true" oninput="updateWordCount()"></div>
+          </div>
+        </div>
+      </main>
     </div>
   </div>
 
   <script>
-    // Replace with your Application (client) ID from Azure Portal App Registration
     const CLIENT_ID = "a058bb1a-37f8-4afd-9af6-7fb450d64097";
     const REDIRECT_URI = window.location.origin + window.location.pathname;
 
-    const msalConfig = {
+    const msalInstance = new msal.PublicClientApplication({
       auth: {
         clientId: CLIENT_ID,
         authority: "https://login.microsoftonline.com/common",
         redirectUri: REDIRECT_URI
       },
       cache: { cacheLocation: "localStorage" }
-    };
+    });
 
-    const msalInstance = new msal.PublicClientApplication(msalConfig);
     const loginScopes = { scopes: ["User.Read", "Notes.ReadWrite"] };
 
     let accessToken = null;
+    let activeNotebookName = "";
+    let activeSectionName = "";
     let activeSectionId = null;
     let activePageId = null;
+    let currentPages = [];
 
-    const setStatus = (msg) => document.getElementById("status").textContent = msg;
+    function setStatus(text, online = false) {
+      document.getElementById("statusText").textContent = text;
+      const dot = document.getElementById("statusDot");
+      dot.classList.toggle("online", online);
+    }
+
+    function updateBreadcrumb(pageTitle = "") {
+      const parts = [activeNotebookName, activeSectionName, pageTitle].filter(Boolean);
+      document.getElementById("breadcrumb").textContent = parts.length ? parts.join(" / ") : "Workspace ready";
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    }
+
+    function toggleCol(colId) {
+      const col = document.getElementById(colId);
+      col.classList.toggle("minimized");
+      const btn = col.querySelector(".col-actions .mini-btn:last-child");
+      btn.textContent = col.classList.contains("minimized") ? "⟩" : "⟨";
+    }
+
+    function fmt(command, value = null) {
+      document.execCommand(command, false, value);
+      document.getElementById("editor").focus();
+    }
+
+    function updateWordCount() {
+      const txt = (document.getElementById("editor").innerText || "").trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById("wordCount").textContent = `${count} word${count === 1 ? "" : "s"}`;
+    }
+
+    // Strips OneNote's absolute positioning & overflow rules so content stays inside the paper box
+    function sanitizeOneNoteHtml(rawHtml) {
+      const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+      doc.querySelectorAll("style, script, meta, link").forEach(el => el.remove());
+      doc.querySelectorAll("*").forEach(el => {
+        if (el.style) {
+          el.style.position = "";
+          el.style.left = "";
+          el.style.top = "";
+          el.style.right = "";
+          el.style.bottom = "";
+          el.style.zIndex = "";
+          el.style.width = "";
+          el.style.minWidth = "";
+          el.style.maxWidth = "100%";
+        }
+      });
+      return doc.body.innerHTML;
+    }
 
     async function signIn() {
       try {
+        setStatus("Signing in...");
         const res = await msalInstance.loginPopup(loginScopes);
         msalInstance.setActiveAccount(res.account);
         await acquireToken();
         document.getElementById("loginBtn").style.display = "none";
-        document.getElementById("syncBtn").style.display = "inline-block";
-        document.getElementById("saveBtn").style.display = "inline-block";
-        setStatus("Signed in as " + res.account.username);
+        document.getElementById("syncBtn").style.display = "inline-flex";
+        document.getElementById("saveBtn").style.display = "inline-flex";
+        setStatus(res.account.username, true);
         loadNotebooks();
       } catch (err) {
-        setStatus("Sign-in error: " + err.message);
+        setStatus("Sign-in failed");
+        alert("Sign-in error: " + err.message);
       }
     }
 
@@ -221,39 +706,49 @@
     }
 
     async function loadNotebooks() {
-      setStatus("Syncing notebooks...");
-      const res = await graphFetch("https://graph.microsoft.com/v1.0/me/onenote/notebooks?$select=id,displayName");
-      const data = await res.json();
-      const container = document.getElementById("notebooksList");
-      container.innerHTML = "";
-      data.value.forEach(nb => {
-        const el = document.createElement("div");
-        el.className = "item";
-        el.textContent = nb.displayName;
-        el.onclick = () => {
-          document.querySelectorAll("#notebooksList .item").forEach(i => i.classList.remove("active"));
-          el.classList.add("active");
-          loadSections(nb.id);
-        };
-        container.appendChild(el);
-      });
-      setStatus(`Synced ${data.value.length} notebook(s)`);
+      try {
+        setStatus("Syncing...", true);
+        const res = await graphFetch("https://graph.microsoft.com/v1.0/me/onenote/notebooks?$select=id,displayName");
+        const data = await res.json();
+        const container = document.getElementById("notebooksList");
+        container.innerHTML = "";
+        data.value.forEach(nb => {
+          const el = document.createElement("div");
+          el.className = "nav-item";
+          el.textContent = "📘 " + nb.displayName;
+          el.onclick = () => {
+            document.querySelectorAll("#notebooksList .nav-item").forEach(i => i.classList.remove("active"));
+            el.classList.add("active");
+            activeNotebookName = nb.displayName;
+            activeSectionName = "";
+            updateBreadcrumb();
+            loadSections(nb.id);
+          };
+          container.appendChild(el);
+        });
+        setStatus(`Synced (${data.value.length})`, true);
+      } catch (err) {
+        setStatus("Sync error");
+        alert(err.message);
+      }
     }
 
     async function loadSections(notebookId) {
-      document.getElementById("pagesList").innerHTML = "";
+      document.getElementById("pagesList").innerHTML = `<div class="empty-msg">Select a section.</div>`;
       const res = await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/notebooks/${notebookId}/sections?$select=id,displayName`);
       const data = await res.json();
       const container = document.getElementById("sectionsList");
       container.innerHTML = "";
       data.value.forEach(sec => {
         const el = document.createElement("div");
-        el.className = "item";
-        el.textContent = sec.displayName;
+        el.className = "nav-item";
+        el.textContent = "📂 " + sec.displayName;
         el.onclick = () => {
-          document.querySelectorAll("#sectionsList .item").forEach(i => i.classList.remove("active"));
+          document.querySelectorAll("#sectionsList .nav-item").forEach(i => i.classList.remove("active"));
           el.classList.add("active");
           activeSectionId = sec.id;
+          activeSectionName = sec.displayName;
+          updateBreadcrumb();
           loadPages(sec.id);
         };
         container.appendChild(el);
@@ -263,14 +758,23 @@
     async function loadPages(sectionId) {
       const res = await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/sections/${sectionId}/pages?$select=id,title`);
       const data = await res.json();
+      currentPages = data.value || [];
+      renderPages(currentPages);
+    }
+
+    function renderPages(list) {
       const container = document.getElementById("pagesList");
       container.innerHTML = "";
-      data.value.forEach(pg => {
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-msg">No pages found.</div>`;
+        return;
+      }
+      list.forEach(pg => {
         const el = document.createElement("div");
-        el.className = "item";
-        el.textContent = pg.title || "Untitled Page";
+        el.className = "nav-item" + (pg.id === activePageId ? " active" : "");
+        el.textContent = "📄 " + (pg.title || "Untitled Page");
         el.onclick = () => {
-          document.querySelectorAll("#pagesList .item").forEach(i => i.classList.remove("active"));
+          document.querySelectorAll("#pagesList .nav-item").forEach(i => i.classList.remove("active"));
           el.classList.add("active");
           loadPageContent(pg.id, pg.title);
         };
@@ -278,44 +782,65 @@
       });
     }
 
+    function filterPages() {
+      const q = document.getElementById("pageSearch").value.toLowerCase();
+      renderPages(currentPages.filter(p => (p.title || "Untitled Page").toLowerCase().includes(q)));
+    }
+
     async function loadPageContent(pageId, title) {
-      activePageId = pageId;
-      document.getElementById("pageTitle").value = title || "Untitled Page";
-      setStatus("Loading page...");
-      const res = await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/pages/${pageId}/content`);
-      const html = await res.text();
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      document.getElementById("editor").innerHTML = doc.body.innerHTML;
-      setStatus("Loaded");
+      try {
+        activePageId = pageId;
+        const cleanTitle = title || "Untitled Page";
+        document.getElementById("pageTitle").value = cleanTitle;
+        updateBreadcrumb(cleanTitle);
+        setStatus("Loading page...", true);
+        const res = await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/pages/${pageId}/content`);
+        const rawHtml = await res.text();
+        document.getElementById("editor").innerHTML = sanitizeOneNoteHtml(rawHtml);
+        updateWordCount();
+        setStatus("Synced & ready", true);
+      } catch (err) {
+        setStatus("Load error");
+        alert(err.message);
+      }
     }
 
     async function saveCurrentPage() {
       if (!activePageId) return alert("Select a page first.");
-      setStatus("Saving to OneNote...");
-      const content = document.getElementById("editor").innerHTML;
-      const commands = [
-        { target: "body", action: "replace", content: content }
-      ];
-      await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/pages/${activePageId}/content`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(commands)
-      });
-      setStatus("Saved & synced to OneNote");
+      try {
+        setStatus("Saving...", true);
+        const content = document.getElementById("editor").innerHTML;
+        const commands = [{ target: "body", action: "replace", content }];
+        await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/pages/${activePageId}/content`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(commands)
+        });
+        setStatus("Saved to OneNote", true);
+      } catch (err) {
+        setStatus("Save failed");
+        alert(err.message);
+      }
     }
 
     async function createNewPage() {
       if (!activeSectionId) return alert("Select a section first.");
       const title = prompt("New page title:");
       if (!title) return;
-      const html = `<!DOCTYPE html><html><head><title>${title}</title></head><body><p>Start writing here...</p></body></html>`;
-      await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/sections/${activeSectionId}/pages`, {
-        method: "POST",
-        headers: { "Content-Type": "application/xhtml+xml" },
-        body: html
-      });
-      setStatus("Created page in OneNote");
-      loadPages(activeSectionId);
+      try {
+        setStatus("Creating page...", true);
+        const html = `<!DOCTYPE html><html><head><title>${title}</title></head><body><p>Start writing here...</p></body></html>`;
+        await graphFetch(`https://graph.microsoft.com/v1.0/me/onenote/sections/${activeSectionId}/pages`, {
+          method: "POST",
+          headers: { "Content-Type": "application/xhtml+xml" },
+          body: html
+        });
+        await loadPages(activeSectionId);
+        setStatus("Page created", true);
+      } catch (err) {
+        setStatus("Create failed");
+        alert(err.message);
+      }
     }
   </script>
 </body>
