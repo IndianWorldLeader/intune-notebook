@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise IT Master Hub — Intune, Autopilot, Mac, Windows, ITAM, ITIL & Entra ID</title>
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --solid: #ffffff;
+      --border: #dfe7f2;
+      --border-strong: #cbd6e6;
+      --primary: #0f6cbd;
+      --primary-hover: #0c4d8a;
+      --primary-soft: #eef5fc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #f0fdfa;
+      --red: #b91c1c;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #e0e7ff 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, #e0f2fe 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* TOP BAR */
+    header {
+      height: 58px;
+      flex-shrink: 0;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f6cbd, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(15, 108, 189, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--solid);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { background: #f8fafc; border-color: #b6c5da; }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+
+    /* MAIN SHELL */
+    .shell {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .sidebar {
+      display: flex;
+      height: 100%;
+      flex-shrink: 0;
+      background: var(--solid);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0 !important;
+      border-right: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-col {
+      width: 225px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: #fbfdff;
+      overflow: hidden;
+      transition: width 0.18s ease;
+    }
+
+    .nav-col.col-2 { width: 235px; }
+    .nav-col.col-3 { width: 265px; background: #fff; }
+    .nav-col:last-child { border-right: none; }
+
+    .nav-col.minimized {
+      width: 40px;
+      min-width: 40px;
+      background: #f1f5f9;
+    }
+
+    .nav-col.minimized .col-body,
+    .nav-col.minimized .col-search,
+    .nav-col.minimized .col-title-text { display: none; }
+
+    .nav-col.minimized .col-header { justify-content: center; padding: 0 4px; }
+
+    .col-header {
+      height: 44px;
+      flex-shrink: 0;
+      padding: 0 10px 0 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+
+    .col-title-text {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .mini-btn:hover { background: #e2e8f0; color: var(--text); }
+
+    .col-search {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .col-search input {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      outline: none;
+      background: #f8fafc;
+    }
+    .col-search input:focus { border-color: var(--primary); background: #fff; }
+
+    .col-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    /* MODULE ACCORDION IN PANEL 1 */
+    .mod-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .mod-header {
+      padding: 9px 10px;
+      font-size: 12.8px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: #f8fafc;
+      color: var(--text);
+      transition: background 0.14s ease;
+    }
+
+    .mod-header:hover { background: var(--primary-soft); color: var(--primary); }
+    .mod-card.active > .mod-header { background: var(--primary-soft); color: var(--primary); border-bottom: 1px solid var(--border); }
+
+    .mod-badge {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mod-sub-preview {
+      padding: 6px 10px 8px;
+      font-size: 11.2px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .mod-card.minimized .mod-sub-preview { display: none; }
+
+    /* ITEMS IN PANEL 2 & 3 */
+    .nav-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 3px;
+      line-height: 1.35;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover { background: #eef2f7; color: var(--text); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      margin-top: 3px;
+    }
+
+    /* RIGHT READING PANE */
+    .reader-area {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      overflow-y: auto;
+      padding: 22px 28px 48px;
+    }
+
+    .paper {
+      max-width: 980px;
+      width: 100%;
+      min-height: calc(100vh - 110px);
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 38px;
+      box-shadow: var(--shadow-md);
+      background-image: linear-gradient(to bottom, transparent 31px, #f1f5f9 32px);
+      background-size: 100% 32px;
+      contain: layout paint;
+    }
+
+    .paper-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .paper h1 {
+      font-size: 24px;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .paper h3 {
+      font-size: 15.5px;
+      margin: 16px 0 6px;
+      color: #1e293b;
+    }
+
+    .paper p, .paper li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .paper ul, .nl { padding-left: 22px; margin-bottom: 10px; }
+
+    .paper code {
+      background: #f1f5f9;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+
+    /* CODE 1 RICH STUDY COMPONENTS */
+    .story {
+      margin: 8px 0 11px; padding: 10px 14px; border-radius: 8px;
+      background: linear-gradient(135deg, #fff9db 0%, #fffdf0 100%);
+      border: 1.5px solid #f0d878; border-left: 5px solid #d97706; color: #5c3a06;
+      font-size: 14px; line-height: 1.55;
+    }
+    .story b.lbl { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #92400e; letter-spacing: .5px; margin-bottom: 2px; }
+    .path {
+      display: inline-block; margin: 5px 0 9px; padding: 5px 10px; border-radius: 6px;
+      background: #ffedd5; border: 1px solid #fdba74; color: #7c2d12;
+      font-family: Consolas, monospace; font-size: 12px; font-weight: 600;
+    }
+    .say {
+      margin: 9px 0; padding: 9px 13px; border-radius: 8px;
+      background: #eefbf3; border: 1.5px solid #86efac; border-left: 5px solid #059669; color: #064e3b;
+      font-size: 14px; line-height: 1.55;
+    }
+    .say .sl { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #047857; letter-spacing: .4px; margin-bottom: 2px; }
+    .box {
+      margin: 9px 0; padding: 9px 13px; border-radius: 8px;
+      background: rgba(219, 234, 254, .5); border-left: 4.5px solid var(--primary);
+    }
+    .box .bt { font-weight: 700; color: #0c3c72; font-size: 14px; margin-bottom: 4px; text-decoration: underline; text-decoration-color: #93c5fd; }
+    .warn {
+      margin: 9px 0; padding: 8px 12px; border-radius: 7px;
+      background: #fef2f2; border: 1.5px solid #fca5a5; border-left: 5px solid var(--red); color: #7f1d1d; font-size: 13.8px;
+    }
+    .tip {
+      margin: 9px 0; padding: 8px 12px; border-radius: 7px;
+      background: #f0f9ff; border: 1.5px solid #7dd3fc; border-left: 5px solid #0284c7; color: #0c4a6e; font-size: 13.8px;
+    }
+    .cmd {
+      margin: 9px 0; padding: 10px 12px; border-radius: 7px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+      font-family: Consolas, monospace; font-size: 12px; line-height: 1.5;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .nt { width: 100%; border-collapse: collapse; margin: 9px 0; font-size: 13px; background: #fff; }
+    .nt th { background: #d6e9fb; color: #0b2c59; border: 1px solid #8dbce8; padding: 6px 8px; text-align: left; font-weight: 700; }
+    .nt td { border: 1px solid #c5d6e8; padding: 6px 8px; vertical-align: top; color: #1e293b; line-height: 1.45; }
+    .nt tr:nth-child(even) td { background: #f7fbff; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 9px 0; }
+    .fs { background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .fa { color: #dc2626; font-weight: 800; font-size: 14px; }
+    .evwin { margin: 9px 0; border: 1.5px solid #64748b; border-radius: 6px; overflow: hidden; background: #fff; }
+    .evbar { background: #e2e8f0; border-bottom: 1px solid #cbd5e1; padding: 5px 9px; font-size: 11px; font-family: Consolas, monospace; font-weight: 700; color: #1e293b; }
+    .evt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .evt th { background: #f1f5f9; border-bottom: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+    .evt td { border-bottom: 1px solid #e2e8f0; padding: 6px 7px; vertical-align: top; line-height: 1.45; }
+    .lvl-I { color: #1d4ed8; font-weight: 800; text-align: center; }
+    .lvl-E { color: #b91c1c; font-weight: 800; text-align: center; }
+    .lvl-W { color: #b45309; font-weight: 800; text-align: center; }
+    .qac { margin: 9px 0; padding: 11px 14px; border-radius: 8px; background: #fff; border: 1.5px solid #cbd5e1; border-left: 5px solid var(--primary); }
+    .qh { color: #0b2c59; margin-bottom: 4px; font-weight: 700; font-size: 14px; }
+    .qa { color: #1e3a5f; margin-bottom: 5px; font-size: 13.8px; line-height: 1.55; }
+    .qk { font-size: 11.5px; color: #991b1b; background: #fef2f2; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .bdg { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; color: #fff; margin-right: 5px; }
+    .b-L1 { background: #0f766e; } .b-L2 { background: #0f6cbd; } .b-L3 { background: #9a3412; }
+    .pic-card { margin: 11px 0; padding: 10px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 7px; }
+    .pic-title { font-size: 12px; font-weight: 700; color: #0f4c81; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .pic-title a { color: #0078d4; text-decoration: none; font-size: 11px; }
+    .pic-card img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 4px; cursor: zoom-in; }
+    .pic-cap { margin-top: 6px; font-size: 12px; color: #334155; background: #f8fafc; padding: 5px 8px; border-radius: 4px; }
+
+    .ref-box {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+    }
+    .ref-box-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 8px 4px 0;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ref-link:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500; background: rgba(15, 23, 42, 0.85);
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; background: #fff; border-radius: 8px; padding: 8px; }
+
+    @media (max-width: 900px) {
+      .nav-col { width: 160px; }
+      .nav-col.col-2 { width: 165px; }
+      .nav-col.col-3 { width: 185px; }
+      .breadcrumb { display: none; }
+      .reader-area { padding: 12px; }
+      .paper { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <button onclick="toggleSidebar()" title="Minimize / Expand All Panels">☰</button>
+        <div class="logo">IT</div>
+        <div class="brand-title">Enterprise IT Master Hub</div>
+        <div class="breadcrumb" id="breadcrumb">1. Microsoft Intune</div>
+      </div>
+      <div class="header-right">
+        <button onclick="collapseAllModules()">Minimize All Modules</button>
+        <button class="primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-col" id="col1">
+          <div class="col-header">
+            <span class="col-title-text">1. Modules</span>
+            <button class="mini-btn" onclick="toggleCol('col1')">⟨</button>
+          </div>
+          <div class="col-body" id="modulesList"></div>
+        </div>
+
+        <div class="nav-col col-2" id="col2">
+          <div class="col-header">
+            <span class="col-title-text">2. Subtopics</span>
+            <button class="mini-btn" onclick="toggleCol('col2')">⟨</button>
+          </div>
+          <div class="col-body" id="subtopicsList"></div>
+        </div>
+
+        <div class="nav-col col-3" id="col3">
+          <div class="col-header">
+            <span class="col-title-text">3. Topics & Q&As</span>
+            <button class="mini-btn" onclick="toggleCol('col3')">⟨</button>
+          </div>
+          <div class="col-search">
+            <input type="text" id="searchBox" placeholder="Search topic in chapter..." oninput="filterTopics()" />
+          </div>
+          <div class="col-body" id="topicsList"></div>
+        </div>
+      </aside>
+
+      <main class="reader-area">
+        <article class="paper" id="readerPaper"></article>
+      </main>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="Diagram zoom" />
+  </div>
+
+  <script>
+    const IMG = {
+      arch: 'https://learn.microsoft.com/en-us/mem/intune/fundamentals/media/high-level-architecture/intunearchitecture_wh.png',
+      comg: 'https://learn.microsoft.com/en-us/intune/configmgr/comanage/media/co-management-overview.svg',
+      dash: 'https://learn.microsoft.com/en-us/intune/fundamentals/media/tutorial-admin-center-walkthrough/tutorial-walkthrough-mem-02.png',
+      awos: 'https://support.microsoft.com/en-us/accounts-billing/media/join-device-access-work-school-connect.png',
+      aplife: 'https://learn.microsoft.com/en-us/autopilot/images/image2.png',
+      apflow: 'https://cdn.sanity.io/images/0mv3wgxn/production/0f1b9cb11515e99f1ac565b83c5e62298475d225-919x807.png?w=919&auto=format',
+      esp: 'https://patchmypc.com/app/uploads/2025/05/fd53ca9b-8969-4058-aa2a-1e80222ada1d.png',
+      ev: 'https://www.anoopcnair.com/wp-content/uploads/2017/01/Windows10_MDM_Troubleshooting-2.jpg',
+      ca: 'https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/media/scenarios/ca-diagram-1.png',
+      win32: 'https://learn.microsoft.com/en-us/intune/app-management/deployment/media/apps-win32-app-management/add-win32-app.svg',
+      mam: 'https://learn.microsoft.com/en-us/intune/app-management/protection/media/overview/app-protection-policies-with-mdm.png',
+      apatch: 'https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/media/windows-autopatch-groups-high-level-architecture-diagram.png',
+      laps: 'https://learn.microsoft.com/en-us/windows-server/identity/laps/media/laps-concepts-overview/laps-concepts-overview-architecture-diagram.png',
+      bl: 'https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/media/encrypt-bitlocker-windows/select-windows-encpryption-profile.png'
+    };
+
+    const st = (t) => `<div class="story"><b class="lbl">Teacher Note / Analogy</b><br>${t}</div>`;
+    const say = (t) => `<div class="say"><div class="sl">How to Say This in an Interview</div>${t}</div>`;
+    const pt = (t) => `<div class="path"><b>Portal Path:</b> ${t}</div>`;
+    const bx = (t, a) => `<div class="box"><div class="bt">${t}</div><ul>${a.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    const ul = (a) => `<ul class="nl">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    const wn = (t) => `<div class="warn"><b>Common Mistake:</b> ${t}</div>`;
+    const tp = (t) => `<div class="tip"><b>Learner Tip:</b> ${t}</div>`;
+    const cm = (t) => `<pre class="cmd">${t}</pre>`;
+    const tb = (h, r) => `<table class="nt"><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(z => `<tr>${z.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const fl = (a) => `<div class="flow">${a.map((x, i) => `<span class="fs">${x}</span>${i < a.length - 1 ? '<span class="fa">➜</span>' : ''}`).join('')}</div>`;
+    const ev = (r) => `<div class="evwin"><div class="evbar">Event Viewer › Applications and Services Logs › Microsoft › Windows › DeviceManagement-Enterprise-Diagnostics-Provider</div><table class="evt"><thead><tr><th>Lvl</th><th>ID</th><th>What It Means & Next Action</th></tr></thead><tbody>${r.map(x => `<tr><td class="lvl-${x[0]}">${x[0] === 'E' ? '✖' : x[0] === 'W' ? '⚠' : 'ℹ'}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>`;
+    const qa = (l, q, a, k) => `<div class="qac"><div class="qh"><span class="bdg b-${l}">${l}</span>Q: ${q}</div><div class="qa"><b>Spoken Answer:</b> ${a}</div>${k ? `<div class="qk"><b>Key terms:</b> ${k}</div>` : ''}</div>`;
+    const im = (key, title, cap, src) => `<div class="pic-card"><div class="pic-title"><span>${title}</span>${src ? `<a href="${src}" target="_blank" rel="noopener">Official Source ↗</a>` : ''}</div><img src="${IMG[key]}" alt="${title}" loading="lazy" onclick="openLB(this.src)" onerror="this.style.display='none'"><div class="pic-cap">${cap}</div></div>`;
+
+    const MS_INTUNE_REF = [{ label: "Microsoft Intune Docs", url: "https://learn.microsoft.com/en-us/intune/" }];
+    const MS_AP_REF = [{ label: "Windows Autopilot Docs", url: "https://learn.microsoft.com/en-us/autopilot/" }];
+    const MS_BL_REF = [{ label: "Intune BitLocker Guide", url: "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows" }];
+    const MS_CA_REF = [{ label: "Conditional Access + Intune", url: "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/overview" }];
+    const MS_APP_REF = [{ label: "Win32 App Management", url: "https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32" }];
+
+    const DATA = [
+      {
+        id: "intune",
+        title: "1. Microsoft Intune",
+        icon: "☁️",
+        summary: "Complete 14-Module Intune Book + Full Windows Autopilot Copy (Enrollment, Event IDs, BitLocker, CA, Apps, LAPS, Q&As)",
+        subtopics: [
+          {
+            id: "int-m1",
+            title: "Mod 1 • Foundations & Lifecycle",
+            items: [
+              {
+                title: "Welcome! 4-Week Study Roadmap",
+                tag: "Start Here",
+                refs: MS_INTUNE_REF,
+                content: st('Learn Intune like running a school: <b>(1) Check who is allowed in</b> (Entra ID), <b>(2) Admit students</b> (Enrollment), <b>(3) Set rules</b> (Profiles & Apps), <b>(4) Check homework</b> (Compliance), and <b>(5) Lock the doors</b> (BitLocker & Conditional Access).') +
+                  bx('4-Week Beginner Order', [
+                    '<b>Week 1:</b> MDM vs MAM, Licensing, Entra ID device states, Groups, Filters & RBAC.',
+                    '<b>Week 2:</b> Windows BYOD & Corporate Enrollment + Event Viewer IDs (4, 6, 7, 8, 10, 16, 56, 72, 75).',
+                    '<b>Week 3:</b> Config Profiles, Compliance + CA, Win32 apps, MAM & Windows Updates.',
+                    '<b>Week 4:</b> Security, LAPS, EPM, BitLocker, Graph API, Autopilot & 42 Interview Q&As.'
+                  ])
+              },
+              {
+                title: "What is Intune? (MDM vs MAM)",
+                tag: "Core",
+                refs: [{ label: "High-Level Architecture", url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/high-level-architecture" }],
+                content: im('arch', 'Official Microsoft Intune Architecture', 'Cloud services + Intune Service + Microsoft Entra ID.', 'https://learn.microsoft.com/en-us/mem/intune/fundamentals/high-level-architecture') +
+                  tb(['Mode', 'Simple Meaning', 'Used On'], [
+                    ['<b>MDM</b>', 'Company controls the whole device (wipe, BitLocker, Wi-Fi, patches).', 'Corporate devices'],
+                    ['<b>MAM</b>', 'Company controls ONLY work apps (Outlook/Teams data), not personal photos.', 'Personal BYOD phones']
+                  ])
+              },
+              {
+                title: "Intune vs SCCM vs Co-Management",
+                tag: "Architecture",
+                refs: [{ label: "Co-Management Overview", url: "https://learn.microsoft.com/en-us/intune/configmgr/comanage/overview" }],
+                content: im('comg', 'Co-Management Bridge (SCCM + Intune)', 'Shift workloads gradually from bottom (SCCM) to top (Intune) with minimal downtime.', 'https://learn.microsoft.com/en-us/intune/configmgr/comanage/overview') +
+                  tb(['Area', 'SCCM / MECM', 'Microsoft Intune'], [
+                    ['Servers Needed', 'Site server, SQL, DPs', 'None (SaaS cloud)'],
+                    ['New PC Setup', 'PXE / Task Sequence imaging', 'Windows Autopilot (OOBE)'],
+                    ['Remote Users', 'Needs CMG add-on', 'Direct internet HTTPS 443']
+                  ])
+              },
+              {
+                title: "End-to-End Device Management Lifecycle",
+                tag: "Lifecycle",
+                refs: MS_INTUNE_REF,
+                content: fl(['1. Identity (Entra)', '2. Enrollment', '3. Config & Apps', '4. Compliance & CA', '5. Monitor & Patch', '6. Retire / Wipe']) +
+                  ul([
+                    '<b>Deploy / Enroll:</b> Autopilot, OOBE, GPO, .ppkg, ABM/ADE, Android Enterprise.',
+                    '<b>Configure:</b> Settings Catalog, Wi-Fi/VPN certs, Security Baselines, BitLocker, LAPS.',
+                    '<b>Protect:</b> Compliance policies + Conditional Access + Defender risk score.',
+                    '<b>Maintain:</b> Update Rings, Autopatch, Win32/EAM apps, Remediations, Endpoint Analytics.',
+                    '<b>Retire:</b> Selective Wipe / Retire (BYOD) or full Wipe / Autopilot Reset (Corporate).'
+                  ])
+              },
+              {
+                title: "Licensing & Admin Center Tour",
+                tag: "Portal",
+                refs: [{ label: "Admin Center Walkthrough", url: "https://learn.microsoft.com/en-us/intune/fundamentals/tutorial-admin-center-walkthrough" }],
+                content: im('dash', 'Intune Admin Center Dashboard', 'Home, Devices, Apps, Endpoint security, Reports & Tenant admin.', 'https://learn.microsoft.com/en-us/intune/fundamentals/tutorial-admin-center-walkthrough') +
+                  tb(['Plan / Bundle', 'Typical Features'], [
+                    ['<b>Intune Plan 1</b>', 'Core MDM, MAM, Apps, Compliance, BitLocker, LAPS'],
+                    ['<b>M365 Business Premium / E3</b>', 'Intune Plan 1 + <b>Entra ID P1</b> (Auto-Enrollment)'],
+                    ['<b>M365 E5</b>', 'Above + Defender for Endpoint P2 & Entra ID P2'],
+                    ['<b>Intune Suite Add-Ons</b>', 'EPM, Remote Help, Enterprise App Mgmt (EAM), Cloud PKI']
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-m2",
+            title: "Mod 2 • Identity, Groups & RBAC",
+            items: [
+              {
+                title: "Tenant Setup & MDM Authority URLs",
+                tag: "Setup",
+                refs: MS_INTUNE_REF,
+                content: pt('Tenant administration › Tenant status › MDM authority') +
+                  ul([
+                    'Confirm <code>MDM authority = Microsoft Intune</code>.',
+                    'Go to <code>Entra admin center › Mobility (MDM and MAM) › Microsoft Intune</code> and verify Terms of Use, Discovery & Compliance URLs are not blank.'
+                  ]) +
+                  cm('Terms of Use URL:\nhttps://portal.manage.microsoft.com/TermsofUse.aspx')
+              },
+              {
+                title: "Static vs Dynamic Groups & Filters",
+                tag: "Targeting",
+                refs: MS_INTUNE_REF,
+                content: cm('// All Autopilot devices\n(device.devicePhysicalIDs -any (_ -contains "[ZTDId]"))\n\n// Corporate Windows laptops\n(device.deviceOSType -eq "Windows") -and (device.deviceOwnership -eq "Company")\n\n// Group Tag "BLR-IT"\n(device.devicePhysicalIds -any (_ -eq "[OrderID]:BLR-IT"))') +
+                  tp('Use <b>Assignment Filters</b> (real-time at check-in) instead of building dozens of slow nested dynamic groups.')
+              },
+              {
+                title: "RBAC Roles, Scope Tags & Branding",
+                tag: "Security",
+                refs: MS_INTUNE_REF,
+                content: ul([
+                  '<b>Help Desk Operator:</b> Sync, Lock, Restart (cannot delete policies).',
+                  '<b>Policy & Profile / Endpoint Security / Application Manager:</b> Scoped admin roles.',
+                  '<b>Custom Role:</b> Needed for extra tasks like <b>Rotate Local Admin Password (LAPS)</b>.',
+                  '<b>Scope Tags:</b> Isolate regional IT teams (e.g., <code>IND-Site</code> vs <code>US-Site</code>).'
+                ])
+              }
+            ]
+          },
+          {
+            id: "int-m3",
+            title: "Mod 3 • Windows Enrollment",
+            items: [
+              {
+                title: "5 Auto-Enrollment Prereqs & WIP Trap",
+                tag: "Prereqs",
+                refs: [{ label: "Windows Enrollment Guide", url: "https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-enroll" }],
+                content: pt('Devices › Enrollment › Windows › Automatic Enrollment') +
+                  bx('All 5 Mandatory Checks', [
+                    '1. Intune License assigned',
+                    '2. Entra ID P1 or P2 License assigned',
+                    '3. MDM User Scope = All or Some',
+                    '4. Enrollment Restrictions allow Windows MDM + ownership',
+                    '5. Windows 10/11 Pro/Ent/Edu + HTTPS 443 open'
+                  ]) +
+                  tb(['Device Type', 'User in MDM + WIP', 'Winner'], [
+                    ['<b>Corporate</b>', 'MDM + WIP', 'MDM wins → enrolls cleanly'],
+                    ['<b>Personal BYOD</b>', 'MDM + WIP', '<b>WIP wins → blocks Intune!</b>']
+                  ])
+              },
+              {
+                title: "BYOD Methods (Settings, Company Portal, M365)",
+                tag: "BYOD",
+                refs: [{ label: "Join Work Device", url: "https://support.microsoft.com/en-us/accounts-billing/work-school/join-your-work-device-to-your-work-or-school-network" }],
+                content: im('awos', 'Windows Settings: Access work or school', 'Win+I › Accounts › Access work or school › + Connect', 'https://support.microsoft.com/en-us/accounts-billing/work-school/join-your-work-device-to-your-work-or-school-network') +
+                  tb(['Option', 'Result'], [
+                    ['1. Type work email directly', 'Entra Registered (Personal)'],
+                    ['2. Join this device to Entra ID', 'Entra Joined (Corporate)'],
+                    ['3. Enroll only in device management', 'MDM-only'],
+                    ['Company Portal / M365 app prompt', 'Guided BYOD enrollment']
+                  ]) +
+                  cm('Manual trigger if Entra-joined:\nC:\\Windows\\System32\\deviceenroller.exe /c /AutoEnrollMDM')
+              },
+              {
+                title: "GPO Auto-Enroll, DEM & .ppkg Packages",
+                tag: "Bulk",
+                refs: [{ label: "Provisioning Packages (.ppkg)", url: "https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-packages" }],
+                content: ul([
+                  '<b>GPO Auto-Enroll (Hybrid AD):</b> <code>Computer Config › Admin Templates › Windows Components › MDM › Enable automatic MDM enrollment using default Azure AD credentials</code>.',
+                  '<b>DEM Account:</b> Bulk Company Portal enrollment (not for Autopilot or user CA).',
+                  '<b>.ppkg (Windows Configuration Designer):</b> USB bulk token package for factory Windows PCs.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "int-m4",
+            title: "Mod 4 • Event Viewer & Error Codes",
+            items: [
+              {
+                title: "Log Map & Enrollment Relay Race",
+                tag: "Logs",
+                refs: [{ label: "Troubleshooting Guide", url: "https://www.anoopcnair.com/windows-10-mdm-troubleshooting-guide/" }],
+                content: im('ev', 'Event Viewer — DM-Enterprise-Diagnostics-Provider', 'Filter: 4,6,7,8,10,15,16,52,55,56,58,72,75,76,77,90', 'https://www.anoopcnair.com/windows-10-mdm-troubleshooting-guide/') +
+                  fl(['Task 107', 'ID 4 (Policy Req)', 'ID 6 (Policy OK)', 'ID 8 (Cert Req)', 'ID 10 (Cert OK)', 'ID 16 (OMA-DM)', 'ID 58', 'ID 72 / 75 (Success!)'])
+              },
+              {
+                title: "Event IDs 4, 6, 7, 8, 10, 15, 16, 52, 55, 56",
+                tag: "Event IDs",
+                refs: MS_INTUNE_REF,
+                content: ev([
+                  ['I', '4', 'Cert policy request sent successfully.'],
+                  ['I', '6', 'Cert policy response processed successfully.'],
+                  ['E', '7', 'ETW Provider Error Event (inspect Details › XML for HRESULT).'],
+                  ['I', '8', 'Cert enrollment request sent successfully.'],
+                  ['I', '10', 'Cert enrollment response parsed successfully.'],
+                  ['E', '15', 'Failed to install client certificate (check TPM & cert store).'],
+                  ['I', '16', 'OMA-DM client configuration succeeds.'],
+                  ['E', '52', 'Server Returned Fault (e.g., ZtdProfileValidationWhiteGloveDisabled).'],
+                  ['E', '55', 'Enrollment via UX failed.'],
+                  ['W', '56', 'Inspect live General + XML pane inside DM-Enterprise-Diagnostics-Provider (do not confuse with System ACPI ID 56).']
+                ])
+              },
+              {
+                title: "Event IDs 58, 72, 75, 76, 77, 90 & Task 7016",
+                tag: "Success/Fail",
+                refs: MS_INTUNE_REF,
+                content: ev([
+                  ['I', '58', 'MDM Enroll: Provisioning succeeded.'],
+                  ['I', '72', '<b>MDM Enroll: Succeeded (hr=0x0).</b>'],
+                  ['I', '75', '<b>Auto MDM Enroll: Device Credential (0x0), Succeeded.</b>'],
+                  ['E', '76', 'Auto MDM Enroll: Failed (inspect hex code!).'],
+                  ['W', '77', 'MDM enrollment retry scheduled.'],
+                  ['E', '90', 'Get AAD Token error — check right BEFORE ID 76!'],
+                  ['E', '7016', 'Task Scheduler 2149056522 = stale registry key in HKLM\\SOFTWARE\\Microsoft\\Enrollments.']
+                ])
+              },
+              {
+                title: "Hex Error Codes & PowerShell Toolkit",
+                tag: "CLI",
+                refs: MS_INTUNE_REF,
+                content: tb(['Hex Code', 'Meaning', 'First Check'], [
+                  ['<code>0x80180002</code>', 'Auth error', 'Password, MFA, CA block'],
+                  ['<code>0x80180003</code>', 'Authz error', 'Missing Intune license / MDM scope'],
+                  ['<code>0x8018000D</code>', 'SSL date error', 'Fix clock / timezone'],
+                  ['<code>0x80180012</code>', 'Invalid SSL cert', 'Proxy SSL inspection'],
+                  ['<code>0x80180013</code>', 'Device limit', 'Remove stale devices / raise limit'],
+                  ['<code>0x80180014/15</code>', 'Blocked platform/BYOD', 'Enrollment Restrictions'],
+                  ['<code>0x8018002b</code>', 'AAD token / reg', 'Check Event 90, MdmUrl & stale reg keys'],
+                  ['<code>0x80070774</code>', 'DC / Entra obj', 'Hybrid DC line-of-sight or re-import hash']
+                ]) +
+                cm('dsregcmd /status\nmdmdiagnosticstool.exe -area "DeviceEnrollment;DeviceProvisioning;Autopilot" -zip "C:\\Temp\\MDMDiag.zip"\nGet-WinEvent -LogName "Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Admin" -MaxEvents 25 | ft TimeCreated,Id,Message -Wrap')
+              }
+            ]
+          },
+          {
+            id: "int-m5",
+            title: "Mod 5 • Multi-Platform (iOS/Mac/Android)",
+            items: [
+              {
+                title: "Apple APNs, ABM, iOS, macOS & Android",
+                tag: "Multi-OS",
+                refs: [{ label: "Apple ADE Deployment", url: "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/web" }],
+                content: ul([
+                  '<b>APNs Push Cert:</b> Renew every 365 days using the <b>same shared corporate Apple ID</b>.',
+                  '<b>iOS/macOS:</b> ABM + ADE for zero-touch supervised mode, VPP tokens for silent apps, FileVault escrow on macOS.',
+                  '<b>Android Enterprise:</b> Work Profile (BYOD), Fully Managed, COPE, Dedicated (Kiosk) via Managed Google Play.',
+                  '<b>Linux & ChromeOS:</b> Basic compliance & connector inventory.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "int-m6",
+            title: "Mod 6 • Configuration Profiles",
+            items: [
+              {
+                title: "Settings Catalog, Templates, OMA-URI & GP Analytics",
+                tag: "Config",
+                refs: MS_INTUNE_REF,
+                content: ul([
+                  '<b>Check-in:</b> Windows ~8 hours background (faster at enroll); click <b>Sync</b> for immediate refresh.',
+                  '<b>Settings Catalog:</b> Microsoft’s #1 recommended modular policy builder (supports JSON export/import).',
+                  '<b>Custom OMA-URI:</b> <code>./Device/Vendor/MSFT/Policy/Config/Storage/RemovableDiskDenyWriteAccess</code> = <code>1</code>.',
+                  '<b>Group Policy Analytics:</b> Upload GPO XML to check MDM support % and set <code>MDMWinsOverGP = 1</code>.',
+                  '<b>Certificates:</b> Always deploy <b>Trusted Root</b> first before SCEP/PKCS/Cloud PKI.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "int-m7",
+            title: "Mod 7 • Compliance & Conditional Access",
+            items: [
+              {
+                title: "Compliance vs Config & Conditional Access",
+                tag: "Zero Trust",
+                refs: MS_CA_REF,
+                content: im('ca', 'Conditional Access Decision Flow', 'Signals (User, Compliance, Risk) → Allow / MFA / Block → Apps & Data.', 'https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/overview') +
+                  tb(['Tool', '1-Word Job', 'Details'], [
+                    ['<b>Config Profile</b>', 'ENFORCES', 'Pushes BitLocker, Firewall, Wi-Fi'],
+                    ['<b>Compliance Policy</b>', 'CHECKS', 'Evaluates Pass/Fail for Entra CA']
+                  ]) +
+                  wn('Always deploy new Conditional Access policies in <b>Report-only mode</b> first and exclude 2 cloud-only <b>Break-Glass accounts</b>!')
+              }
+            ]
+          },
+          {
+            id: "int-m8",
+            title: "Mod 8 • App Management & Win32",
+            items: [
+              {
+                title: "Win32 (.intunewin), IME Logs & Return Codes",
+                tag: "Apps",
+                refs: MS_APP_REF,
+                content: im('win32', 'Win32 App Deployment Flowchart', 'Upload .intunewin → Install Command → Requirements → Detection Rule → Return Codes.', 'https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32') +
+                  cm('IntuneWinAppUtil.exe -c "C:\\Pkg\\Source" -s "setup.exe" -o "C:\\Pkg\\Out" -q\n# Test as SYSTEM:\nPsExec.exe -s -i cmd.exe\n# Force IME retry:\nRestart-Service IntuneManagementExtension') +
+                  ul([
+                    '<b>IME Logs:</b> <code>C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs\\</code> (<code>IntuneManagementExtension.log</code>, <code>AppWorkload.log</code>).',
+                    '<b>0x87D1041C:</b> Detection rule mismatch (check 32/64-bit registry <code>WOW6432Node</code>).',
+                    '<b>Return Codes:</b> <code>0/1707</code> Success, <code>3010</code> Soft Reboot, <code>1641</code> Hard Reboot, <code>1618</code> Retry.'
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-m9",
+            title: "Mod 9 • MAM & App Protection",
+            items: [
+              {
+                title: "MAM-WE, DLP, Conditional Launch & Selective Wipe",
+                tag: "BYOD",
+                refs: [{ label: "App Protection Overview", url: "https://learn.microsoft.com/en-us/intune/app-management/protection/overview" }],
+                content: im('mam', 'MAM App Protection Container', 'Protects corporate Outlook/Teams data without wiping personal apps/photos.', 'https://learn.microsoft.com/en-us/intune/app-management/protection/overview') +
+                  ul([
+                    'Assign MAM App Protection Policies to <b>USER Groups ONLY</b>.',
+                    'Block copy/paste & Save As into personal apps; require App PIN/biometrics.',
+                    'Use <b>Selective Wipe</b> for resigning BYOD users.'
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-m10",
+            title: "Mod 10 • Windows Updates & Autopatch",
+            items: [
+              {
+                title: "Update Rings, Autopatch & Delivery Optimization",
+                tag: "Patching",
+                refs: [{ label: "Windows Autopatch Architecture", url: "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview" }],
+                content: im('apatch', 'Windows Autopatch Groups', 'Test → First → Fast → Broad automated rings.', 'https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview') +
+                  ul([
+                    '<b>Update Rings:</b> Quality deferral (0–30d), Feature deferral (0–365d), deadlines & grace periods.',
+                    '<b>Delivery Optimization:</b> Mode 1 peer-to-peer behind same NAT saves office bandwidth.',
+                    '<b>Readable Log:</b> <code>Get-WindowsUpdateLog</code>.'
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-m11",
+            title: "Mod 11 • Security, LAPS, EPM & Remediations",
+            items: [
+              {
+                title: "Windows LAPS Architecture & Custom RBAC",
+                tag: "LAPS",
+                refs: [{ label: "Windows LAPS Overview", url: "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview" }],
+                content: im('laps', 'Windows LAPS Architecture', 'laps.dll rotates local admin password and escrows it to Entra ID.', 'https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview') +
+                  wn('Built-in Intune Admin lacks <b>Rotate Local Admin Password</b> by default — create a Custom RBAC role!')
+              },
+              {
+                title: "EPM, Endpoint Analytics & Remediations",
+                tag: "Automation",
+                refs: MS_INTUNE_REF,
+                content: ul([
+                  '<b>EPM:</b> Keep users Standard; elevate trusted apps by <b>Certificate Publisher + File Hash</b>; block raw <code>cmd/powershell</code>.',
+                  '<b>Endpoint Analytics:</b> Startup performance, App reliability, Win11 readiness.',
+                  '<b>Remediations:</b> <code>Detection.ps1</code> (<code>Exit 0</code> healthy / <code>Exit 1</code> run fix) + <code>Remediation.ps1</code>.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "int-m12",
+            title: "Mod 12 • BitLocker Disk Encryption",
+            items: [
+              {
+                title: "Silent BitLocker Policy Creation (Step-by-Step)",
+                tag: "BitLocker",
+                refs: MS_BL_REF,
+                content: im('bl', 'Intune Disk Encryption Policy', 'Endpoint security › Disk encryption › + Create Policy › Windows › BitLocker', 'https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows') +
+                  ul([
+                    '<b>Prereqs:</b> Entra/Hybrid Join, TPM 2.0 (<code>tpm.msc</code>), UEFI + Secure Boot, WinRE enabled (<code>reagentc /info</code>).',
+                    '<b>Cipher:</b> <b>XTS-AES 256-bit</b> + Recovery password (48-digit) saved to Entra ID.',
+                    '<b>Silent flags:</b> Require device encryption = Enable; Warning for other encryption = Block; Standard user encryption = Allow; TPM startup = Allow TPM (PIN/Key = Do not allow).',
+                    '<b>Verify:</b> <code>manage-bde -status C:</code>'
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-m13",
+            title: "Mod 13 • Ops, Graph API & SCCM Migration",
+            items: [
+              {
+                title: "Remote Actions, KQL, Graph SDK & Migration",
+                tag: "Operations",
+                refs: MS_INTUNE_REF,
+                content: tb(['Action', 'Personal Files', 'Work Data', 'Enrolled After?'], [
+                  ['<b>Retire</b>', 'Kept safe', 'Removed', 'No'],
+                  ['<b>Wipe</b>', 'ERASED', 'Factory reset', 'No'],
+                  ['<b>Fresh Start</b>', 'Optional keep', 'Removes bloatware', 'Optional']
+                ]) +
+                cm('Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All"\nGet-MgDeviceManagementManagedDevice -All | Select DeviceName,UserPrincipalName,LastSyncDateTime | Export-Csv stale_pcs.csv -NoType')
+              }
+            ]
+          },
+          {
+            id: "int-ap",
+            title: "Autopilot Copy • Zero-Touch Deployment",
+            items: [
+              {
+                title: "Autopilot Lifecycle, V1 vs Device Prep",
+                tag: "Autopilot",
+                refs: MS_AP_REF,
+                content: im('aplife', 'Windows Autopilot Lifecycle', 'OEM uploads hash → Admin assigns profile → Direct ship → Ready PC.', 'https://learn.microsoft.com/en-us/autopilot/manual-registration') +
+                  tb(['Feature', 'Classic V1', 'Device Preparation'], [
+                    ['Hardware Hash?', 'YES (4K CSV)', 'NO (Zero hash)'],
+                    ['Join Types', 'Entra + Hybrid AD', 'Entra Joined (cloud-native)'],
+                    ['Apps', 'Unlimited via ESP', 'Up to 25 apps/scripts'],
+                    ['Monitoring', 'ESP logs', 'Near real-time Monitor blade']
+                  ])
+              },
+              {
+                title: "Hash Capture, 4 Modes, ESP & Diagnostics",
+                tag: "Hands-On",
+                refs: [{ label: "Autopilot ESP Diagnostics", url: "https://patchmypc.com/blog/autopilot-identifying-security-policies-esp/" }],
+                content: im('esp', 'Autopilot ESP + Registry ExpectedPolicies', 'HKLM\\SOFTWARE\\Microsoft\\Windows\\Autopilot\\EnrollmentStatusTracking\\ESPTrackingInfo\\Diagnostics\\ExpectedPolicies', 'https://patchmypc.com/blog/autopilot-identifying-security-policies-esp/') +
+                  cm('# Capture Hardware Hash (Shift+F10 at OOBE)\nInstall-Script Get-WindowsAutopilotInfo -Force\nGet-WindowsAutopilotInfo -Online -GroupTag "BLR-LAPTOP"\n\n# Diagnostics\nmdmdiagnosticstool.exe -area "DeviceEnrollment;DeviceProvisioning;Autopilot" -zip "C:\\Users\\Public\\Documents\\APDiag.zip"\nGet-AutopilotDiagnostics -Online') +
+                  ul([
+                    '<b>4 Modes:</b> User-Driven Entra Join, User-Driven Hybrid Join (ODJ), Self-Deploying (TPM 2.0 Kiosk), Pre-Provisioning (<b>Win×5</b> White Glove).',
+                    '<b>ESP Golden Rule:</b> Never mix LOB MSI + Win32 apps during ESP!'
+                  ])
+              }
+            ]
+          },
+          {
+            id: "int-qa",
+            title: "Mod 14 • Interview Q&As (Intune + Autopilot)",
+            items: [
+              {
+                title: "L1 & L2 Intune Interview Q&As",
+                tag: "Q&A Pack",
+                refs: MS_INTUNE_REF,
+                content: qa('L1', 'Intune vs SCCM?', 'Cloud SaaS endpoint management over HTTPS 443 vs on-prem server/imaging; often bridged via Co-Management.', 'Co-Management') +
+                  qa('L1', 'MDM vs MAM?', 'MDM manages whole corporate devices; MAM protects only work data inside apps on BYOD.', 'BYOD privacy') +
+                  qa('L1', 'Config Profile vs Compliance Policy?', 'Config ENFORCES settings; Compliance CHECKS rules and feeds Conditional Access.', 'Enforces vs Checks') +
+                  qa('L2', 'Event ID 76 (0x8018002b) troubleshooting?', 'Read Event 90 for token errors, run dsregcmd /status, check license/scope, clean stale HKLM\\SOFTWARE\\Microsoft\\Enrollments keys.', 'Event 90 + dsregcmd') +
+                  qa('L2', 'Win32 app 0x87D1041C error?', 'Install succeeded (exit 0) but Detection Rule failed — check WOW6432Node 32/64-bit mismatch and version typo.', 'Detection rule')
+              },
+              {
+                title: "L3 & Autopilot Interview Q&As",
+                tag: "L3 / Lead",
+                refs: MS_AP_REF,
+                content: qa('L3', 'Built-in Intune Admin missing LAPS Rotate button?', 'By design — create a Custom RBAC role with Rotate Local Admin Password under Remote tasks.', 'Custom RBAC') +
+                  qa('L3', 'Migrate 15,000 PCs from SCCM to Intune?', 'Co-Management + Cloud Attach → Pilot 1–5% (Compliance/EP first) → Waves 10/25/50% (Autopatch/Apps) → New buys on Autopilot.', 'Phased sliders') +
+                  qa('L2', 'Autopilot Hybrid Join 0x80070774?', 'No on-prem DC line-of-sight for ODJ blob, or deleted Entra device object.', 'ODJ + DC sight') +
+                  qa('L3', 'Event 52 ZtdProfileValidationWhiteGloveDisabled?', 'Enable Allow pre-provisioned deployment = Yes in the Autopilot profile.', 'Win×5 toggle')
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "mac",
+        title: "2. Mac (macOS Support)",
+        icon: "🍎",
+        summary: "Troubleshooting, .pkg, .mobileconfig & Terminal",
+        subtopics: [
+          {
+            id: "mac-files",
+            title: ".pkg vs .mobileconfig",
+            items: [
+              {
+                title: "Enterprise macOS File Types",
+                tag: "Interview Prep",
+                refs: [{ label: "Apple Platform Deployment", url: "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/web" }],
+                content: ul([
+                  '<b>.pkg (Installer Package):</b> Software installer like Windows <code>.msi/.exe</code>. Silent install: <code>sudo installer -pkg App.pkg -target /</code>.',
+                  '<b>.mobileconfig (Configuration Profile):</b> XML settings file (Wi-Fi, certs, restrictions) similar to Windows <code>.ppkg</code>/GPO. View under <b>System Settings › General › Device Management</b>.',
+                  '<b>.dmg (Disk Image):</b> Virtual disk wrapper to drag <code>.app</code> into Applications.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "mac-troubleshoot",
+            title: "Troubleshooting & Commands",
+            items: [
+              {
+                title: "Essential macOS Support Commands",
+                tag: "Deep Dive",
+                refs: [{ label: "Apple Support", url: "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/web" }],
+                content: cm('sudo profiles list\nsudo profiles status -type enrollment\nsudo profiles renew -type enrollment\nsudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder\nfdesetup status')
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "windows",
+        title: "3. Windows Desktop & Network",
+        icon: "🖥️",
+        summary: "OS Troubleshooting, OSI 7 Layers, IP Ranges & Tech",
+        subtopics: [
+          {
+            id: "win-network",
+            title: "Networking (OSI & IP Ranges)",
+            items: [
+              {
+                title: "OSI 7 Layers & Private IP Ranges",
+                tag: "Must-Know",
+                refs: [],
+                content: ul([
+                  '<b>7. Application:</b> HTTP/HTTPS, DNS, SMTP, RDP | <b>6. Presentation:</b> TLS/SSL | <b>5. Session</b> | <b>4. Transport:</b> TCP/UDP (443, 3389, 53) | <b>3. Network:</b> IP, routing | <b>2. Data Link:</b> MAC, switches, VLAN | <b>1. Physical:</b> Cables, Wi-Fi radio.',
+                  '<b>Private Ranges:</b> Class A <code>10.0.0.0/8</code>, Class B <code>172.16.0.0/12</code>, Class C <code>192.168.0.0/16</code>, APIPA <code>169.254.x.x</code>, Loopback <code>127.0.0.1</code>.'
+                ])
+              }
+            ]
+          },
+          {
+            id: "win-troubleshoot",
+            title: "OS Troubleshooting & Emerging Tech",
+            items: [
+              {
+                title: "Core Windows Fix Commands",
+                tag: "L2/L3 Support",
+                refs: [],
+                content: cm('sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\ngpupdate /force\ngpresult /h C:\\gp.html\nipconfig /release && ipconfig /renew && ipconfig /flushdns')
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "itam",
+        title: "4. Asset Management",
+        icon: "📦",
+        summary: "Lifecycle, CMDB, Audits & SAM",
+        subtopics: [
+          {
+            id: "itam-lifecycle",
+            title: "Hardware & Software Lifecycle",
+            items: [
+              {
+                title: "End-to-End ITAM Lifecycle",
+                tag: "Operations",
+                refs: [],
+                content: fl(['1. Request & PO', '2. Tag & CMDB', '3. Deploy & Custody', '4. Audit & Warranty', '5. Wipe & Dispose'])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "itil",
+        title: "5. ITIL Processes",
+        icon: "⚙️",
+        summary: "Incident, Problem, Change & SLAs",
+        subtopics: [
+          {
+            id: "itil-core",
+            title: "Incident vs Problem vs Change",
+            items: [
+              {
+                title: "Lead Interview Comparison",
+                tag: "ITIL v4",
+                refs: [],
+                content: ul([
+                  '<b>Incident Management:</b> Restores normal service as fast as possible.',
+                  '<b>Problem Management:</b> Finds root cause of recurring/major incidents + maintains KEDB.',
+                  '<b>Change Management:</b> Controls risk (Standard, Normal/CAB, Emergency).'
+                ])
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "entra",
+        title: "6. Microsoft Entra ID",
+        icon: "🔐",
+        summary: "Device Join Types, Conditional Access & Q&As",
+        subtopics: [
+          {
+            id: "entra-join",
+            title: "Device Join Types",
+            items: [
+              {
+                title: "Registered vs Joined vs Hybrid Joined",
+                tag: "High Priority",
+                refs: [
+                  { label: "Microsoft Entra Joined Devices", url: "https://learn.microsoft.com/en-us/entra/identity/devices/concept-directory-join" },
+                  { label: "Plan Entra Join Deployment", url: "https://learn.microsoft.com/en-us/entra/identity/devices/device-join-plan" }
+                ],
+                content: tb(['State', 'Ownership', 'How User Signs In'], [
+                  ['<b>Entra Registered</b>', 'BYOD / Personal', 'Personal/local account'],
+                  ['<b>Entra Joined</b>', 'Corporate (Cloud)', 'Work Entra account'],
+                  ['<b>Hybrid Entra Joined</b>', 'Corporate (AD + Cloud)', 'On-prem AD account']
+                ])
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeModId = DATA[0].id;
+    let activeSubId = DATA[0].subtopics[0].id;
+    let minimizedMods = new Set();
+
+    window.openLB = (src) => {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    function renderModules() {
+      const el = document.getElementById("modulesList");
+      el.innerHTML = "";
+      DATA.forEach(mod => {
+        const card = document.createElement("div");
+        const isMin = minimizedMods.has(mod.id);
+        card.className = "mod-card" + (mod.id === activeModId ? " active" : "") + (isMin ? " minimized" : "");
+        card.innerHTML = `
+          <div class="mod-header">
+            <span>${mod.icon} ${mod.title}</span>
+            <span class="mod-badge">${isMin ? "▸" : "▾"}</span>
+          </div>
+          <div class="mod-sub-preview">${mod.summary}</div>
+        `;
+        card.querySelector(".mod-header").onclick = () => {
+          if (mod.id === activeModId) {
+            isMin ? minimizedMods.delete(mod.id) : minimizedMods.add(mod.id);
+          } else {
+            activeModId = mod.id;
+            minimizedMods.delete(mod.id);
+            activeSubId = mod.subtopics[0].id;
+          }
+          renderAll();
+        };
+        el.appendChild(card);
+      });
+    }
+
+    function renderSubtopics() {
+      const mod = DATA.find(m => m.id === activeModId);
+      const el = document.getElementById("subtopicsList");
+      el.innerHTML = "";
+      mod.subtopics.forEach(sub => {
+        const item = document.createElement("div");
+        item.className = "nav-item" + (sub.id === activeSubId ? " active" : "");
+        item.textContent = "📂 " + sub.title;
+        item.onclick = () => {
+          activeSubId = sub.id;
+          document.getElementById("searchBox").value = "";
+          renderSubtopics();
+          renderTopics();
+        };
+        el.appendChild(item);
+      });
+    }
+
+    function renderTopics(filter = "") {
+      const mod = DATA.find(m => m.id === activeModId);
+      const sub = mod.subtopics.find(s => s.id === activeSubId) || mod.subtopics[0];
+      const items = sub.items.filter(i => i.title.toLowerCase().includes(filter.toLowerCase()));
+      const el = document.getElementById("topicsList");
+      el.innerHTML = "";
+      items.forEach((topic, idx) => {
+        const div = document.createElement("div");
+        div.className = "nav-item" + (idx === 0 ? " active" : "");
+        div.innerHTML = `<div>📄 ${topic.title}</div><span class="tag">${topic.tag}</span>`;
+        div.onclick = () => {
+          document.querySelectorAll("#topicsList .nav-item").forEach(n => n.classList.remove("active"));
+          div.classList.add("active");
+          showTopic(mod, sub, topic);
+        };
+        el.appendChild(div);
+      });
+      if (items.length) showTopic(mod, sub, items[0]);
+    }
+
+    function showTopic(mod, sub, topic) {
+      document.getElementById("breadcrumb").textContent = `${mod.title} / ${sub.title} / ${topic.title}`;
+      const refsHtml = (topic.refs && topic.refs.length)
+        ? `<div class="ref-box"><div class="ref-box-title">Official Reference Links</div>${topic.refs.map(r => `<a class="ref-link" href="${r.url}" target="_blank" rel="noopener">↗ ${r.label}</a>`).join("")}</div>`
+        : "";
+      document.getElementById("readerPaper").innerHTML = `
+        <div class="paper-meta">
+          <span class="pill">${mod.title}</span>
+          <span class="pill">${sub.title}</span>
+          <span class="pill">${topic.tag}</span>
+        </div>
+        <h1>${topic.title}</h1>
+        ${topic.content}
+        ${refsHtml}
+      `;
+    }
+
+    function filterTopics() { renderTopics(document.getElementById("searchBox").value); }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("collapsed"); }
+    function toggleCol(colId) {
+      const col = document.getElementById(colId);
+      col.classList.toggle("minimized");
+      col.querySelector(".mini-btn").textContent = col.classList.contains("minimized") ? "⟩" : "⟨";
+    }
+    function collapseAllModules() {
+      DATA.forEach(m => minimizedMods.add(m.id));
+      renderModules();
+    }
+    function renderAll() { renderModules(); renderSubtopics(); renderTopics(); }
+    renderAll();
+  </script>
+</body>
+</html>
