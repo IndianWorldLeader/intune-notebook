@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Sugar Tracker — Rakesh Sahu</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --low: #2563eb;
+      --normal: #16a34a;
+      --high: #d97706;
+      --vhigh: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .mantra-banner {
+      background: linear-gradient(135deg, #9a3412, #ea580c, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 4px 12px rgba(234,88,12,0.25);
+    }
+    .mantra-banner h1 { font-size: 1.5rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .mantra-banner p { font-size: 0.9rem; line-height: 1.45; opacity: 0.96; max-width: 680px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; border-radius: 8px; }
+    .quick-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: #fff; display: inline-block; }
+    .b-low { background: var(--low); }
+    .b-normal { background: var(--normal); }
+    .b-high { background: var(--high); }
+    .b-vhigh { background: var(--vhigh); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="mantra-banner">
+    <h1>ॐ हनुमंते नमः</h1>
+    <p>हे भगवान, मेरा जो भी शारीरिक तकलीफ और मानसिक तकलीफ है, वह सब जल्दी ही ठीक हो जाए। मुझे उत्तम स्वास्थ्य, शक्ति और शांति प्रदान करें।</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Overview -->
+    <div class="card">
+      <h2>Health Summary</h2>
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Total Readings</div></div>
+        <div class="stat-box"><div class="stat-val" id="statAvg">-</div><div class="stat-lbl">Avg (mg/dL)</div></div>
+        <div class="stat-box"><div class="stat-val" id="statA1c">-</div><div class="stat-lbl">Est. HbA1c %</div></div>
+        <div class="stat-box"><div class="stat-val" id="statFasting">-</div><div class="stat-lbl">Avg Fasting</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBeato">-</div><div class="stat-lbl">BeatO Avg</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMorepen">-</div><div class="stat-lbl">Dr. Morepen Avg</div></div>
+      </div>
+    </div>
+
+    <!-- Add Reading Form -->
+    <div class="card">
+      <h2>Log Blood Sugar Reading</h2>
+      <div class="grid-2">
+        <div>
+          <label for="value">Reading (mg/dL)</label>
+          <input type="number" id="value" placeholder="e.g. 120" min="20" max="600" />
+        </div>
+        <div>
+          <label for="machine">Testing Machine</label>
+          <select id="machine">
+            <option value="BeatO App">BeatO App</option>
+            <option value="Dr. Morepen GlucoOne">Dr. Morepen GlucoOne</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(-1)">Yesterday</button>
+          </div>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setNowTime()">Set Now</button>
+          </div>
+        </div>
+        <div>
+          <label for="type">Meal / Context</label>
+          <select id="type">
+            <option value="Fasting">Fasting / Empty Stomach</option>
+            <option value="Pre Breakfast">Pre Breakfast</option>
+            <option value="Post Breakfast">Post Breakfast</option>
+            <option value="Pre Lunch">Pre Lunch</option>
+            <option value="Post Lunch">Post Lunch</option>
+            <option value="Pre Dinner">Pre Dinner</option>
+            <option value="Post Dinner">Post Dinner</option>
+            <option value="Random">Random / Any Time</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Medicine, food, feeling..." />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addRecord()">Save Reading</button>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="card">
+      <h2>Blood Sugar Trend (mg/dL)</h2>
+      <div class="chart-box"><canvas id="bgChart"></canvas></div>
+    </div>
+
+    <!-- Import / Export & GitHub Sync -->
+    <div class="card">
+      <h2>Import / Export & GitHub Sync</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="importFile">Import CSV / Excel / JSON</label>
+          <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" onchange="handleImport(event)" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>GitHub Owner/Repo</label><input id="ghRepo" placeholder="username/repo-name" /></div>
+        <div><label>File Path in Repo</label><input id="ghPath" value="data/blood_sugar.json" /></div>
+        <div><label>GitHub Token (PAT)</label><input id="ghToken" type="password" placeholder="ghp_..." /></div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn" onclick="pushToGitHub()">Push to GitHub</button>
+          <button class="btn-outline" onclick="pullFromGitHub()">Pull from GitHub</button>
+        </div>
+      </div>
+      <div id="syncStatus" class="status-msg"></div>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+      <h2>
+        <span>Recorded History</span>
+        <button class="btn-outline btn-sm" onclick="clearAll()">Clear All</button>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Value</th><th>Status</th><th>Context</th><th>Machine</th><th>Action</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rakesh_bg_records_v2';
+    const GH_CFG_KEY = 'rakesh_bg_gh_cfg';
+
+    // Pre-loaded BeatO CSV readings from user_health_records_bg_trends.csv
+    const SEED_RECORDS = [
+      { id: 'seed-1', date: '2026-10-08', time: '10:48', value: 208, type: 'Post Breakfast', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-2', date: '2026-11-02', time: '08:34', value: 153, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-3', date: '2026-11-17', time: '07:20', value: 191, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-4', date: '2026-11-22', time: '12:52', value: 298, type: 'Post Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-5', date: '2026-11-22', time: '12:53', value: 256, type: 'Pre Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-6', date: '2026-12-22', time: '08:45', value: 181, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' }
+    ];
+
+    let records = [];
+    let chart = null;
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      } else {
+        records = JSON.parse(raw);
+      }
+      // Ensure seed records aren't lost if empty on first boot
+      if (records.length === 0) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      }
+    }
+
+    function saveRecords() {
+      records.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getStatus(val, type) {
+      if (val < 70) return { label: 'LOW', cls: 'b-low' };
+      const isFasting = /fasting|pre/i.test(type);
+      if (isFasting) {
+        if (val <= 100) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 125) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      } else {
+        if (val <= 140) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 180) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      }
+    }
+
+    function setQuickDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('date').value = d.toISOString().split('T')[0];
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('time').value = `${hh}:${mm}`;
+    }
+
+    function addRecord() {
+      const value = Number(document.getElementById('value').value);
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const type = document.getElementById('type').value;
+      const machine = document.getElementById('machine').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!value || value < 20 || value > 600 || !date || !time) {
+        alert('Please enter a valid glucose value (20–600 mg/dL), date, and time.');
+        return;
+      }
+      records.push({ id: 'id-' + Date.now(), date, time, value, type, machine, notes });
+      saveRecords();
+      document.getElementById('value').value = '';
+      document.getElementById('notes').value = '';
+      render();
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      render();
+    }
+
+    function clearAll() {
+      if (confirm('Clear all local readings?')) {
+        records = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        render();
+      }
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      return str;
+    }
+
+    function normalizeTime(str) {
+      if (!str) return '08:00';
+      const match = String(str).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return '08:00';
+      return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
+    }
+
+    function handleImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let added = 0;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const key = `${item.date}|${item.time}|${item.value}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ ...item, id: item.id || ('imp-' + Math.random().toString(36).slice(2)) });
+                added++;
+              }
+            });
+          }
+        } else {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          rows.forEach(row => {
+            const val = Number(row['Value (mg/dL)'] || row['Value'] || row['value'] || row['Glucose']);
+            const dt = parseDateToISO(row['Date'] || row['date']);
+            const tm = normalizeTime(row['Time'] || row['time']);
+            const tp = row['Type'] || row['type'] || row['Context'] || 'Random';
+            const mc = row['Machine'] || row['machine'] || 'BeatO App';
+            if (val && dt) {
+              const key = `${dt}|${tm}|${val}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ id: 'imp-' + Math.random().toString(36).slice(2), date: dt, time: tm, value: val, type: tp, machine: mc, notes: 'Imported' });
+                added++;
+              }
+            }
+          });
+        }
+        saveRecords();
+        render();
+        setStatus(`Imported ${added} new reading(s).`);
+      };
+      if (file.name.endsWith('.json')) reader.readAsText(file);
+      else reader.readAsBinaryString(file);
+    }
+
+    function exportCSV() {
+      const header = 'Date,Time,Value (mg/dL),Type,Machine,Status,Notes\n';
+      const rows = records.map(r => {
+        const st = getStatus(r.value, r.type).label;
+        return `${r.date},${r.time},${r.value},"${r.type}","${r.machine}",${st},"${(r.notes||'').replace(/"/g,'""')}"`;
+      }).join('\n');
+      downloadFile('blood_sugar_records.csv', header + rows, 'text/csv');
+    }
+
+    function exportJSON() {
+      downloadFile('blood_sugar_records.json', JSON.stringify(records, null, 2), 'application/json');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    function saveGhCfg() {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      }));
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
+
+    async function pushToGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const body = {
+          message: `Update blood sugar records (${new Date().toISOString()})`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(records, null, 2)))),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (putRes.ok) setStatus('Pushed successfully to GitHub!');
+        else setStatus('GitHub push failed: ' + putRes.status);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    async function pullFromGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        if (!res.ok) return setStatus('Pull failed: ' + res.status);
+        const json = await res.json();
+        records = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, '')))));
+        saveRecords();
+        render();
+        setStatus('Pulled successfully from GitHub!');
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function render() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = records.map(r => {
+        const st = getStatus(r.value, r.type);
+        return `<tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td><strong>${r.value}</strong> mg/dL</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td>${r.type}</td>
+          <td>${r.machine}</td>
+          <td><button class="btn-outline btn-sm" onclick="deleteRecord('${r.id}')">Delete</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('statCount').textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.value, 0) / records.length);
+        const a1c = ((avg + 46.7) / 28.7).toFixed(1);
+        document.getElementById('statAvg').textContent = avg;
+        document.getElementById('statA1c').textContent = a1c + '%';
+
+        const fasting = records.filter(r => /fasting/i.test(r.type));
+        document.getElementById('statFasting').textContent = fasting.length
+          ? Math.round(fasting.reduce((s, r) => s + r.value, 0) / fasting.length) : '-';
+
+        const beato = records.filter(r => /beato/i.test(r.machine));
+        document.getElementById('statBeato').textContent = beato.length
+          ? Math.round(beato.reduce((s, r) => s + r.value, 0) / beato.length) : '-';
+
+        const morepen = records.filter(r => /morepen/i.test(r.machine));
+        document.getElementById('statMorepen').textContent = morepen.length
+          ? Math.round(morepen.reduce((s, r) => s + r.value, 0) / morepen.length) : '-';
+      }
+
+      const sortedAsc = [...records].reverse();
+      const ctx = document.getElementById('bgChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedAsc.map(r => `${r.date} ${r.time}`),
+          datasets: [{
+            label: 'Blood Sugar (mg/dL)',
+            data: sortedAsc.map(r => r.value),
+            borderColor: '#ea580c',
+            backgroundColor: 'rgba(234,88,12,0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+    }
+
+    // Init
+    loadRecords();
+    setQuickDate(0);
+    setNowTime();
+    const savedCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    if (savedCfg.repo) document.getElementById('ghRepo').value = savedCfg.repo;
+    if (savedCfg.path) document.getElementById('ghPath').value = savedCfg.path;
+    if (savedCfg.token) document.getElementById('ghToken').value = savedCfg.token;
+    render();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Sugar Tracker — Rakesh Sahu</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --low: #2563eb;
+      --normal: #16a34a;
+      --high: #d97706;
+      --vhigh: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .mantra-banner {
+      background: linear-gradient(135deg, #9a3412, #ea580c, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 4px 12px rgba(234,88,12,0.25);
+    }
+    .mantra-banner h1 { font-size: 1.5rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .mantra-banner p { font-size: 0.9rem; line-height: 1.45; opacity: 0.96; max-width: 680px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; border-radius: 8px; }
+    .quick-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: #fff; display: inline-block; }
+    .b-low { background: var(--low); }
+    .b-normal { background: var(--normal); }
+    .b-high { background: var(--high); }
+    .b-vhigh { background: var(--vhigh); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="mantra-banner">
+    <h1>ॐ हनुमंते नमः</h1>
+    <p>हे भगवान, मेरा जो भी शारीरिक तकलीफ और मानसिक तकलीफ है, वह सब जल्दी ही ठीक हो जाए। मुझे उत्तम स्वास्थ्य, शक्ति और शांति प्रदान करें।</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Overview -->
+    <div class="card">
+      <h2>Health Summary</h2>
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Total Readings</div></div>
+        <div class="stat-box"><div class="stat-val" id="statAvg">-</div><div class="stat-lbl">Avg (mg/dL)</div></div>
+        <div class="stat-box"><div class="stat-val" id="statA1c">-</div><div class="stat-lbl">Est. HbA1c %</div></div>
+        <div class="stat-box"><div class="stat-val" id="statFasting">-</div><div class="stat-lbl">Avg Fasting</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBeato">-</div><div class="stat-lbl">BeatO Avg</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMorepen">-</div><div class="stat-lbl">Dr. Morepen Avg</div></div>
+      </div>
+    </div>
+
+    <!-- Add Reading Form -->
+    <div class="card">
+      <h2>Log Blood Sugar Reading</h2>
+      <div class="grid-2">
+        <div>
+          <label for="value">Reading (mg/dL)</label>
+          <input type="number" id="value" placeholder="e.g. 120" min="20" max="600" />
+        </div>
+        <div>
+          <label for="machine">Testing Machine</label>
+          <select id="machine">
+            <option value="BeatO App">BeatO App</option>
+            <option value="Dr. Morepen GlucoOne">Dr. Morepen GlucoOne</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(-1)">Yesterday</button>
+          </div>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setNowTime()">Set Now</button>
+          </div>
+        </div>
+        <div>
+          <label for="type">Meal / Context</label>
+          <select id="type">
+            <option value="Fasting">Fasting / Empty Stomach</option>
+            <option value="Pre Breakfast">Pre Breakfast</option>
+            <option value="Post Breakfast">Post Breakfast</option>
+            <option value="Pre Lunch">Pre Lunch</option>
+            <option value="Post Lunch">Post Lunch</option>
+            <option value="Pre Dinner">Pre Dinner</option>
+            <option value="Post Dinner">Post Dinner</option>
+            <option value="Random">Random / Any Time</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Medicine, food, feeling..." />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addRecord()">Save Reading</button>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="card">
+      <h2>Blood Sugar Trend (mg/dL)</h2>
+      <div class="chart-box"><canvas id="bgChart"></canvas></div>
+    </div>
+
+    <!-- Import / Export & GitHub Sync -->
+    <div class="card">
+      <h2>Import / Export & GitHub Sync</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="importFile">Import CSV / Excel / JSON</label>
+          <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" onchange="handleImport(event)" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>GitHub Owner/Repo</label><input id="ghRepo" placeholder="username/repo-name" /></div>
+        <div><label>File Path in Repo</label><input id="ghPath" value="data/blood_sugar.json" /></div>
+        <div><label>GitHub Token (PAT)</label><input id="ghToken" type="password" placeholder="ghp_..." /></div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn" onclick="pushToGitHub()">Push to GitHub</button>
+          <button class="btn-outline" onclick="pullFromGitHub()">Pull from GitHub</button>
+        </div>
+      </div>
+      <div id="syncStatus" class="status-msg"></div>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+      <h2>
+        <span>Recorded History</span>
+        <button class="btn-outline btn-sm" onclick="clearAll()">Clear All</button>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Value</th><th>Status</th><th>Context</th><th>Machine</th><th>Action</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rakesh_bg_records_v2';
+    const GH_CFG_KEY = 'rakesh_bg_gh_cfg';
+
+    // Pre-loaded BeatO CSV readings from user_health_records_bg_trends.csv
+    const SEED_RECORDS = [
+      { id: 'seed-1', date: '2026-10-08', time: '10:48', value: 208, type: 'Post Breakfast', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-2', date: '2026-11-02', time: '08:34', value: 153, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-3', date: '2026-11-17', time: '07:20', value: 191, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-4', date: '2026-11-22', time: '12:52', value: 298, type: 'Post Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-5', date: '2026-11-22', time: '12:53', value: 256, type: 'Pre Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-6', date: '2026-12-22', time: '08:45', value: 181, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' }
+    ];
+
+    let records = [];
+    let chart = null;
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      } else {
+        records = JSON.parse(raw);
+      }
+      // Ensure seed records aren't lost if empty on first boot
+      if (records.length === 0) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      }
+    }
+
+    function saveRecords() {
+      records.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getStatus(val, type) {
+      if (val < 70) return { label: 'LOW', cls: 'b-low' };
+      const isFasting = /fasting|pre/i.test(type);
+      if (isFasting) {
+        if (val <= 100) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 125) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      } else {
+        if (val <= 140) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 180) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      }
+    }
+
+    function setQuickDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('date').value = d.toISOString().split('T')[0];
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('time').value = `${hh}:${mm}`;
+    }
+
+    function addRecord() {
+      const value = Number(document.getElementById('value').value);
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const type = document.getElementById('type').value;
+      const machine = document.getElementById('machine').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!value || value < 20 || value > 600 || !date || !time) {
+        alert('Please enter a valid glucose value (20–600 mg/dL), date, and time.');
+        return;
+      }
+      records.push({ id: 'id-' + Date.now(), date, time, value, type, machine, notes });
+      saveRecords();
+      document.getElementById('value').value = '';
+      document.getElementById('notes').value = '';
+      render();
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      render();
+    }
+
+    function clearAll() {
+      if (confirm('Clear all local readings?')) {
+        records = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        render();
+      }
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      return str;
+    }
+
+    function normalizeTime(str) {
+      if (!str) return '08:00';
+      const match = String(str).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return '08:00';
+      return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
+    }
+
+    function handleImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let added = 0;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const key = `${item.date}|${item.time}|${item.value}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ ...item, id: item.id || ('imp-' + Math.random().toString(36).slice(2)) });
+                added++;
+              }
+            });
+          }
+        } else {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          rows.forEach(row => {
+            const val = Number(row['Value (mg/dL)'] || row['Value'] || row['value'] || row['Glucose']);
+            const dt = parseDateToISO(row['Date'] || row['date']);
+            const tm = normalizeTime(row['Time'] || row['time']);
+            const tp = row['Type'] || row['type'] || row['Context'] || 'Random';
+            const mc = row['Machine'] || row['machine'] || 'BeatO App';
+            if (val && dt) {
+              const key = `${dt}|${tm}|${val}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ id: 'imp-' + Math.random().toString(36).slice(2), date: dt, time: tm, value: val, type: tp, machine: mc, notes: 'Imported' });
+                added++;
+              }
+            }
+          });
+        }
+        saveRecords();
+        render();
+        setStatus(`Imported ${added} new reading(s).`);
+      };
+      if (file.name.endsWith('.json')) reader.readAsText(file);
+      else reader.readAsBinaryString(file);
+    }
+
+    function exportCSV() {
+      const header = 'Date,Time,Value (mg/dL),Type,Machine,Status,Notes\n';
+      const rows = records.map(r => {
+        const st = getStatus(r.value, r.type).label;
+        return `${r.date},${r.time},${r.value},"${r.type}","${r.machine}",${st},"${(r.notes||'').replace(/"/g,'""')}"`;
+      }).join('\n');
+      downloadFile('blood_sugar_records.csv', header + rows, 'text/csv');
+    }
+
+    function exportJSON() {
+      downloadFile('blood_sugar_records.json', JSON.stringify(records, null, 2), 'application/json');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    function saveGhCfg() {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      }));
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
+
+    async function pushToGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const body = {
+          message: `Update blood sugar records (${new Date().toISOString()})`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(records, null, 2)))),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (putRes.ok) setStatus('Pushed successfully to GitHub!');
+        else setStatus('GitHub push failed: ' + putRes.status);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    async function pullFromGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        if (!res.ok) return setStatus('Pull failed: ' + res.status);
+        const json = await res.json();
+        records = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, '')))));
+        saveRecords();
+        render();
+        setStatus('Pulled successfully from GitHub!');
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function render() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = records.map(r => {
+        const st = getStatus(r.value, r.type);
+        return `<tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td><strong>${r.value}</strong> mg/dL</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td>${r.type}</td>
+          <td>${r.machine}</td>
+          <td><button class="btn-outline btn-sm" onclick="deleteRecord('${r.id}')">Delete</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('statCount').textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.value, 0) / records.length);
+        const a1c = ((avg + 46.7) / 28.7).toFixed(1);
+        document.getElementById('statAvg').textContent = avg;
+        document.getElementById('statA1c').textContent = a1c + '%';
+
+        const fasting = records.filter(r => /fasting/i.test(r.type));
+        document.getElementById('statFasting').textContent = fasting.length
+          ? Math.round(fasting.reduce((s, r) => s + r.value, 0) / fasting.length) : '-';
+
+        const beato = records.filter(r => /beato/i.test(r.machine));
+        document.getElementById('statBeato').textContent = beato.length
+          ? Math.round(beato.reduce((s, r) => s + r.value, 0) / beato.length) : '-';
+
+        const morepen = records.filter(r => /morepen/i.test(r.machine));
+        document.getElementById('statMorepen').textContent = morepen.length
+          ? Math.round(morepen.reduce((s, r) => s + r.value, 0) / morepen.length) : '-';
+      }
+
+      const sortedAsc = [...records].reverse();
+      const ctx = document.getElementById('bgChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedAsc.map(r => `${r.date} ${r.time}`),
+          datasets: [{
+            label: 'Blood Sugar (mg/dL)',
+            data: sortedAsc.map(r => r.value),
+            borderColor: '#ea580c',
+            backgroundColor: 'rgba(234,88,12,0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+    }
+
+    // Init
+    loadRecords();
+    setQuickDate(0);
+    setNowTime();
+    const savedCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    if (savedCfg.repo) document.getElementById('ghRepo').value = savedCfg.repo;
+    if (savedCfg.path) document.getElementById('ghPath').value = savedCfg.path;
+    if (savedCfg.token) document.getElementById('ghToken').value = savedCfg.token;
+    render();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Sugar Tracker — Rakesh Sahu</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --low: #2563eb;
+      --normal: #16a34a;
+      --high: #d97706;
+      --vhigh: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .mantra-banner {
+      background: linear-gradient(135deg, #9a3412, #ea580c, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 4px 12px rgba(234,88,12,0.25);
+    }
+    .mantra-banner h1 { font-size: 1.5rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .mantra-banner p { font-size: 0.9rem; line-height: 1.45; opacity: 0.96; max-width: 680px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; border-radius: 8px; }
+    .quick-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: #fff; display: inline-block; }
+    .b-low { background: var(--low); }
+    .b-normal { background: var(--normal); }
+    .b-high { background: var(--high); }
+    .b-vhigh { background: var(--vhigh); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="mantra-banner">
+    <h1>ॐ हनुमंते नमः</h1>
+    <p>हे भगवान, मेरा जो भी शारीरिक तकलीफ और मानसिक तकलीफ है, वह सब जल्दी ही ठीक हो जाए। मुझे उत्तम स्वास्थ्य, शक्ति और शांति प्रदान करें।</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Overview -->
+    <div class="card">
+      <h2>Health Summary</h2>
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Total Readings</div></div>
+        <div class="stat-box"><div class="stat-val" id="statAvg">-</div><div class="stat-lbl">Avg (mg/dL)</div></div>
+        <div class="stat-box"><div class="stat-val" id="statA1c">-</div><div class="stat-lbl">Est. HbA1c %</div></div>
+        <div class="stat-box"><div class="stat-val" id="statFasting">-</div><div class="stat-lbl">Avg Fasting</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBeato">-</div><div class="stat-lbl">BeatO Avg</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMorepen">-</div><div class="stat-lbl">Dr. Morepen Avg</div></div>
+      </div>
+    </div>
+
+    <!-- Add Reading Form -->
+    <div class="card">
+      <h2>Log Blood Sugar Reading</h2>
+      <div class="grid-2">
+        <div>
+          <label for="value">Reading (mg/dL)</label>
+          <input type="number" id="value" placeholder="e.g. 120" min="20" max="600" />
+        </div>
+        <div>
+          <label for="machine">Testing Machine</label>
+          <select id="machine">
+            <option value="BeatO App">BeatO App</option>
+            <option value="Dr. Morepen GlucoOne">Dr. Morepen GlucoOne</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(-1)">Yesterday</button>
+          </div>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setNowTime()">Set Now</button>
+          </div>
+        </div>
+        <div>
+          <label for="type">Meal / Context</label>
+          <select id="type">
+            <option value="Fasting">Fasting / Empty Stomach</option>
+            <option value="Pre Breakfast">Pre Breakfast</option>
+            <option value="Post Breakfast">Post Breakfast</option>
+            <option value="Pre Lunch">Pre Lunch</option>
+            <option value="Post Lunch">Post Lunch</option>
+            <option value="Pre Dinner">Pre Dinner</option>
+            <option value="Post Dinner">Post Dinner</option>
+            <option value="Random">Random / Any Time</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Medicine, food, feeling..." />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addRecord()">Save Reading</button>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="card">
+      <h2>Blood Sugar Trend (mg/dL)</h2>
+      <div class="chart-box"><canvas id="bgChart"></canvas></div>
+    </div>
+
+    <!-- Import / Export & GitHub Sync -->
+    <div class="card">
+      <h2>Import / Export & GitHub Sync</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="importFile">Import CSV / Excel / JSON</label>
+          <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" onchange="handleImport(event)" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>GitHub Owner/Repo</label><input id="ghRepo" placeholder="username/repo-name" /></div>
+        <div><label>File Path in Repo</label><input id="ghPath" value="data/blood_sugar.json" /></div>
+        <div><label>GitHub Token (PAT)</label><input id="ghToken" type="password" placeholder="ghp_..." /></div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn" onclick="pushToGitHub()">Push to GitHub</button>
+          <button class="btn-outline" onclick="pullFromGitHub()">Pull from GitHub</button>
+        </div>
+      </div>
+      <div id="syncStatus" class="status-msg"></div>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+      <h2>
+        <span>Recorded History</span>
+        <button class="btn-outline btn-sm" onclick="clearAll()">Clear All</button>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Value</th><th>Status</th><th>Context</th><th>Machine</th><th>Action</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rakesh_bg_records_v2';
+    const GH_CFG_KEY = 'rakesh_bg_gh_cfg';
+
+    // Pre-loaded BeatO CSV readings from user_health_records_bg_trends.csv
+    const SEED_RECORDS = [
+      { id: 'seed-1', date: '2026-10-08', time: '10:48', value: 208, type: 'Post Breakfast', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-2', date: '2026-11-02', time: '08:34', value: 153, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-3', date: '2026-11-17', time: '07:20', value: 191, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-4', date: '2026-11-22', time: '12:52', value: 298, type: 'Post Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-5', date: '2026-11-22', time: '12:53', value: 256, type: 'Pre Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-6', date: '2026-12-22', time: '08:45', value: 181, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' }
+    ];
+
+    let records = [];
+    let chart = null;
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      } else {
+        records = JSON.parse(raw);
+      }
+      // Ensure seed records aren't lost if empty on first boot
+      if (records.length === 0) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      }
+    }
+
+    function saveRecords() {
+      records.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getStatus(val, type) {
+      if (val < 70) return { label: 'LOW', cls: 'b-low' };
+      const isFasting = /fasting|pre/i.test(type);
+      if (isFasting) {
+        if (val <= 100) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 125) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      } else {
+        if (val <= 140) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 180) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      }
+    }
+
+    function setQuickDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('date').value = d.toISOString().split('T')[0];
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('time').value = `${hh}:${mm}`;
+    }
+
+    function addRecord() {
+      const value = Number(document.getElementById('value').value);
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const type = document.getElementById('type').value;
+      const machine = document.getElementById('machine').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!value || value < 20 || value > 600 || !date || !time) {
+        alert('Please enter a valid glucose value (20–600 mg/dL), date, and time.');
+        return;
+      }
+      records.push({ id: 'id-' + Date.now(), date, time, value, type, machine, notes });
+      saveRecords();
+      document.getElementById('value').value = '';
+      document.getElementById('notes').value = '';
+      render();
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      render();
+    }
+
+    function clearAll() {
+      if (confirm('Clear all local readings?')) {
+        records = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        render();
+      }
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      return str;
+    }
+
+    function normalizeTime(str) {
+      if (!str) return '08:00';
+      const match = String(str).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return '08:00';
+      return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
+    }
+
+    function handleImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let added = 0;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const key = `${item.date}|${item.time}|${item.value}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ ...item, id: item.id || ('imp-' + Math.random().toString(36).slice(2)) });
+                added++;
+              }
+            });
+          }
+        } else {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          rows.forEach(row => {
+            const val = Number(row['Value (mg/dL)'] || row['Value'] || row['value'] || row['Glucose']);
+            const dt = parseDateToISO(row['Date'] || row['date']);
+            const tm = normalizeTime(row['Time'] || row['time']);
+            const tp = row['Type'] || row['type'] || row['Context'] || 'Random';
+            const mc = row['Machine'] || row['machine'] || 'BeatO App';
+            if (val && dt) {
+              const key = `${dt}|${tm}|${val}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ id: 'imp-' + Math.random().toString(36).slice(2), date: dt, time: tm, value: val, type: tp, machine: mc, notes: 'Imported' });
+                added++;
+              }
+            }
+          });
+        }
+        saveRecords();
+        render();
+        setStatus(`Imported ${added} new reading(s).`);
+      };
+      if (file.name.endsWith('.json')) reader.readAsText(file);
+      else reader.readAsBinaryString(file);
+    }
+
+    function exportCSV() {
+      const header = 'Date,Time,Value (mg/dL),Type,Machine,Status,Notes\n';
+      const rows = records.map(r => {
+        const st = getStatus(r.value, r.type).label;
+        return `${r.date},${r.time},${r.value},"${r.type}","${r.machine}",${st},"${(r.notes||'').replace(/"/g,'""')}"`;
+      }).join('\n');
+      downloadFile('blood_sugar_records.csv', header + rows, 'text/csv');
+    }
+
+    function exportJSON() {
+      downloadFile('blood_sugar_records.json', JSON.stringify(records, null, 2), 'application/json');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    function saveGhCfg() {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      }));
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
+
+    async function pushToGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const body = {
+          message: `Update blood sugar records (${new Date().toISOString()})`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(records, null, 2)))),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (putRes.ok) setStatus('Pushed successfully to GitHub!');
+        else setStatus('GitHub push failed: ' + putRes.status);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    async function pullFromGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        if (!res.ok) return setStatus('Pull failed: ' + res.status);
+        const json = await res.json();
+        records = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, '')))));
+        saveRecords();
+        render();
+        setStatus('Pulled successfully from GitHub!');
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function render() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = records.map(r => {
+        const st = getStatus(r.value, r.type);
+        return `<tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td><strong>${r.value}</strong> mg/dL</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td>${r.type}</td>
+          <td>${r.machine}</td>
+          <td><button class="btn-outline btn-sm" onclick="deleteRecord('${r.id}')">Delete</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('statCount').textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.value, 0) / records.length);
+        const a1c = ((avg + 46.7) / 28.7).toFixed(1);
+        document.getElementById('statAvg').textContent = avg;
+        document.getElementById('statA1c').textContent = a1c + '%';
+
+        const fasting = records.filter(r => /fasting/i.test(r.type));
+        document.getElementById('statFasting').textContent = fasting.length
+          ? Math.round(fasting.reduce((s, r) => s + r.value, 0) / fasting.length) : '-';
+
+        const beato = records.filter(r => /beato/i.test(r.machine));
+        document.getElementById('statBeato').textContent = beato.length
+          ? Math.round(beato.reduce((s, r) => s + r.value, 0) / beato.length) : '-';
+
+        const morepen = records.filter(r => /morepen/i.test(r.machine));
+        document.getElementById('statMorepen').textContent = morepen.length
+          ? Math.round(morepen.reduce((s, r) => s + r.value, 0) / morepen.length) : '-';
+      }
+
+      const sortedAsc = [...records].reverse();
+      const ctx = document.getElementById('bgChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedAsc.map(r => `${r.date} ${r.time}`),
+          datasets: [{
+            label: 'Blood Sugar (mg/dL)',
+            data: sortedAsc.map(r => r.value),
+            borderColor: '#ea580c',
+            backgroundColor: 'rgba(234,88,12,0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+    }
+
+    // Init
+    loadRecords();
+    setQuickDate(0);
+    setNowTime();
+    const savedCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    if (savedCfg.repo) document.getElementById('ghRepo').value = savedCfg.repo;
+    if (savedCfg.path) document.getElementById('ghPath').value = savedCfg.path;
+    if (savedCfg.token) document.getElementById('ghToken').value = savedCfg.token;
+    render();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Sugar Tracker — Rakesh Sahu</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --low: #2563eb;
+      --normal: #16a34a;
+      --high: #d97706;
+      --vhigh: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .mantra-banner {
+      background: linear-gradient(135deg, #9a3412, #ea580c, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 4px 12px rgba(234,88,12,0.25);
+    }
+    .mantra-banner h1 { font-size: 1.5rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .mantra-banner p { font-size: 0.9rem; line-height: 1.45; opacity: 0.96; max-width: 680px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; border-radius: 8px; }
+    .quick-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: #fff; display: inline-block; }
+    .b-low { background: var(--low); }
+    .b-normal { background: var(--normal); }
+    .b-high { background: var(--high); }
+    .b-vhigh { background: var(--vhigh); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="mantra-banner">
+    <h1>ॐ हनुमंते नमः</h1>
+    <p>हे भगवान, मेरा जो भी शारीरिक तकलीफ और मानसिक तकलीफ है, वह सब जल्दी ही ठीक हो जाए। मुझे उत्तम स्वास्थ्य, शक्ति और शांति प्रदान करें।</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Overview -->
+    <div class="card">
+      <h2>Health Summary</h2>
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Total Readings</div></div>
+        <div class="stat-box"><div class="stat-val" id="statAvg">-</div><div class="stat-lbl">Avg (mg/dL)</div></div>
+        <div class="stat-box"><div class="stat-val" id="statA1c">-</div><div class="stat-lbl">Est. HbA1c %</div></div>
+        <div class="stat-box"><div class="stat-val" id="statFasting">-</div><div class="stat-lbl">Avg Fasting</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBeato">-</div><div class="stat-lbl">BeatO Avg</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMorepen">-</div><div class="stat-lbl">Dr. Morepen Avg</div></div>
+      </div>
+    </div>
+
+    <!-- Add Reading Form -->
+    <div class="card">
+      <h2>Log Blood Sugar Reading</h2>
+      <div class="grid-2">
+        <div>
+          <label for="value">Reading (mg/dL)</label>
+          <input type="number" id="value" placeholder="e.g. 120" min="20" max="600" />
+        </div>
+        <div>
+          <label for="machine">Testing Machine</label>
+          <select id="machine">
+            <option value="BeatO App">BeatO App</option>
+            <option value="Dr. Morepen GlucoOne">Dr. Morepen GlucoOne</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(-1)">Yesterday</button>
+          </div>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setNowTime()">Set Now</button>
+          </div>
+        </div>
+        <div>
+          <label for="type">Meal / Context</label>
+          <select id="type">
+            <option value="Fasting">Fasting / Empty Stomach</option>
+            <option value="Pre Breakfast">Pre Breakfast</option>
+            <option value="Post Breakfast">Post Breakfast</option>
+            <option value="Pre Lunch">Pre Lunch</option>
+            <option value="Post Lunch">Post Lunch</option>
+            <option value="Pre Dinner">Pre Dinner</option>
+            <option value="Post Dinner">Post Dinner</option>
+            <option value="Random">Random / Any Time</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Medicine, food, feeling..." />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addRecord()">Save Reading</button>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="card">
+      <h2>Blood Sugar Trend (mg/dL)</h2>
+      <div class="chart-box"><canvas id="bgChart"></canvas></div>
+    </div>
+
+    <!-- Import / Export & GitHub Sync -->
+    <div class="card">
+      <h2>Import / Export & GitHub Sync</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="importFile">Import CSV / Excel / JSON</label>
+          <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" onchange="handleImport(event)" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>GitHub Owner/Repo</label><input id="ghRepo" placeholder="username/repo-name" /></div>
+        <div><label>File Path in Repo</label><input id="ghPath" value="data/blood_sugar.json" /></div>
+        <div><label>GitHub Token (PAT)</label><input id="ghToken" type="password" placeholder="ghp_..." /></div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn" onclick="pushToGitHub()">Push to GitHub</button>
+          <button class="btn-outline" onclick="pullFromGitHub()">Pull from GitHub</button>
+        </div>
+      </div>
+      <div id="syncStatus" class="status-msg"></div>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+      <h2>
+        <span>Recorded History</span>
+        <button class="btn-outline btn-sm" onclick="clearAll()">Clear All</button>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Value</th><th>Status</th><th>Context</th><th>Machine</th><th>Action</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rakesh_bg_records_v2';
+    const GH_CFG_KEY = 'rakesh_bg_gh_cfg';
+
+    // Pre-loaded BeatO CSV readings from user_health_records_bg_trends.csv
+    const SEED_RECORDS = [
+      { id: 'seed-1', date: '2026-10-08', time: '10:48', value: 208, type: 'Post Breakfast', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-2', date: '2026-11-02', time: '08:34', value: 153, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-3', date: '2026-11-17', time: '07:20', value: 191, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-4', date: '2026-11-22', time: '12:52', value: 298, type: 'Post Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-5', date: '2026-11-22', time: '12:53', value: 256, type: 'Pre Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-6', date: '2026-12-22', time: '08:45', value: 181, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' }
+    ];
+
+    let records = [];
+    let chart = null;
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      } else {
+        records = JSON.parse(raw);
+      }
+      // Ensure seed records aren't lost if empty on first boot
+      if (records.length === 0) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      }
+    }
+
+    function saveRecords() {
+      records.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getStatus(val, type) {
+      if (val < 70) return { label: 'LOW', cls: 'b-low' };
+      const isFasting = /fasting|pre/i.test(type);
+      if (isFasting) {
+        if (val <= 100) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 125) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      } else {
+        if (val <= 140) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 180) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      }
+    }
+
+    function setQuickDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('date').value = d.toISOString().split('T')[0];
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('time').value = `${hh}:${mm}`;
+    }
+
+    function addRecord() {
+      const value = Number(document.getElementById('value').value);
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const type = document.getElementById('type').value;
+      const machine = document.getElementById('machine').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!value || value < 20 || value > 600 || !date || !time) {
+        alert('Please enter a valid glucose value (20–600 mg/dL), date, and time.');
+        return;
+      }
+      records.push({ id: 'id-' + Date.now(), date, time, value, type, machine, notes });
+      saveRecords();
+      document.getElementById('value').value = '';
+      document.getElementById('notes').value = '';
+      render();
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      render();
+    }
+
+    function clearAll() {
+      if (confirm('Clear all local readings?')) {
+        records = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        render();
+      }
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      return str;
+    }
+
+    function normalizeTime(str) {
+      if (!str) return '08:00';
+      const match = String(str).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return '08:00';
+      return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
+    }
+
+    function handleImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let added = 0;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const key = `${item.date}|${item.time}|${item.value}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ ...item, id: item.id || ('imp-' + Math.random().toString(36).slice(2)) });
+                added++;
+              }
+            });
+          }
+        } else {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          rows.forEach(row => {
+            const val = Number(row['Value (mg/dL)'] || row['Value'] || row['value'] || row['Glucose']);
+            const dt = parseDateToISO(row['Date'] || row['date']);
+            const tm = normalizeTime(row['Time'] || row['time']);
+            const tp = row['Type'] || row['type'] || row['Context'] || 'Random';
+            const mc = row['Machine'] || row['machine'] || 'BeatO App';
+            if (val && dt) {
+              const key = `${dt}|${tm}|${val}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ id: 'imp-' + Math.random().toString(36).slice(2), date: dt, time: tm, value: val, type: tp, machine: mc, notes: 'Imported' });
+                added++;
+              }
+            }
+          });
+        }
+        saveRecords();
+        render();
+        setStatus(`Imported ${added} new reading(s).`);
+      };
+      if (file.name.endsWith('.json')) reader.readAsText(file);
+      else reader.readAsBinaryString(file);
+    }
+
+    function exportCSV() {
+      const header = 'Date,Time,Value (mg/dL),Type,Machine,Status,Notes\n';
+      const rows = records.map(r => {
+        const st = getStatus(r.value, r.type).label;
+        return `${r.date},${r.time},${r.value},"${r.type}","${r.machine}",${st},"${(r.notes||'').replace(/"/g,'""')}"`;
+      }).join('\n');
+      downloadFile('blood_sugar_records.csv', header + rows, 'text/csv');
+    }
+
+    function exportJSON() {
+      downloadFile('blood_sugar_records.json', JSON.stringify(records, null, 2), 'application/json');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    function saveGhCfg() {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      }));
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
+
+    async function pushToGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const body = {
+          message: `Update blood sugar records (${new Date().toISOString()})`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(records, null, 2)))),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (putRes.ok) setStatus('Pushed successfully to GitHub!');
+        else setStatus('GitHub push failed: ' + putRes.status);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    async function pullFromGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        if (!res.ok) return setStatus('Pull failed: ' + res.status);
+        const json = await res.json();
+        records = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, '')))));
+        saveRecords();
+        render();
+        setStatus('Pulled successfully from GitHub!');
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function render() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = records.map(r => {
+        const st = getStatus(r.value, r.type);
+        return `<tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td><strong>${r.value}</strong> mg/dL</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td>${r.type}</td>
+          <td>${r.machine}</td>
+          <td><button class="btn-outline btn-sm" onclick="deleteRecord('${r.id}')">Delete</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('statCount').textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.value, 0) / records.length);
+        const a1c = ((avg + 46.7) / 28.7).toFixed(1);
+        document.getElementById('statAvg').textContent = avg;
+        document.getElementById('statA1c').textContent = a1c + '%';
+
+        const fasting = records.filter(r => /fasting/i.test(r.type));
+        document.getElementById('statFasting').textContent = fasting.length
+          ? Math.round(fasting.reduce((s, r) => s + r.value, 0) / fasting.length) : '-';
+
+        const beato = records.filter(r => /beato/i.test(r.machine));
+        document.getElementById('statBeato').textContent = beato.length
+          ? Math.round(beato.reduce((s, r) => s + r.value, 0) / beato.length) : '-';
+
+        const morepen = records.filter(r => /morepen/i.test(r.machine));
+        document.getElementById('statMorepen').textContent = morepen.length
+          ? Math.round(morepen.reduce((s, r) => s + r.value, 0) / morepen.length) : '-';
+      }
+
+      const sortedAsc = [...records].reverse();
+      const ctx = document.getElementById('bgChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedAsc.map(r => `${r.date} ${r.time}`),
+          datasets: [{
+            label: 'Blood Sugar (mg/dL)',
+            data: sortedAsc.map(r => r.value),
+            borderColor: '#ea580c',
+            backgroundColor: 'rgba(234,88,12,0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+    }
+
+    // Init
+    loadRecords();
+    setQuickDate(0);
+    setNowTime();
+    const savedCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    if (savedCfg.repo) document.getElementById('ghRepo').value = savedCfg.repo;
+    if (savedCfg.path) document.getElementById('ghPath').value = savedCfg.path;
+    if (savedCfg.token) document.getElementById('ghToken').value = savedCfg.token;
+    render();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Sugar Tracker — Rakesh Sahu</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --low: #2563eb;
+      --normal: #16a34a;
+      --high: #d97706;
+      --vhigh: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .mantra-banner {
+      background: linear-gradient(135deg, #9a3412, #ea580c, #f59e0b);
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      box-shadow: 0 4px 12px rgba(234,88,12,0.25);
+    }
+    .mantra-banner h1 { font-size: 1.5rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .mantra-banner p { font-size: 0.9rem; line-height: 1.45; opacity: 0.96; max-width: 680px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; border-radius: 8px; }
+    .quick-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; color: #fff; display: inline-block; }
+    .b-low { background: var(--low); }
+    .b-normal { background: var(--normal); }
+    .b-high { background: var(--high); }
+    .b-vhigh { background: var(--vhigh); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .table-wrap { overflow-x: auto; }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; font-weight: 500; }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="mantra-banner">
+    <h1>ॐ हनुमंते नमः</h1>
+    <p>हे भगवान, मेरा जो भी शारीरिक तकलीफ और मानसिक तकलीफ है, वह सब जल्दी ही ठीक हो जाए। मुझे उत्तम स्वास्थ्य, शक्ति और शांति प्रदान करें।</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Overview -->
+    <div class="card">
+      <h2>Health Summary</h2>
+      <div class="grid-3">
+        <div class="stat-box"><div class="stat-val" id="statCount">0</div><div class="stat-lbl">Total Readings</div></div>
+        <div class="stat-box"><div class="stat-val" id="statAvg">-</div><div class="stat-lbl">Avg (mg/dL)</div></div>
+        <div class="stat-box"><div class="stat-val" id="statA1c">-</div><div class="stat-lbl">Est. HbA1c %</div></div>
+        <div class="stat-box"><div class="stat-val" id="statFasting">-</div><div class="stat-lbl">Avg Fasting</div></div>
+        <div class="stat-box"><div class="stat-val" id="statBeato">-</div><div class="stat-lbl">BeatO Avg</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMorepen">-</div><div class="stat-lbl">Dr. Morepen Avg</div></div>
+      </div>
+    </div>
+
+    <!-- Add Reading Form -->
+    <div class="card">
+      <h2>Log Blood Sugar Reading</h2>
+      <div class="grid-2">
+        <div>
+          <label for="value">Reading (mg/dL)</label>
+          <input type="number" id="value" placeholder="e.g. 120" min="20" max="600" />
+        </div>
+        <div>
+          <label for="machine">Testing Machine</label>
+          <select id="machine">
+            <option value="BeatO App">BeatO App</option>
+            <option value="Dr. Morepen GlucoOne">Dr. Morepen GlucoOne</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="btn-outline btn-sm" onclick="setQuickDate(-1)">Yesterday</button>
+          </div>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" />
+          <div class="quick-row">
+            <button type="button" class="btn-outline btn-sm" onclick="setNowTime()">Set Now</button>
+          </div>
+        </div>
+        <div>
+          <label for="type">Meal / Context</label>
+          <select id="type">
+            <option value="Fasting">Fasting / Empty Stomach</option>
+            <option value="Pre Breakfast">Pre Breakfast</option>
+            <option value="Post Breakfast">Post Breakfast</option>
+            <option value="Pre Lunch">Pre Lunch</option>
+            <option value="Post Lunch">Post Lunch</option>
+            <option value="Pre Dinner">Pre Dinner</option>
+            <option value="Post Dinner">Post Dinner</option>
+            <option value="Random">Random / Any Time</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Medicine, food, feeling..." />
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addRecord()">Save Reading</button>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="card">
+      <h2>Blood Sugar Trend (mg/dL)</h2>
+      <div class="chart-box"><canvas id="bgChart"></canvas></div>
+    </div>
+
+    <!-- Import / Export & GitHub Sync -->
+    <div class="card">
+      <h2>Import / Export & GitHub Sync</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="importFile">Import CSV / Excel / JSON</label>
+          <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.json" onchange="handleImport(event)" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-outline" onclick="exportJSON()">Export JSON</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>GitHub Owner/Repo</label><input id="ghRepo" placeholder="username/repo-name" /></div>
+        <div><label>File Path in Repo</label><input id="ghPath" value="data/blood_sugar.json" /></div>
+        <div><label>GitHub Token (PAT)</label><input id="ghToken" type="password" placeholder="ghp_..." /></div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn" onclick="pushToGitHub()">Push to GitHub</button>
+          <button class="btn-outline" onclick="pullFromGitHub()">Pull from GitHub</button>
+        </div>
+      </div>
+      <div id="syncStatus" class="status-msg"></div>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+      <h2>
+        <span>Recorded History</span>
+        <button class="btn-outline btn-sm" onclick="clearAll()">Clear All</button>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time</th><th>Value</th><th>Status</th><th>Context</th><th>Machine</th><th>Action</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'rakesh_bg_records_v2';
+    const GH_CFG_KEY = 'rakesh_bg_gh_cfg';
+
+    // Pre-loaded BeatO CSV readings from user_health_records_bg_trends.csv
+    const SEED_RECORDS = [
+      { id: 'seed-1', date: '2026-10-08', time: '10:48', value: 208, type: 'Post Breakfast', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-2', date: '2026-11-02', time: '08:34', value: 153, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-3', date: '2026-11-17', time: '07:20', value: 191, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-4', date: '2026-11-22', time: '12:52', value: 298, type: 'Post Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-5', date: '2026-11-22', time: '12:53', value: 256, type: 'Pre Lunch', machine: 'BeatO App', notes: 'Imported from BeatO CSV' },
+      { id: 'seed-6', date: '2026-12-22', time: '08:45', value: 181, type: 'Fasting', machine: 'BeatO App', notes: 'Imported from BeatO CSV' }
+    ];
+
+    let records = [];
+    let chart = null;
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      } else {
+        records = JSON.parse(raw);
+      }
+      // Ensure seed records aren't lost if empty on first boot
+      if (records.length === 0) {
+        records = [...SEED_RECORDS];
+        saveRecords();
+      }
+    }
+
+    function saveRecords() {
+      records.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function getStatus(val, type) {
+      if (val < 70) return { label: 'LOW', cls: 'b-low' };
+      const isFasting = /fasting|pre/i.test(type);
+      if (isFasting) {
+        if (val <= 100) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 125) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      } else {
+        if (val <= 140) return { label: 'NORMAL', cls: 'b-normal' };
+        if (val <= 180) return { label: 'HIGH', cls: 'b-high' };
+        return { label: 'VERY HIGH', cls: 'b-vhigh' };
+      }
+    }
+
+    function setQuickDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('date').value = d.toISOString().split('T')[0];
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('time').value = `${hh}:${mm}`;
+    }
+
+    function addRecord() {
+      const value = Number(document.getElementById('value').value);
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const type = document.getElementById('type').value;
+      const machine = document.getElementById('machine').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!value || value < 20 || value > 600 || !date || !time) {
+        alert('Please enter a valid glucose value (20–600 mg/dL), date, and time.');
+        return;
+      }
+      records.push({ id: 'id-' + Date.now(), date, time, value, type, machine, notes });
+      saveRecords();
+      document.getElementById('value').value = '';
+      document.getElementById('notes').value = '';
+      render();
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      render();
+    }
+
+    function clearAll() {
+      if (confirm('Clear all local readings?')) {
+        records = [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        render();
+      }
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      return str;
+    }
+
+    function normalizeTime(str) {
+      if (!str) return '08:00';
+      const match = String(str).match(/(\d{1,2}):(\d{2})/);
+      if (!match) return '08:00';
+      return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
+    }
+
+    function handleImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let added = 0;
+        if (file.name.endsWith('.json')) {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const key = `${item.date}|${item.time}|${item.value}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ ...item, id: item.id || ('imp-' + Math.random().toString(36).slice(2)) });
+                added++;
+              }
+            });
+          }
+        } else {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          rows.forEach(row => {
+            const val = Number(row['Value (mg/dL)'] || row['Value'] || row['value'] || row['Glucose']);
+            const dt = parseDateToISO(row['Date'] || row['date']);
+            const tm = normalizeTime(row['Time'] || row['time']);
+            const tp = row['Type'] || row['type'] || row['Context'] || 'Random';
+            const mc = row['Machine'] || row['machine'] || 'BeatO App';
+            if (val && dt) {
+              const key = `${dt}|${tm}|${val}`;
+              if (!records.some(r => `${r.date}|${r.time}|${r.value}` === key)) {
+                records.push({ id: 'imp-' + Math.random().toString(36).slice(2), date: dt, time: tm, value: val, type: tp, machine: mc, notes: 'Imported' });
+                added++;
+              }
+            }
+          });
+        }
+        saveRecords();
+        render();
+        setStatus(`Imported ${added} new reading(s).`);
+      };
+      if (file.name.endsWith('.json')) reader.readAsText(file);
+      else reader.readAsBinaryString(file);
+    }
+
+    function exportCSV() {
+      const header = 'Date,Time,Value (mg/dL),Type,Machine,Status,Notes\n';
+      const rows = records.map(r => {
+        const st = getStatus(r.value, r.type).label;
+        return `${r.date},${r.time},${r.value},"${r.type}","${r.machine}",${st},"${(r.notes||'').replace(/"/g,'""')}"`;
+      }).join('\n');
+      downloadFile('blood_sugar_records.csv', header + rows, 'text/csv');
+    }
+
+    function exportJSON() {
+      downloadFile('blood_sugar_records.json', JSON.stringify(records, null, 2), 'application/json');
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    function saveGhCfg() {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      }));
+    }
+
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
+
+    async function pushToGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+        const body = {
+          message: `Update blood sugar records (${new Date().toISOString()})`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(records, null, 2)))),
+          ...(sha ? { sha } : {})
+        };
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (putRes.ok) setStatus('Pushed successfully to GitHub!');
+        else setStatus('GitHub push failed: ' + putRes.status);
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    async function pullFromGitHub() {
+      saveGhCfg();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const path = document.getElementById('ghPath').value.trim();
+      const token = document.getElementById('ghToken').value.trim();
+      if (!repo || !path || !token) return setStatus('Enter GitHub repo, path, and PAT token.');
+      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        if (!res.ok) return setStatus('Pull failed: ' + res.status);
+        const json = await res.json();
+        records = JSON.parse(decodeURIComponent(escape(atob(json.content.replace(/\n/g, '')))));
+        saveRecords();
+        render();
+        setStatus('Pulled successfully from GitHub!');
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function render() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = records.map(r => {
+        const st = getStatus(r.value, r.type);
+        return `<tr>
+          <td>${r.date}</td>
+          <td>${r.time}</td>
+          <td><strong>${r.value}</strong> mg/dL</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td>${r.type}</td>
+          <td>${r.machine}</td>
+          <td><button class="btn-outline btn-sm" onclick="deleteRecord('${r.id}')">Delete</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('statCount').textContent = records.length;
+      if (records.length > 0) {
+        const avg = Math.round(records.reduce((s, r) => s + r.value, 0) / records.length);
+        const a1c = ((avg + 46.7) / 28.7).toFixed(1);
+        document.getElementById('statAvg').textContent = avg;
+        document.getElementById('statA1c').textContent = a1c + '%';
+
+        const fasting = records.filter(r => /fasting/i.test(r.type));
+        document.getElementById('statFasting').textContent = fasting.length
+          ? Math.round(fasting.reduce((s, r) => s + r.value, 0) / fasting.length) : '-';
+
+        const beato = records.filter(r => /beato/i.test(r.machine));
+        document.getElementById('statBeato').textContent = beato.length
+          ? Math.round(beato.reduce((s, r) => s + r.value, 0) / beato.length) : '-';
+
+        const morepen = records.filter(r => /morepen/i.test(r.machine));
+        document.getElementById('statMorepen').textContent = morepen.length
+          ? Math.round(morepen.reduce((s, r) => s + r.value, 0) / morepen.length) : '-';
+      }
+
+      const sortedAsc = [...records].reverse();
+      const ctx = document.getElementById('bgChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedAsc.map(r => `${r.date} ${r.time}`),
+          datasets: [{
+            label: 'Blood Sugar (mg/dL)',
+            data: sortedAsc.map(r => r.value),
+            borderColor: '#ea580c',
+            backgroundColor: 'rgba(234,88,12,0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false } }
+        }
+      });
+    }
+
+    // Init
+    loadRecords();
+    setQuickDate(0);
+    setNowTime();
+    const savedCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    if (savedCfg.repo) document.getElementById('ghRepo').value = savedCfg.repo;
+    if (savedCfg.path) document.getElementById('ghPath').value = savedCfg.path;
+    if (savedCfg.token) document.getElementById('ghToken').value = savedCfg.token;
+    render();
+  </script>
+</body>
+</html>
