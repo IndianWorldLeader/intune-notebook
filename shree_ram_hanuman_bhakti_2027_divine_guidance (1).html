@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3D0C0C">
+  <title>श्री राम एवं हनुमान भक्ति — 2027 दिव्य मार्गदर्शन</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Yatra One (grand devotional headings), Noto Serif Devanagari, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #240707;
+      --bg-maroon: #3D0C0C;
+      --saffron: #FF6F00;
+      --saffron-bright: #FF9800;
+      --gold: #FFD54F;
+      --gold-deep: #D4AF37;
+      --gold-soft: #FFF3CD;
+      --card-glass: rgba(58, 15, 15, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #5C1808 0%, #2D0A0A 45%, #160404 100%);
+      background-attachment: fixed;
+      color: #FFF8E7;
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-devanagari { font-family: 'Noto Serif Devanagari', serif; }
+    .font-yatra { font-family: 'Yatra One', 'Noto Serif Devanagari', serif; }
+
+    /* Hide scrollbar on tab bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Floating Sparks & Petals Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Glassmorphic 3D Sacred Card */
+    .sacred-3d-card {
+      background: linear-gradient(145deg, rgba(72, 18, 14, 0.82), rgba(38, 8, 8, 0.92));
+      border: 1px solid rgba(255, 213, 79, 0.42);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 243, 205, 0.25),
+        0 0 22px rgba(255, 111, 0, 0.14);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sacred-3d-card:hover {
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 243, 205, 0.4),
+        0 0 30px rgba(255, 160, 0, 0.25);
+    }
+
+    /* Gold Gradient Text */
+    .gold-text {
+      background: linear-gradient(180deg, #FFF5C0 0%, #FFD54F 48%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Header Sacred Bar */
+    .sanctum-header {
+      background: linear-gradient(180deg, rgba(61, 12, 12, 0.96) 0%, rgba(36, 7, 7, 0.92) 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 3D Pill Tab Navigation */
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FDE68A;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: all 0.22s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 152, 0, 0.2);
+      border-color: #FFD54F;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FF6F00 0%, #FFA000 100%);
+      color: #240707;
+      border-color: #FFE082;
+      box-shadow: 0 0 18px rgba(255, 152, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      font-weight: 700;
+    }
+
+    /* 3D Divine Frame with Halo */
+    .divine-frame-wrap {
+      perspective: 1000px;
+    }
+    .divine-frame {
+      position: relative;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(145deg, #FFE082, #D4AF37, #8D4B00, #FFD54F);
+      box-shadow:
+        0 0 35px rgba(255, 152, 0, 0.45),
+        0 18px 40px rgba(0, 0, 0, 0.7);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
+    }
+    .divine-frame-inner {
+      position: relative;
+      border-radius: 17px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #5E1A0C 0%, #1F0505 100%);
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Breathing Blessing Animation for Main Anjaneya Frame */
+    @keyframes divineBreathe {
+      0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 0 35px rgba(255, 152, 0, 0.5), 0 18px 40px rgba(0, 0, 0, 0.7); }
+      50% { transform: translateY(-7px) scale(1.015); box-shadow: 0 0 60px rgba(255, 213, 79, 0.78), 0 26px 50px rgba(0, 0, 0, 0.8); }
+    }
+    .blessing-breathe {
+      animation: divineBreathe 4.5s ease-in-out infinite;
+    }
+
+    /* Enhanced Photo Quality Glow Filter */
+    .divine-photo-enhance {
+      filter: contrast(1.08) saturate(1.15) brightness(1.05);
+      box-shadow: inset 0 0 24px rgba(255, 213, 79, 0.35);
+    }
+
+    /* Tab Hover Lift & Glow */
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FDE68A;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: all 0.22s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 160, 0, 0.28);
+      border-color: #FFE082;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 160, 0, 0.38);
+    }
+
+    /* Animated Golden Blessing Beam flowing from Lord's Hand to Family Names */
+    @keyframes beamFlow {
+      0% { background-position: 0% 0%; opacity: 0.75; }
+      50% { background-position: 0% 100%; opacity: 1; }
+      100% { background-position: 0% 200%; opacity: 0.75; }
+    }
+    .blessing-beam {
+      width: 68px;
+      height: 82px;
+      margin: -6px auto -8px auto;
+      background: linear-gradient(180deg, rgba(255, 235, 130, 0.95) 0%, rgba(255, 179, 0, 0.65) 45%, rgba(255, 213, 79, 0.15) 100%);
+      background-size: 100% 200%;
+      clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
+      filter: drop-shadow(0 0 18px rgba(255, 213, 79, 0.85));
+      animation: beamFlow 2.6s linear infinite;
+      position: relative;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    @keyframes familyGlowPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 193, 7, 0.25), inset 0 0 12px rgba(255, 213, 79, 0.12); border-color: rgba(255, 213, 79, 0.5); }
+      50% { box-shadow: 0 0 38px rgba(255, 213, 79, 0.62), inset 0 0 22px rgba(255, 213, 79, 0.28); border-color: #FFE082; }
+    }
+    .family-blessed-glow {
+      animation: familyGlowPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes orbDrop {
+      0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(78px) scale(1.1); opacity: 0; }
+    }
+    .blessing-orb {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #FFFDE7;
+      box-shadow: 0 0 12px #FFD54F, 0 0 20px #FF9800;
+      animation: orbDrop 2.2s ease-in infinite;
+    }
+    .halo-ring {
+      position: absolute;
+      inset: -16px;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(255, 213, 79, 0.4) 0%, rgba(255, 111, 0, 0.15) 55%, transparent 75%);
+      pointer-events: none;
+      animation: auraPulse 3.8s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    /* Flickering Diya Flame */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) rotate(-2deg); opacity: 0.95; }
+      25% { transform: scaleY(1.12) rotate(2deg); opacity: 1; }
+      50% { transform: scaleY(0.94) rotate(-1deg); opacity: 0.88; }
+      75% { transform: scaleY(1.08) rotate(1.5deg); opacity: 1; }
+    }
+    .diya-flame {
+      width: 18px;
+      height: 30px;
+      background: radial-gradient(ellipse at bottom, #FFFFFF 10%, #FFE082 40%, #FF6F00 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      box-shadow: 0 0 22px #FF9800, 0 0 42px #FFD54F;
+      animation: flameFlicker 0.9s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .diya-off .diya-flame { display: none; }
+
+    /* Jaap Counter Tactile 3D Button */
+    .jaap-3d-btn {
+      background: radial-gradient(circle at 30% 25%, #FFE082 0%, #FF9800 35%, #E65100 85%, #8D2B00 100%);
+      box-shadow:
+        0 14px 32px rgba(255, 111, 0, 0.45),
+        inset 0 3px 8px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .jaap-3d-btn:active {
+      transform: scale(0.93);
+      box-shadow: 0 6px 16px rgba(255, 111, 0, 0.35);
+    }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.25s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Cinematic Blessing Video Modal */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.12) translateY(-10px); }
+      100% { transform: scale(1) translateY(0px); }
+    }
+    .ken-burns-active {
+      animation: kenBurns 12s ease-in-out infinite;
+    }
+    @keyframes raysSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .divine-rays {
+      position: absolute;
+      width: 180vmax;
+      height: 180vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 213, 79, 0.16) 0deg 8deg,
+        transparent 8deg 22deg
+      );
+      animation: raysSpin 36s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].gold-slider {
+      accent-color: #FFA000;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.25);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      header, nav, .no-print, #audio-bar, #toast, #fx-canvas, #blessing-modal, #quick-fab {
+        display: none !important;
+      }
+      .tab-content { display: none !important; }
+      #tab-printable { display: block !important; }
+      .print-frame {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 3px double #B8860B !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- Background Golden Sparks & Falling Petals Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Sticky Top Sanctum Header -->
+  <header class="sanctum-header sticky top-0 z-40 no-print">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 via-orange-500 to-red-800 flex items-center justify-center text-xl font-bold text-[#240707] border-2 border-amber-200 shadow-lg shrink-0">
+          ॐ
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-xl font-yatra gold-text leading-tight truncate">श्री राम एवं हनुमान भक्ति</h1>
+          <p class="text-[11px] text-amber-200/90 leading-tight truncate">2027 दिव्य मार्गदर्शन • 3D दरबार • स्वर नियंत्रण</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="playShankhSound()" class="bg-gradient-to-r from-amber-300 to-orange-500 hover:brightness-110 text-[#240707] text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-xl shadow flex items-center gap-1 transition active:scale-95">
+          <span>🐚</span> <span class="hidden sm:inline">दिव्य शंखनाद</span>
+        </button>
+        <button onclick="playTempleBellChime()" class="bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-xs px-2.5 py-1.5 rounded-xl border border-amber-400/50 flex items-center gap-1 transition active:scale-95">
+          <span>🔔</span> <span class="hidden sm:inline">घंटी</span>
+        </button>
+        <button onclick="toggleVoicePanel()" class="bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-xs px-2.5 py-1.5 rounded-xl border border-amber-400/50 flex items-center gap-1 transition">
+          <span>🎙️</span> <span class="hidden sm:inline">आवाज़ व टोन</span>
+        </button>
+        <button onclick="switchTab('printable')" class="bg-white/10 hover:bg-white/20 text-amber-100 text-xs px-2.5 py-1.5 rounded-xl border border-amber-300/30 flex items-center gap-1 transition">
+          <span>🖨️</span> <span class="hidden sm:inline">प्रिंट</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Advanced Voice & Tone Control Panel -->
+    <div id="voice-panel" class="hidden border-t border-amber-400/30 bg-[#1B0505]/95 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-4 py-3 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-amber-300 flex items-center gap-1.5">
+            <span>🎙️</span> आवाज़, स्वर (टोन) और दिव्य संगीत सेटिंग्स
+          </h3>
+          <button onclick="toggleVoicePanel()" class="text-amber-200/80 hover:text-white text-xs px-2 py-0.5 rounded border border-amber-400/30">बंद करें ✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Voice Selector -->
+          <div class="space-y-1">
+            <label class="block text-[11px] text-amber-200/90 font-semibold">आवाज़ चुनें (Voice Selector)</label>
+            <select id="voice-select" onchange="saveVoiceSettings()" class="w-full bg-[#310C0C] text-amber-100 border border-amber-400/40 rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-amber-300">
+              <option value="">डिफ़ॉल्ट हिंदी आवाज़ लोड हो रही है...</option>
+            </select>
+          </div>
+
+          <!-- Pitch / Tone Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-amber-200/90 font-semibold">
+              <span>स्वर / पिच (Tone)</span>
+              <span id="pitch-val-label" class="text-amber-300">0.95</span>
+            </div>
+            <input id="pitch-slider" type="range" min="0.5" max="1.5" step="0.05" value="0.95" oninput="updateVoiceSliders()" class="gold-slider w-full">
+            <div class="flex gap-1.5 pt-0.5">
+              <button onclick="applyTonePreset(0.70, 0.78, 'गंभीर')" class="flex-1 text-[10px] py-1 rounded bg-amber-900/60 hover:bg-amber-700/70 text-amber-100 border border-amber-400/30">गंभीर (Deep)</button>
+              <button onclick="applyTonePreset(0.95, 0.84, 'शांत')" class="flex-1 text-[10px] py-1 rounded bg-amber-900/60 hover:bg-amber-700/70 text-amber-100 border border-amber-400/30">शांत (Calm)</button>
+              <button onclick="applyTonePreset(1.18, 0.96, 'तेजस्वी')" class="flex-1 text-[10px] py-1 rounded bg-amber-900/60 hover:bg-amber-700/70 text-amber-100 border border-amber-400/30">तेजस्वी</button>
+            </div>
+          </div>
+
+          <!-- Speed / Rate Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] text-amber-200/90 font-semibold">
+              <span>पाठ गति (Speed)</span>
+              <span id="rate-val-label" class="text-amber-300">0.84x</span>
+            </div>
+            <input id="rate-slider" type="range" min="0.6" max="1.3" step="0.02" value="0.84" oninput="updateVoiceSliders()" class="gold-slider w-full">
+            <div class="flex justify-between items-center pt-1 gap-2">
+              <span class="text-[11px] text-amber-200/90">संगीत वॉल्यूम</span>
+              <input id="music-vol-slider" type="range" min="0" max="1" step="0.05" value="0.35" oninput="updateMusicVolume()" class="gold-slider flex-1">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-amber-400/20">
+          <button onclick="testVoice()" class="text-xs bg-gradient-to-r from-orange-600 to-amber-500 text-[#240707] font-bold px-3.5 py-1.5 rounded-full shadow">
+            🔊 आवाज़ टेस्ट करें
+          </button>
+          <button onclick="playTempleBellChime()" class="text-xs bg-amber-900/60 hover:bg-amber-800 text-amber-100 px-3 py-1.5 rounded-full border border-amber-400/40">
+            🔔 घंटी बजाएँ
+          </button>
+          <button onclick="playShankhSound()" class="text-xs bg-amber-900/60 hover:bg-amber-800 text-amber-100 px-3 py-1.5 rounded-full border border-amber-400/40">
+            🐚 शंख नाद
+          </button>
+          <button id="panel-music-btn" onclick="toggleDroneMusic()" class="text-xs bg-amber-900/60 hover:bg-amber-800 text-amber-100 px-3 py-1.5 rounded-full border border-amber-400/40">
+            🎶 तानपुरा/ॐ: चालू
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Line Centered Tab Navigation Bar (NO Horizontal Scroll) -->
+    <nav class="bg-[#230606]/95 border-t border-amber-500/25">
+      <div class="max-w-5xl mx-auto px-2 py-2.5 flex flex-wrap justify-center gap-1.5 sm:gap-2" id="tab-nav">
+        <button data-tab="darbar" class="tab-btn active whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🛕 दिव्य दरबार
+        </button>
+        <button data-tab="ramcharit" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          📜 रामचरितमानस
+        </button>
+        <button data-tab="chalisa" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🙏 हनुमान चालीसा
+        </button>
+        <button data-tab="ashtak" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🔱 हनुमानाष्टक
+        </button>
+        <button data-tab="jaap" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          📿 108 जाप काउंटर
+        </button>
+        <button data-tab="job" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          💼 नौकरी व सफलता
+        </button>
+        <button data-tab="printable" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🖨️ प्रिंटेबल जाप
+        </button>
+        <button data-tab="ai2027" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🤖 2027 करियर AI
+        </button>
+        <button data-tab="sandhya" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🌸 संध्या व 2027
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="relative z-20 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 pb-32">
+
+    <!-- ==================== TAB 1: 3D DIVYA DARBAR & FAMILY DEVOTEES ==================== -->
+    <section id="tab-darbar" class="tab-content space-y-6">
+
+      <!-- Grand Sanctum Banner -->
+      <div class="text-center space-y-1.5 pt-1">
+        <p class="text-xs sm:text-sm tracking-widest text-amber-300 font-devanagari">॥ श्री गणेशाय नमः ॥ • ॥ श्री सीतारामचंद्राभ्यां नमः ॥</p>
+        <h2 class="text-2xl sm:text-4xl font-yatra gold-text leading-snug">श्री संकटमोचन हनुमान दिव्य दरबार</h2>
+        <p class="text-xs sm:text-sm text-amber-100/80 max-w-2xl mx-auto">अपनी तीनों पवित्र फ़ोटो नीचे के 3D गोल्डन फ़्रेम में जोड़ें — वे आपके मोबाइल/ब्राउज़र में सुरक्षित रहेंगी और हर दर्शन व आशीर्वाद वीडियो में दिखेंगी।</p>
+      </div>
+
+      <!-- 3D Three-Frame Hanuman Sanctum Altar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
+
+        <!-- Frame 2 (Left): पुष्प शृंगार -->
+        <div class="divine-frame-wrap order-2 md:order-1">
+          <div class="divine-frame tilt-card">
+            <div class="divine-frame-inner" id="hanuman-slot-2">
+              <div class="text-center p-4 space-y-2">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-orange-500 to-red-700 flex items-center justify-center shadow-[0_0_30px_rgba(255,152,0,0.6)] border-2 border-amber-200">
+                  <span class="text-5xl">🙏</span>
+                </div>
+                <p class="font-yatra text-lg gold-text">श्री अंजनेय जी</p>
+                <p class="text-[11px] text-amber-200/80">पुष्प शृंगार दर्शन</p>
+              </div>
+              <img id="img-hanuman-2" alt="हनुमान जी पुष्प शृंगार" class="hidden divine-photo-enhance absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-center">
+                <p class="text-xs font-bold text-amber-200">फ़ोटो 2 (पुष्प शृंगार)</p>
+                <label class="mt-1.5 inline-block cursor-pointer text-[11px] bg-amber-500/90 hover:bg-amber-400 text-[#240707] font-bold px-3 py-1 rounded-full shadow transition">
+                  📷 फ़ोटो बदलें / स्थायी सेव करें
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'hanuman2', 'img-hanuman-2', 'hanuman-slot-2')">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 1 (Center - Primary Animated Blessing Frame) -->
+        <div class="divine-frame-wrap order-1 md:order-2 md:-translate-y-4">
+          <div class="relative">
+            <div class="halo-ring"></div>
+            <div class="divine-frame blessing-breathe tilt-card">
+              <div class="divine-frame-inner" id="hanuman-slot-1">
+                <div class="text-center p-4 space-y-2">
+                  <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-yellow-200 via-orange-500 to-red-800 flex items-center justify-center shadow-[0_0_45px_rgba(255,213,79,0.75)] border-4 border-amber-200">
+                    <span class="text-6xl">ॐ</span>
+                  </div>
+                  <p class="font-yatra text-xl gold-text">संकटमोचन हनुमान</p>
+                  <p class="text-xs text-amber-200/90">अभय मुद्रा • दिव्य आशीर्वाद</p>
+                </div>
+                <img id="img-hanuman-1" alt="हनुमान जी अभय मुद्रा" class="hidden divine-photo-enhance absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3 text-center">
+                  <p class="text-xs font-bold text-amber-300">फ़ोटो 1 (अभय मुद्रा / दीप ज्योति)</p>
+                  <label class="mt-1.5 inline-block cursor-pointer text-[11px] bg-gradient-to-r from-amber-300 to-orange-500 text-[#240707] font-bold px-3.5 py-1 rounded-full shadow transition">
+                    📷 फ़ोटो बदलें / स्थायी सेव करें
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'hanuman1', 'img-hanuman-1', 'hanuman-slot-1')">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated 3D Diya Base right beneath center frame -->
+            <div id="main-diya" class="flex flex-col items-center -mt-3 relative z-10">
+              <div class="diya-flame"></div>
+              <div class="w-20 h-6 bg-gradient-to-b from-amber-500 via-amber-700 to-[#3E1C04] rounded-b-full border-t-2 border-amber-300 shadow-[0_6px_18px_rgba(255,152,0,0.6)]"></div>
+            </div>
+              <img id="img-hanuman-3" alt="हनुमान जी आरती दर्शन" class="hidden divine-photo-enhance absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-center">
+                <p class="text-xs font-bold text-amber-200">फ़ोटो 3 (आरती दर्शन)</p>
+                <label class="mt-1.5 inline-block cursor-pointer text-[11px] bg-amber-500/90 hover:bg-amber-400 text-[#240707] font-bold px-3 py-1 rounded-full shadow transition">
+                  📷 फ़ोटो बदलें / स्थायी सेव करें
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'hanuman3', 'img-hanuman-3', 'hanuman-slot-3')">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sanctum Primary Blessing Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button onclick="openBlessingVideo()" class="bg-gradient-to-r from-amber-300 via-orange-500 to-amber-500 hover:brightness-110 text-[#240707] font-bold text-sm px-6 py-3 rounded-full shadow-[0_0_25px_rgba(255,152,0,0.55)] flex items-center gap-2 transition active:scale-95">
+          <span>🎬</span> आशीर्वाद दर्शन वीडियो चलाएँ
+        </button>
+        <button onclick="playShankhSound()" class="bg-gradient-to-r from-yellow-200 via-amber-400 to-orange-500 hover:brightness-110 text-[#240707] font-bold text-sm px-5 py-3 rounded-full shadow-[0_0_22px_rgba(255,213,79,0.55)] flex items-center gap-2 transition active:scale-95">
+          <span>🐚</span> दिव्य शंखनाद बजाएँ
+        </button>
+        <button onclick="playTempleBellChime()" class="bg-amber-900/70 hover:bg-amber-800/80 text-amber-100 font-semibold text-sm px-5 py-3 rounded-full border border-amber-400/60 shadow flex items-center gap-2 transition active:scale-95">
+          <span>🔔</span> मंदिर घंटी
+        </button>
+        <button onclick="triggerFlowerShower()" class="bg-amber-900/70 hover:bg-amber-800/80 text-amber-100 font-semibold text-sm px-5 py-3 rounded-full border border-amber-400/60 shadow flex items-center gap-2 transition active:scale-95">
+          <span>🌸</span> पुष्प वर्षा
+        </button>
+        <button onclick="toggleDiya()" id="diya-toggle-btn" class="bg-amber-900/70 hover:bg-amber-800/80 text-amber-100 font-semibold text-sm px-5 py-3 rounded-full border border-amber-400/60 shadow flex items-center gap-2 transition active:scale-95">
+          <span>🪔</span> दिया: प्रज्वलित
+        </button>
+      </div>
+
+      <!-- ANIMATED GOLDEN BLESSING STREAM FROM LORD'S HAND TO FAMILY NAMES -->
+      <div class="relative flex flex-col items-center justify-center -mb-2 pointer-events-none">
+        <div class="blessing-beam relative">
+          <span class="blessing-orb" style="left: 44%; animation-delay: 0s;"></span>
+          <span class="blessing-orb" style="left: 28%; animation-delay: 0.7s;"></span>
+          <span class="blessing-orb" style="left: 62%; animation-delay: 1.3s;"></span>
+        </div>
+        <span class="text-[11px] font-bold tracking-wider text-amber-200 bg-[#3A0C0C]/90 px-3 py-0.5 rounded-full border border-amber-300/60 shadow-[0_0_15px_rgba(255,213,79,0.5)] -mt-3 z-20">
+          ✨ प्रभु का दिव्य आशीर्वाद ✨
+        </span>
+      </div>
+
+      <!-- DEDICATED FAMILY DEVOTEE HONOR SECTION -->
+      <div class="sacred-3d-card family-blessed-glow p-5 sm:p-6 border-2 border-amber-400/60">
+        <div class="text-center border-b border-amber-400/30 pb-3 mb-5">
+          <p class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">॥ भक्त सम्मान पत्र • परिवार दरबार ॥</p>
+          <h3 class="text-xl sm:text-2xl font-yatra gold-text mt-1">हमारे प्रमुख भक्त परिवार</h3>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <!-- Main Devotee Portrait: Rakesh Sahu -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="relative w-32 h-32 rounded-full p-1 bg-gradient-to-br from-amber-200 via-orange-500 to-yellow-600 shadow-[0_0_28px_rgba(255,193,7,0.55)]">
+              <div class="w-full h-full rounded-full overflow-hidden bg-[#2D0A0A] flex items-center justify-center relative">
+                <span id="devotee-fallback" class="text-5xl">🙏</span>
+                <img id="img-devotee-rakesh" alt="श्री राकेश साहू" class="hidden divine-photo-enhance absolute inset-0 w-full h-full object-cover">
+              </div>
+            </div>
+            <label class="mt-2.5 cursor-pointer text-[11px] bg-amber-500/90 hover:bg-amber-400 text-[#240707] font-bold px-3 py-1 rounded-full shadow">
+              📷 फ़ोटो बदलें / स्थायी सेव करें
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'devoteeRakesh', 'img-devotee-rakesh', null, 'devotee-fallback')">
+            </label>
+          </div>
+
+          <!-- Exact Requested 3-Line Family Hierarchy -->
+          <div class="flex-1 w-full space-y-3 text-center md:text-left">
+            <!-- Line 1: Parents -->
+            <div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/50 shadow-inner">
+              <p class="text-[11px] text-amber-300 font-semibold">माता-पिता (वरिष्ठ भक्त)</p>
+              <p class="font-devanagari font-bold text-base sm:text-lg text-white mt-0.5">
+                पूज्य पिताजी <span class="text-amber-300">श्री राम कुमार साहू</span> एवं उनकी धर्मपत्नी पूज्या माताजी <span class="text-amber-300">श्रीमती जमुना बाई साहू</span>
+              </p>
+            </div>
+            <!-- Line 2: Son & Daughter-in-law -->
+            <div class="p-3.5 rounded-xl bg-white/10 border border-amber-400/40 shadow-inner">
+              <p class="text-[11px] text-amber-300 font-semibold">पुत्र एवं पुत्रवधू</p>
+              <p class="font-devanagari font-bold text-base sm:text-lg text-white mt-0.5">
+                उनके सुपुत्र <span class="text-amber-300">श्री राकेश साहू</span> एवं धर्मपत्नी <span class="text-amber-300">श्रीमती संध्या साहू</span>
+              </p>
+            </div>
+            <!-- Line 3: Grandson / Son -->
+            <div class="p-3.5 rounded-xl bg-white/10 border border-amber-400/40 shadow-inner">
+              <p class="text-[11px] text-amber-300 font-semibold">सुपुत्र</p>
+              <p class="font-devanagari font-bold text-base sm:text-lg text-white mt-0.5">
+                हम दोनों के सुपुत्र <span class="text-amber-300">कियान एसआर</span>
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-gradient-to-r from-amber-900/45 via-orange-900/35 to-amber-900/45 border border-amber-400/35 text-center">
+              <p class="font-devanagari text-sm sm:text-base text-amber-100 leading-relaxed">
+                “हे प्रभु श्रीराम एवं संकटमोचन हनुमान जी, हमारे संपूर्ण परिवार पर सदैव अपनी कृपा, सुख, शांति, उत्तम स्वास्थ्य और समृद्धि की वर्षा बनाए रखें।”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: RAMCHARITMANAS ==================== -->
+    <section id="tab-ramcharit" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-yatra gold-text">॥ श्री रामचरितमानस सिद्ध चौपाइयाँ ॥</h2>
+            <p class="text-xs text-amber-200/80">धन, समृद्धि, नौकरी, स्वास्थ्य और मानसिक शांति हेतु विशेष पाठ</p>
+          </div>
+          <button onclick="playSectionAudio('ramcharit-all')" class="bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow flex items-center justify-center gap-1.5">
+            <span>🔊</span> सभी चौपाइयाँ सुनें
+          </button>
+        </div>
+      </div>
+      <div id="ramcharit-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: HANUMAN CHALISA ==================== -->
+    <section id="tab-chalisa" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-yatra gold-text">॥ श्री हनुमान चालीसा ॥</h2>
+            <p class="text-xs text-amber-200/80">संपूर्ण दोहा एवं 40 चौपाइयाँ — आपकी चुनी हुई आवाज़ व टोन में</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="playSectionAudio('chalisa')" class="bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow flex items-center gap-1.5">
+              <span>🔊</span> चालीसा सुनें
+            </button>
+            <button onclick="stopAllAudio()" class="bg-white/10 border border-amber-400/50 text-amber-200 text-xs font-semibold px-3 py-2 rounded-full">
+              ⏹️ रोकें
+            </button>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between text-[11px] text-amber-200 mb-1">
+            <span>पठन प्रगति</span>
+            <span id="chalisa-progress-text">0%</span>
+          </div>
+          <div class="w-full h-2 bg-black/40 rounded-full overflow-hidden border border-amber-400/30">
+            <div id="chalisa-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-orange-500 w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+      <div id="chalisa-text-container" class="sacred-3d-card p-5 space-y-4 text-center font-devanagari leading-relaxed text-base sm:text-lg text-amber-50"></div>
+    </section>
+
+    <!-- ==================== TAB 4: HANUMAN ASHTAK ==================== -->
+    <section id="tab-ashtak" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-yatra gold-text">॥ संकट मोचन हनुमानाष्टक ॥</h2>
+            <p class="text-xs text-amber-200/80">संकटों से मुक्ति एवं कार्य-सिद्धि हेतु गोस्वामी तुलसीदास कृत पाठ</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="playSectionAudio('ashtak')" class="bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow flex items-center gap-1.5">
+              <span>🔊</span> अष्टक सुनें
+            </button>
+            <button onclick="stopAllAudio()" class="bg-white/10 border border-amber-400/50 text-amber-200 text-xs font-semibold px-3 py-2 rounded-full">
+              ⏹️ रोकें
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="ashtak-text-container" class="sacred-3d-card p-5 space-y-5 text-center font-devanagari leading-relaxed text-base sm:text-lg text-amber-50"></div>
+    </section>
+
+    <!-- ==================== TAB 5: 108 JAAP COUNTER ==================== -->
+    <section id="tab-jaap" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-5 text-center">
+        <h2 class="text-xl font-yatra gold-text">॥ 108 जाप माला काउंटर ॥</h2>
+        <p class="text-xs text-amber-200/80 mt-0.5">अपना मंत्र चुनें और बड़े सुनहरे बटन पर टैप करके जाप गिनें</p>
+
+        <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/40">
+          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">सक्रिय जाप मंत्र</p>
+          <p id="active-mantra-text" class="text-2xl font-bold gold-text font-devanagari mt-1">ॐ हनुमते नमः</p>
+          <p id="active-mantra-benefit" class="text-xs text-amber-100/80 mt-1">नौकरी में सफलता, साहस और बाधा मुक्ति के लिए</p>
+        </div>
+
+        <div class="my-6 flex flex-col items-center justify-center">
+          <div class="relative w-56 h-56 flex items-center justify-center">
+            <svg class="w-56 h-56" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="88" stroke="rgba(255, 213, 79, 0.2)" stroke-width="10" fill="none" />
+              <circle id="jaap-ring" class="progress-ring__circle" cx="100" cy="100" r="88" stroke="#FFD54F" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="552.92" stroke-dashoffset="552.92" />
+            </svg>
+            <button id="jaap-tap-btn" onclick="incrementJaap()" class="jaap-3d-btn absolute w-40 h-40 rounded-full text-[#240707] flex flex-col items-center justify-center select-none cursor-pointer">
+              <span id="jaap-count-display" class="text-5xl font-bold leading-none">0</span>
+              <span class="text-xs font-semibold opacity-80 mt-1">/ 108</span>
+              <span class="text-[11px] mt-1 font-bold tracking-wide bg-black/20 text-white px-3 py-0.5 rounded-full">+ जाप</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 mt-4">
+            <button onclick="decrementJaap()" class="px-5 py-2.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 text-amber-100 font-bold text-sm border border-amber-400/40 active:scale-95 transition">
+              − एक घटाएँ
+            </button>
+            <button onclick="resetJaap()" class="px-5 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 text-red-200 font-semibold text-sm border border-red-400/40 active:scale-95 transition">
+              ↺ रीसेट
+            </button>
+          </div>
+
+          <div class="mt-4 flex items-center gap-4 text-xs text-amber-100 bg-black/30 px-4 py-2 rounded-full border border-amber-400/35">
+            <span>पूर्ण माला (आज): <strong id="mala-count" class="text-amber-300">0</strong></span>
+            <span>•</span>
+            <span>कुल जाप: <strong id="total-lifetime-jaap" class="text-amber-300">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sacred-3d-card p-4">
+        <h3 class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-1.5">
+          <span>✨</span> शीघ्र नौकरी व सफलता के 5 विशेष मंत्र (चुनने के लिए टैप करें)
+        </h3>
+        <div id="mantra-selector-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: JOB & SUCCESS CHAUPAIS ==================== -->
+    <section id="tab-job" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <h2 class="text-xl font-yatra gold-text">॥ नौकरी प्राप्ति एवं कार्य सिद्धि चौपाइयाँ ॥</h2>
+        <p class="text-xs text-amber-200/80 mt-1">इंटरव्यू में आत्मविश्वास, शीघ्र नौकरी और आजीविका वृद्धि हेतु विशेष पाठ</p>
+      </div>
+      <div id="job-chaupai-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 7: PRINTABLE DAILY JAAP ==================== -->
+    <section id="tab-printable" class="tab-content hidden space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 sacred-3d-card p-3">
+        <p class="text-xs text-amber-100">यह पत्रक प्रिंट या PDF सेव करने के लिए विशेष रूप से परिवार के नाम सहित सजाया गया है।</p>
+        <button onclick="window.print()" class="bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow flex items-center gap-1.5">
+          <span>🖨️</span> प्रिंट / PDF सेव करें
+        </button>
+      </div>
+
+      <div class="print-frame bg-white text-[#3D1414] rounded-2xl p-6 border-4 border-double border-[#B8860B] shadow-2xl">
+        <div class="text-center border-b-2 border-amber-300 pb-4 mb-5">
+          <p class="text-sm font-bold text-[#D84315] font-devanagari">॥ श्री गणेशाय नमः ॥ • ॥ श्री सीतारामचंद्राभ्यां नमः ॥</p>
+          <h2 class="text-2xl font-bold text-[#4A1C1C] font-devanagari mt-1">दैनिक सिद्ध जाप एवं परिवार कल्याण पत्रक</h2>
+          <div class="text-xs text-[#6B3E3E] mt-2 font-semibold space-y-0.5">
+            <p>पूज्य पिताजी श्री राम कुमार साहू एवं उनकी धर्मपत्नी पूज्या माताजी श्रीमती जमुना बाई साहू</p>
+            <p>उनके सुपुत्र श्री राकेश साहू एवं धर्मपत्नी श्रीमती संध्या साहू</p>
+            <p>हम दोनों के सुपुत्र कियान एसआर</p>
+          </div>
+        </div>
+        <div class="mt-6 pt-3 border-t border-amber-300 text-center text-xs text-[#6B3E3E]">
+          ॥ मंगल भवन अमंगल हारी। द्रवहु सो दसरथ अजिर बिहारी ॥
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: 2027 CAREER & SELF-LEARNING AI ==================== -->
+    <section id="tab-ai2027" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-yatra gold-text">🤖 2027 करियर एवं स्व-अध्ययन AI मार्गदर्शन</h2>
+          <button onclick="toggleProfileEdit()" class="text-xs bg-amber-500/20 text-amber-200 font-semibold px-3 py-1 rounded-full border border-amber-400/50">
+            ✏️ प्रोफ़ाइल बदलें
+          </button>
+        </div>
+
+        <div id="profile-view" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm bg-black/30 p-3.5 rounded-xl border border-amber-400/30">
+          <p><strong class="text-amber-300">नाम:</strong> <span id="view-name">Rakesh Kumar Sahu</span></p>
+          <p><strong class="text-amber-300">जन्म तिथि:</strong> <span id="view-dob">17 March 1992</span></p>
+          <p><strong class="text-amber-300">जन्म समय:</strong> <span id="view-tob">10:00 PM</span></p>
+          <p><strong class="text-amber-300">जन्म स्थान:</strong> <span id="view-pob">Gram Kosa, Nawagarh, Janjgir-Champa</span></p>
+          <p class="sm:col-span-2"><strong class="text-amber-300">लक्ष्य 2027:</strong> <span id="view-goal">IT / EUC / IAM Senior Role & Career Growth</span></p>
+        </div>
+
+        <div id="profile-edit" class="hidden space-y-2.5 mt-3 bg-black/40 p-3.5 rounded-xl border border-amber-400/40 text-xs sm:text-sm">
+          <div>
+            <label class="block text-amber-200 font-semibold mb-0.5">पूरा नाम</label>
+            <input id="input-name" type="text" class="w-full p-2 rounded-lg border border-amber-400/40 bg-[#2D0A0A] text-white">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-amber-200 font-semibold mb-0.5">जन्म तिथि</label>
+              <input id="input-dob" type="text" class="w-full p-2 rounded-lg border border-amber-400/40 bg-[#2D0A0A] text-white">
+            </div>
+            <div>
+              <label class="block text-amber-200 font-semibold mb-0.5">जन्म समय</label>
+              <input id="input-tob" type="text" class="w-full p-2 rounded-lg border border-amber-400/40 bg-[#2D0A0A] text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-amber-200 font-semibold mb-0.5">जन्म स्थान</label>
+            <input id="input-pob" type="text" class="w-full p-2 rounded-lg border border-amber-400/40 bg-[#2D0A0A] text-white">
+          </div>
+          <div>
+            <label class="block text-amber-200 font-semibold mb-0.5">2027 करियर लक्ष्य</label>
+            <input id="input-goal" type="text" class="w-full p-2 rounded-lg border border-amber-400/40 bg-[#2D0A0A] text-white">
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="saveProfile()" class="bg-amber-500 text-[#240707] px-4 py-1.5 rounded-lg font-bold">सेव करें</button>
+            <button onclick="toggleProfileEdit()" class="bg-white/10 text-amber-100 border border-amber-400/30 px-4 py-1.5 rounded-lg">रद्द करें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sacred-3d-card p-4">
+        <div class="flex items-center justify-between border-b border-amber-400/25 pb-2 mb-3">
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">आज का स्व-अपडेट मार्गदर्शन</span>
+          <span id="today-date-label" class="text-xs font-semibold text-amber-200/80">--</span>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <p><strong class="text-amber-300">आज का विशेष मंत्र:</strong> <span id="ai-today-mantra" class="font-devanagari font-bold text-lg text-white">ॐ हनुमते नमः</span></p>
+          <p><strong class="text-amber-300">शुभ रंग व दिशा:</strong> <span id="ai-lucky-note">केसरिया / पूर्व दिशा</span></p>
+          <p class="p-3.5 bg-black/30 rounded-xl border border-amber-400/30 text-xs sm:text-sm leading-relaxed">
+            <strong class="text-amber-300">💡 2027 करियर संकल्प (Affirmation):</strong><br>
+            <span id="ai-affirmation">मैं प्रतिदिन अपने तकनीकी कौशल और धैर्य को बढ़ा रहा हूँ। प्रभु श्रीराम की कृपा से 2027 में मेरे लिए श्रेष्ठ IT/EUC/IAM अवसर स्वतः खुल रहे हैं।</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="sacred-3d-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold text-amber-300">🧠 सेल्फ-लर्निंग एवं दैनिक अभ्यास ट्रैकर</h3>
+          <span class="text-xs font-bold text-[#240707] bg-amber-300 px-2.5 py-0.5 rounded-full">स्ट्रीक: <span id="habit-streak">0</span> दिन</span>
+        </div>
+        <div class="space-y-2 text-sm" id="habit-list">
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-amber-400/25 cursor-pointer">
+            <input type="checkbox" data-habit="jaap" onchange="updateHabits()" class="w-4 h-4 accent-amber-400">
+            <span>प्रातः 108 मंत्र जाप पूर्ण किया</span>
+          </label>
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-amber-400/25 cursor-pointer">
+            <input type="checkbox" data-habit="chaupai" onchange="updateHabits()" class="w-4 h-4 accent-amber-400">
+            <span>रामचरितमानस / हनुमान चालीसा पाठ किया</span>
+          </label>
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-amber-400/25 cursor-pointer">
+            <input type="checkbox" data-habit="skill" onchange="updateHabits()" class="w-4 h-4 accent-amber-400">
+            <span>2027 नौकरी हेतु 30 मिनट पढ़ाई/स्किल अभ्यास</span>
+          </label>
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/25 border border-amber-400/25 cursor-pointer">
+            <input type="checkbox" data-habit="apply" onchange="updateHabits()" class="w-4 h-4 accent-amber-400">
+            <span>इंटरव्यू तैयारी / सकारात्मक आत्मचिंतन</span>
+          </label>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button onclick="exportUserData()" class="text-xs bg-amber-500/20 hover:bg-amber-500/35 text-amber-100 font-semibold px-3 py-2 rounded-lg border border-amber-400/40">
+            📥 बैकअप डाउनलोड करें (JSON)
+          </button>
+          <button onclick="resetAllAppData()" class="text-xs bg-red-950/60 hover:bg-red-900/70 text-red-200 font-semibold px-3 py-2 rounded-lg border border-red-400/30">
+            🗑️ पूरा डेटा रीसेट करें
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: SANDHYA & 2027 ==================== -->
+    <section id="tab-sandhya" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-5">
+        <h2 class="text-xl font-yatra gold-text">🌸 संध्या साहू — शांति, परिवार कल्याण एवं करियर प्रार्थना</h2>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-amber-200/90">
+          <span><strong>नाम:</strong> Sandhya Sahu</span>
+          <span><strong>जन्म तिथि:</strong> 13 April 1989</span>
+        </div>
+        <div class="mt-3 p-4 bg-black/30 rounded-xl border border-amber-400/35 font-devanagari">
+          <p class="text-xs text-amber-300 font-semibold">दैनिक शांति एवं समृद्धि मंत्र:</p>
+          <p class="text-xl font-bold gold-text mt-1">ॐ श्रीं ह्रीं सरस्वत्यै नमः</p>
+          <p class="text-xs text-amber-100/90 mt-1">अर्थ: हे माँ सरस्वती! हमारे घर-परिवार में शांति, उत्तम स्वास्थ्य, शिक्षा और करियर के क्षेत्र में निरंतर उन्नति प्रदान करें।</p>
+        </div>
+      </div>
+
+      <div class="sacred-3d-card p-4">
+        <h3 class="text-lg font-yatra gold-text mb-3">📅 आगामी वर्ष 2027 — तिमाही मंत्र रोडमैप</h3>
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-xl bg-black/30 border border-amber-400/25">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-100">Q1 (जनवरी – मार्च 2027)</span>
+              <span class="text-[11px] bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full">नई शुरुआत व ऊर्जा</span>
+            </div>
+            <p class="font-devanagari font-bold text-amber-300 mt-1">ॐ गं गणपतये नमः</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border border-amber-400/25">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-100">Q2 (अप्रैल – जून 2027)</span>
+              <span class="text-[11px] bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full">साहस व सफलता</span>
+            </div>
+            <p class="font-devanagari font-bold text-amber-300 mt-1">ॐ हनुमते नमः</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border border-amber-400/25">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-100">Q3 (जुलाई – सितंबर 2027)</span>
+              <span class="text-[11px] bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full">समृद्धि व स्थिरता</span>
+            </div>
+            <p class="font-devanagari font-bold text-amber-300 mt-1">ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border border-amber-400/25">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-amber-100">Q4 (अक्टूबर – दिसंबर 2027)</span>
+              <span class="text-[11px] bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full">शांति व कृतज्ञता</span>
+            </div>
+            <p class="font-devanagari font-bold text-amber-300 mt-1">ॐ नमः शिवाय</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Cinematic Blessing Video Modal -->
+  <div id="blessing-modal" class="fixed inset-0 z-50 hidden bg-[#120303] flex flex-col items-center justify-center overflow-hidden p-4">
+    <div class="divine-rays"></div>
+    <button onclick="closeBlessingVideo()" class="absolute top-4 right-4 z-20 bg-black/60 hover:bg-black text-amber-200 border border-amber-400/60 px-4 py-2 rounded-full text-sm font-bold">
+      बंद करें ✕
+    </button>
+
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full space-y-5">
+      <div class="relative w-64 h-80 sm:w-72 sm:h-96 rounded-3xl p-1.5 bg-gradient-to-br from-yellow-200 via-orange-500 to-amber-700 shadow-[0_0_80px_rgba(255,193,7,0.75)] overflow-hidden">
+        <div class="w-full h-full rounded-[20px] overflow-hidden bg-[#2A0909] flex items-center justify-center relative">
+          <div id="modal-fallback" class="flex flex-col items-center">
+            <span class="text-8xl drop-shadow-[0_0_30px_rgba(255,213,79,0.9)]">ॐ</span>
+            <p class="font-yatra text-2xl gold-text mt-2">संकटमोचन हनुमान</p>
+          </div>
+          <img id="modal-hanuman-img" alt="दिव्य आशीर्वाद दर्शन" class="hidden ken-burns-active absolute inset-0 w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-xl sm:text-2xl font-yatra gold-text">॥ शुभ आशीर्वाद दर्शन ॥</p>
+        <p class="font-devanagari text-sm sm:text-base text-amber-100 leading-relaxed bg-black/45 px-4 py-2.5 rounded-2xl border border-amber-400/40">
+          श्री राकेश साहू जी एवं संपूर्ण परिवार (श्रीमती संध्या साहू, कियान एसआर, श्री रामकुमार साहू, श्रीमती जमुला बाई) पर प्रभु श्रीराम और हनुमान जी की असीम कृपा बनी रहे।
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Floating Action Buttons -->
+  <div id="quick-fab" class="fixed right-3 bottom-20 z-30 flex flex-col gap-2 no-print">
+    <button onclick="triggerFlowerShower()" title="पुष्प वर्षा" class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 to-orange-600 text-xl shadow-lg border border-amber-100 flex items-center justify-center active:scale-90 transition">
+      🌸
+    </button>
+    <button onclick="playTempleBellChime()" title="घंटी बजाएँ" class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 to-orange-600 text-xl shadow-lg border border-amber-100 flex items-center justify-center active:scale-90 transition">
+      🔔
+    </button>
+    <button onclick="toggleVoicePanel()" title="आवाज़ व टोन" class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 to-orange-600 text-xl shadow-lg border border-amber-100 flex items-center justify-center active:scale-90 transition">
+      🎙️
+    </button>
+  </div>
+
+  <!-- Floating Audio Player Bar -->
+  <div id="audio-bar" class="fixed bottom-0 left-0 right-0 bg-[#1B0505]/95 backdrop-blur-md text-white px-4 py-2.5 shadow-2xl z-40 hidden no-print border-t border-amber-400/60">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-amber-400 animate-pulse text-lg">🎵</span>
+        <div class="truncate">
+          <p id="audio-title" class="text-xs sm:text-sm font-semibold truncate text-amber-200">पाठ चल रहा है...</p>
+          <p class="text-[10px] text-amber-100/70">स्वर व टोन बदलने के लिए 🎙️ बटन दबाएँ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleVoicePanel()" class="text-xs bg-amber-500/20 hover:bg-amber-500/35 px-2.5 py-1.5 rounded-lg border border-amber-400/40">
+          🎙️
+        </button>
+        <button id="music-toggle-btn" onclick="toggleDroneMusic()" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg border border-white/20">
+          🎶 चालू
+        </button>
+        <button onclick="pauseResumeAudio()" id="pause-resume-btn" class="text-xs bg-amber-400 hover:bg-amber-300 text-[#240707] font-bold px-3 py-1.5 rounded-lg">
+          ⏸️ रुकें
+        </button>
+        <button onclick="stopAllAudio()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded-lg">
+          ⏹️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-[#2B0909] text-amber-100 border border-amber-400/60 text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none z-50 whitespace-nowrap max-w-[92vw] truncate">
+    संदेश
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DEVOTIONAL CONTENT DATA
+       ===================================================================== */
+    const ramcharitChaupais = [
+      {
+        category: "धन, संपत्ति और समृद्धि",
+        text: "जे सकाम नर सुनहिं जे गावहिं।\nसुख संपति नाना बिधि पावहिं॥",
+        meaning: "जो मनुष्य शुभ कामना मन में रखकर इस कथा को श्रद्धा से सुनते या गाते हैं, वे इस जीवन में अनेक प्रकार के सुख और अपार संपत्ति प्राप्त करते हैं।",
+        words: "सकाम: इच्छा सहित • सुख संपति: सुख और धन-संपदा • नाना बिधि: अनेक प्रकार से"
+      },
+      {
+        category: "अचानक धन प्राप्ति व आजीविका वृद्धि",
+        text: "बिस्व भरण पोषन कर जोई।\nताकर नाम भरत अस होई॥",
+        meaning: "जो संपूर्ण संसार का भरण-पोषण करते हैं, उनका नाम भरत है। इनके स्मरण से अन्न-धन और आजीविका के नए व आकस्मिक मार्ग खुलते हैं।",
+        words: "बिस्व: पूरा संसार • भरण पोषन: पालन-पोषण • ताकर: उनका"
+      },
+      {
+        category: "शीघ्र नौकरी व अवसर प्राप्ति",
+        text: "जिमि सरिता सागर महुँ जाहीं। जद्यपि ताहि कामना नाहीं॥\nतिमि सुख संपति बिनहिं बोलाएँ। धरमसील पहिं जाहिं सुभाएँ॥",
+        meaning: "जिस प्रकार नदियाँ बिना किसी इच्छा के स्वयं समुद्र में जा मिलती हैं, उसी प्रकार सुख, संपत्ति और अवसर कर्मशील व्यक्ति के पास स्वतः चलकर आते हैं।",
+        words: "सरिता: नदी • बिनहिं बोलाएँ: बिना बुलाए • धरमसील: ईमानदार व कर्मशील"
+      },
+      {
+        category: "इंटरव्यू व कार्य सिद्धि",
+        text: "प्रबिसि नगर कीजे सब काजा।\nहृदयँ राखि कोसलपुर राजा॥",
+        meaning: "अयोध्यापुरी के राजा प्रभु श्रीराम को हृदय में धारण करके नगर में प्रवेश करें और सभी कार्य करें; हर कार्य में निश्चित सफलता मिलेगी।",
+        words: "प्रबिसि: प्रवेश करके • काजा: कार्य • कोसलपुर राजा: प्रभु श्रीराम"
+      },
+      {
+        category: "उत्तम स्वास्थ्य व रोग मुक्ति",
+        text: "दैहिक दैविक भौतिक तापा।\nराम राज नहिं काहुहि ब्यापा॥",
+        meaning: "श्रीराम की कृपा और स्मरण में किसी भी व्यक्ति को दैहिक (शारीरिक), दैविक (प्राकृतिक/ग्रहदोष) और भौतिक (मानसिक) कष्ट नहीं सताते।",
+        words: "दैहिक: शारीरिक • भौतिक: सांसारिक • तापा: दुख/कष्ट • ब्यापा: सताते"
+      },
+      {
+        category: "संपूर्ण सुख, शांति व आनंद",
+        text: "मंगल भवन अमंगल हारी।\nद्रवहु सो दसरथ अजिर बिहारी॥",
+        meaning: "हे मंगल करने वाले और अमंगल हरने वाले, राजा दशरथ के आँगन में विहार करने वाले प्रभु श्रीराम! मुझ पर अपनी दया दृष्टि बरसाएँ।",
+        words: "मंगल भवन: शुभ करने वाले • अजिर बिहारी: आँगन में खेलने वाले"
+      }
+    ];
+
+    const jobChaupais = [
+      {
+        category: "असंभव कार्य संभव करने हेतु",
+        text: "कवन सो काज कठिन जग माहीं।\nजो नहिं होइ तात तुम्ह पाहीं॥",
+        meaning: "हे हनुमान जी! इस संसार में ऐसा कौन सा कठिन कार्य है जो आपसे सिद्ध न हो सके? अर्थात् आपकी कृपा से कठिन से कठिन नौकरी व लक्ष्य भी प्राप्त होता है।",
+        words: "कवन: कौन सा • काज: कार्य • तात: हे प्रिय • पाहीं: आपके द्वारा"
+      },
+      {
+        category: "शीघ्र नौकरी व सफलता",
+        text: "जिमि सरिता सागर महुँ जाहीं। जद्यपि ताहि कामना नाहीं॥\nतिमि सुख संपति बिनहिं बोलाएँ। धरमसील पहिं जाहिं सुभाएँ॥",
+        meaning: "निरंतर परिश्रम और धर्म के मार्ग पर चलने से श्रेष्ठ अवसर बिना बुलाए ही स्वयं आपके जीवन में आ जाते हैं।",
+        words: "सुभाएँ: स्वाभाविक रूप से"
+      },
+      {
+        category: "इंटरव्यू में आत्मविश्वास हेतु",
+        text: "प्रबिसि नगर कीजे सब काजा।\nहृदयँ राखि कोसलपुर राजा॥",
+        meaning: "प्रभु श्रीराम का ध्यान करके किसी भी इंटरव्यू, परीक्षा या नए कार्यालय में प्रवेश करें—सफलता निश्चित होती है।",
+        words: "हृदयँ राखि: मन में स्मरण कर"
+      },
+      {
+        category: "आजीविका व आर्थिक सुरक्षा",
+        text: "बिस्व भरण पोषन कर जोई।\nताकर नाम भरत अस होई॥",
+        meaning: "इस चौपाई के नित्य जाप से रोजगार में स्थिरता और परिवार के भरण-पोषण की व्यवस्था निरंतर सुदृढ़ रहती है।",
+        words: "भरण पोषन: पालन-पोषण"
+      }
+    ];
+
+    const jobMantras = [
+      { id: "hanuman", text: "ॐ हनुमते नमः", benefit: "नौकरी में सफलता, साहस और बाधा मुक्ति के लिए" },
+      { id: "ganesh", text: "ॐ गं गणपतये नमः", benefit: "नए कार्य की शुभ शुरुआत और इंटरव्यू सफलता हेतु" },
+      { id: "kripasindhu", text: "ॐ क्लीं कृपासिंधु नमः", benefit: "प्रभु की विशेष कृपा और अचानक शुभ अवसर के लिए" },
+      { id: "lakshmi", text: "ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः", benefit: "धन, अच्छी सैलरी और आर्थिक स्थिरता हेतु" },
+      { id: "shiva", text: "ॐ नमः शिवाय", benefit: "मानसिक शांति, एकाग्रता और सही निर्णय के लिए" }
+    ];
+
+    const hanumanChalisaLines = [
+      "॥ दोहा ॥",
+      "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥\nबुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुद्धि बिद्या देहु मोहिं, हरहु कलेस बिकार॥",
+      "॥ चौपाई ॥",
+      "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥\nराम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥",
+      "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥\nकंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥",
+      "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै।\nसंकर सुवन केसरीनंदन। तेज प्रताप महा जग बन्दन॥",
+      "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥\nप्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
+      "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥\nभीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥",
+      "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥\nरघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+      "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥\nसनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
+      "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥\nतुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+      "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥\nजुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
+      "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥\nदुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+      "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥\nसब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
+      "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥\nभूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+      "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥\nसंकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+      "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा।\nऔर मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
+      "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥\nसाधु-संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
+      "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥\nराम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥",
+      "तुम्हरे भजन राम को पावै। जनम-जनम के दुख बिसरावै॥\nअन्तकाल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥",
+      "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥\nसंकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+      "जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥\nजो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
+      "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥\nतुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥",
+      "॥ दोहा ॥",
+      "पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥"
+    ];
+
+    const hanumanAshtakVerses = [
+      "बाल समय रवि भक्षि लियो तब,\nतीनहुँ लोक भयो अंधियारो।\nताहि सों त्रास भयो जग को,\nयह संकट काहु सों जात न टारो।\nदेवन आनि करी बिनती तब,\nछाड़ि दियो रवि कष्ट निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 1 ॥",
+      "बालि की त्रास कपीस बसै गिरि,\nजात महाप्रभु पंथ निहारो।\nचौंकि महामुनि साप दियो तब,\nचाहिए कौन बिचार बिचारो।\nकै द्विज रूप लिवाय महाप्रभु,\nसो तुम दास के सोक निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 2 ॥",
+      "अंगद के संग लेन गए सिय,\nखोज कपीस यह बैन उचारो।\nजीवत ना बचिहौ हम सो जु,\nबिना सुधि लाए इहाँ पगु धारो।\nहेरी थके तट सिन्धु सबे तब,\nलाए सिया-सुधि प्रान उबारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 3 ॥",
+      "रावन त्रास दई सिय को सब,\nराक्षसि सों कहि सोक निवारो।\nताहि समय हनुमान महाप्रभु,\nजाय महा रजनीचर मारो।\nचाहत सीय असोक सों आगि सु,\nदै प्रभुमुद्रिका सोक निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 4 ॥",
+      "बान लग्यो उर लछिमन के तब,\nप्रान तजे सुत रावन मारो।\nलै गृह बैद्य सुषेन समेत,\nतबै गिरि द्रोण सु बीर उपारो।\nआनि सजीवन हाथ दई तब,\nलछिमन के तुम प्रान उबारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 5 ॥",
+      "रावन जुद्ध अजान कियो तब,\nनाग कि फाँस सबै सिर डारो।\nश्रीरघुनाथ समेत सबै दल,\nमोह भयो यह संकट भारो।\nआनि खगेस तबै हनुमान जु,\nबंधन काटि सुत्रास निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 6 ॥",
+      "बंधु समेत जबै अहिरावन,\nलै रघुनाथ पताल सिधारो।\nदेबिहिं पूजि भली विधि सों बलि,\nदेउ सबै मिलि मंत्र विचारो।\nजाय सहाय भयो तब ही,\nअहिरावन सैन्य समेत संहारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 7 ॥",
+      "काज किये बड़ देवन के तुम,\nबीर महाप्रभु देखि बिचारो।\nकौन सो संकट मोर गरीब को,\nजो तुमसों नहिं जात है टारो।\nबेगि हरो हनुमान महाप्रभु,\nजो कछु संकट होय हमारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 8 ॥",
+      "॥ दोहा ॥\nलाल देह लाली लसे, अरु धरि लाल लंगूर।\nवज्र देह दानव दलन, जय जय जय कपि सूर॥"
+    ];
+
+    /* =====================================================================
+       2. STATE MANAGEMENT (LocalStorage)
+       ===================================================================== */
+    let activeMantraId = localStorage.getItem('srb_active_mantra') || 'hanuman';
+    let mantraCounts = JSON.parse(localStorage.getItem('srb_mantra_counts') || '{}');
+    let malaCount = parseInt(localStorage.getItem('srb_mala_count') || '0', 10);
+    let totalLifetimeJaap = parseInt(localStorage.getItem('srb_total_jaap') || '0', 10);
+    let userProfile = JSON.parse(localStorage.getItem('srb_profile') || JSON.stringify({
+      name: "Rakesh Kumar Sahu",
+      dob: "17 March 1992",
+      tob: "10:00 PM",
+      pob: "Gram Kosa, Nawagarh, Janjgir-Champa",
+      goal: "IT / EUC / IAM Senior Role & Career Growth"
+    }));
+    let habitState = JSON.parse(localStorage.getItem('srb_habits') || '{"date":"","items":{},"streak":0}');
+    let voiceSettings = JSON.parse(localStorage.getItem('srb_voice_settings') || JSON.stringify({
+      voiceName: "",
+      pitch: 0.95,
+      rate: 0.84,
+      musicVol: 0.35
+    }));
+    let availableVoices = [];
+
+    /* =====================================================================
+       3. INITIALIZATION
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      setupTabs();
+      renderRamcharit();
+      renderJobChaupais();
+      renderChalisa();
+      renderAshtak();
+      renderMantraSelector();
+      updateJaapUI();
+      loadProfileUI();
+      updateDailyAIGuidance();
+      initHabits();
+      restorePhotos();
+      initVoiceControls();
+      initFxCanvas();
+      initTiltCards();
+    });
+
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       4. PHOTO UPLOAD & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    function uploadPhoto(event, storageKey, imgId, slotId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        try {
+          localStorage.setItem(`srb_photo_${storageKey}`, dataUrl);
+          applyPhoto(storageKey, dataUrl, imgId, fallbackId);
+          showToast("फ़ोटो सफलतापूर्वक सहेजी गई! 🙏");
+        } catch (err) {
+          showToast("फ़ोटो बड़ी है, कृपया छोटी फ़ोटो चुनें।");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyPhoto(storageKey, dataUrl, imgId, fallbackId) {
+      const img = document.getElementById(imgId);
+      if (img) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+      }
+      if (fallbackId) {
+        const fb = document.getElementById(fallbackId);
+        if (fb) fb.classList.add('hidden');
+      }
+      if (storageKey === 'hanuman1') {
+        const modalImg = document.getElementById('modal-hanuman-img');
+        const modalFb = document.getElementById('modal-fallback');
+        if (modalImg) { modalImg.src = dataUrl; modalImg.classList.remove('hidden'); }
+        if (modalFb) modalFb.classList.add('hidden');
+      }
+    }
+
+    function restorePhotos() {
+      const map = [
+        { key: 'hanuman1', img: 'img-hanuman-1' },
+        { key: 'hanuman2', img: 'img-hanuman-2' },
+        { key: 'hanuman3', img: 'img-hanuman-3' },
+        { key: 'devoteeRakesh', img: 'img-devotee-rakesh', fb: 'devotee-fallback' }
+      ];
+      map.forEach(item => {
+        const saved = localStorage.getItem(`srb_photo_${item.key}`);
+        if (saved) applyPhoto(item.key, saved, item.img, item.fb);
+      });
+    }
+
+    /* =====================================================================
+       5. 3D TILT, DIYA & BLESSING VIDEO MODAL
+       ===================================================================== */
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    function toggleDiya() {
+      const diya = document.getElementById('main-diya');
+      const btn = document.getElementById('diya-toggle-btn');
+      diya.classList.toggle('diya-off');
+      const isOff = diya.classList.contains('diya-off');
+      btn.innerHTML = isOff ? '<span>🪔</span> दिया: शांत' : '<span>🪔</span> दिया: प्रज्वलित';
+      showToast(isOff ? 'दिया शांत किया गया।' : '🪔 शुभ दीप प्रज्वलित हुआ!');
+    }
+
+    function openBlessingVideo() {
+      document.getElementById('blessing-modal').classList.remove('hidden');
+      playTempleBellChime();
+      triggerFlowerShower();
+      speakText(
+        "जय श्री राम। जय बजरंगबली। श्री राकेश साहू जी, श्रीमती संध्या साहू जी, कियान एसआर, श्री रामकुमार साहू जी और श्रीमती जमुला बाई जी पर संकटमोचन हनुमान जी की असीम कृपा, सुख, शांति, उत्तम स्वास्थ्य और समृद्धि सदैव बनी रहे।",
+        "शुभ आशीर्वाद दर्शन"
+      );
+    }
+
+    function closeBlessingVideo() {
+      document.getElementById('blessing-modal').classList.add('hidden');
+      stopAllAudio();
+    }
+
+    /* =====================================================================
+       6. CANVAS PARTICLES: GOLDEN SPARKS & FLOWER PETALS
+       ===================================================================== */
+    const particles = [];
+    const petals = [];
+    let fxCtx, fxCanvas;
+
+    function initFxCanvas() {
+      fxCanvas = document.getElementById('fx-canvas');
+      fxCtx = fxCanvas.getContext('2d');
+      resizeFxCanvas();
+      window.addEventListener('resize', resizeFxCanvas);
+
+      for (let i = 0; i < 38; i++) {
+        particles.push({
+          x: Math.random() * fxCanvas.width,
+          y: Math.random() * fxCanvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: -(Math.random() * 0.45 + 0.15),
+          vx: (Math.random() - 0.5) * 0.3,
+          a: Math.random() * 0.7 + 0.2
+        });
+      }
+      animateFx();
+    }
+
+    function resizeFxCanvas() {
+      if (!fxCanvas) return;
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+
+    function triggerFlowerShower() {
+      const colors = ['#FF6F00', '#FFA000', '#FFD54F', '#E91E63', '#FF5252'];
+      for (let i = 0; i < 55; i++) {
+        petals.push({
+          x: Math.random() * fxCanvas.width,
+          y: -20 - Math.random() * 200,
+          size: Math.random() * 8 + 6,
+          vy: Math.random() * 2.5 + 1.4,
+          vx: (Math.random() - 0.5) * 1.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.08,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      playTempleBellChime();
+      showToast("🌸 प्रभु की कृपा से पुष्प वर्षा!");
+    }
+
+    function animateFx() {
+      if (!fxCtx) return;
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      // Golden rising sparks
+      particles.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y < -10) { p.y = fxCanvas.height + 10; p.x = Math.random() * fxCanvas.width; }
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.fillStyle = `rgba(255, 213, 79, ${p.a})`;
+        fxCtx.fill();
+      });
+
+      // Falling marigold/rose petals
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const pt = petals[i];
+        pt.y += pt.vy;
+        pt.x += pt.vx + Math.sin(pt.y * 0.02) * 0.6;
+        pt.rot += pt.vrot;
+        fxCtx.save();
+        fxCtx.translate(pt.x, pt.y);
+        fxCtx.rotate(pt.rot);
+        fxCtx.fillStyle = pt.color;
+        fxCtx.beginPath();
+        fxCtx.ellipse(0, 0, pt.size, pt.size * 0.55, 0, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+        if (pt.y > fxCanvas.height + 30) petals.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateFx);
+    }
+
+    /* =====================================================================
+       7. RENDER DEVOTIONAL SECTIONS
+       ===================================================================== */
+    function renderRamcharit() {
+      document.getElementById('ramcharit-list').innerHTML = ramcharitChaupais.map((item, idx) => `
+        <div class="sacred-3d-card p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full">${item.category}</span>
+            <button onclick="speakSingleText(${idx}, 'ramcharit')" class="text-xs bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] font-bold px-3 py-1 rounded-full shrink-0">
+              🔊 सुनें
+            </button>
+          </div>
+          <p class="font-devanagari text-lg font-bold text-white whitespace-pre-line leading-relaxed my-2">${item.text}</p>
+          <div class="bg-black/30 p-3 rounded-xl border border-amber-400/25 text-xs sm:text-sm space-y-1">
+            <p><strong class="text-amber-300">भावार्थ:</strong> ${item.meaning}</p>
+            <p class="text-amber-100/70 text-[11px]"><strong>शब्दार्थ:</strong> ${item.words}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderJobChaupais() {
+      document.getElementById('job-chaupai-list').innerHTML = jobChaupais.map((item, idx) => `
+        <div class="sacred-3d-card p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full">${item.category}</span>
+            <button onclick="speakSingleText(${idx}, 'job')" class="text-xs bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] font-bold px-3 py-1 rounded-full shrink-0">
+              🔊 सुनें
+            </button>
+          </div>
+          <p class="font-devanagari text-lg font-bold text-white whitespace-pre-line leading-relaxed my-2">${item.text}</p>
+          <div class="bg-black/30 p-3 rounded-xl border border-amber-400/25 text-xs sm:text-sm">
+            <p><strong class="text-amber-300">भावार्थ:</strong> ${item.meaning}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChalisa() {
+      document.getElementById('chalisa-text-container').innerHTML = hanumanChalisaLines.map(line =>
+        line.startsWith("॥")
+          ? `<p class="font-yatra gold-text text-xl pt-2">${line}</p>`
+          : `<p class="whitespace-pre-line border-b border-amber-400/20 pb-3">${line}</p>`
+      ).join('');
+    }
+
+    function renderAshtak() {
+      document.getElementById('ashtak-text-container').innerHTML = hanumanAshtakVerses.map(v =>
+        `<p class="whitespace-pre-line border-b border-amber-400/20 pb-4">${v}</p>`
+      ).join('');
+    }
+
+    /* =====================================================================
+       8. 108 JAAP COUNTER
+       ===================================================================== */
+    function renderMantraSelector() {
+      document.getElementById('mantra-selector-list').innerHTML = jobMantras.map(m => {
+        const isActive = m.id === activeMantraId;
+        const count = mantraCounts[m.id] || 0;
+        return `
+          <button onclick="selectMantra('${m.id}')" class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${isActive ? 'bg-amber-500/25 border-amber-300 shadow' : 'bg-black/25 border-amber-400/25 hover:bg-amber-500/10'}">
+            <div>
+              <p class="font-devanagari font-bold text-base text-white">${m.text}</p>
+              <p class="text-[11px] text-amber-200/80">${m.benefit}</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${isActive ? 'bg-amber-300 text-[#240707]' : 'bg-black/40 text-amber-200 border border-amber-400/40'}">${count}/108</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMantra(id) {
+      activeMantraId = id;
+      localStorage.setItem('srb_active_mantra', id);
+      updateJaapUI();
+      renderMantraSelector();
+    }
+
+    function updateJaapUI() {
+      const m = jobMantras.find(x => x.id === activeMantraId) || jobMantras[0];
+      document.getElementById('active-mantra-text').textContent = m.text;
+      document.getElementById('active-mantra-benefit').textContent = m.benefit;
+      const current = mantraCounts[activeMantraId] || 0;
+      document.getElementById('jaap-count-display').textContent = current;
+      document.getElementById('mala-count').textContent = malaCount;
+      document.getElementById('total-lifetime-jaap').textContent = totalLifetimeJaap;
+      const circumference = 2 * Math.PI * 88;
+      document.getElementById('jaap-ring').style.strokeDashoffset = circumference - (current / 108) * circumference;
+    }
+
+    function incrementJaap() {
+      let current = mantraCounts[activeMantraId] || 0;
+      current++;
+      totalLifetimeJaap++;
+      if (navigator.vibrate) navigator.vibrate(20);
+      if (current >= 108) {
+        current = 0;
+        malaCount++;
+        playTempleBellChime();
+        triggerFlowerShower();
+        showToast("🙏 शुभ हो! आपकी 108 जाप की 1 माला पूर्ण हुई।");
+      }
+      mantraCounts[activeMantraId] = current;
+      localStorage.setItem('srb_mantra_counts', JSON.stringify(mantraCounts));
+      localStorage.setItem('srb_mala_count', malaCount);
+      localStorage.setItem('srb_total_jaap', totalLifetimeJaap);
+      updateJaapUI();
+      renderMantraSelector();
+    }
+
+    function decrementJaap() {
+      let current = mantraCounts[activeMantraId] || 0;
+      if (current > 0) {
+        current--;
+        mantraCounts[activeMantraId] = current;
+        localStorage.setItem('srb_mantra_counts', JSON.stringify(mantraCounts));
+        updateJaapUI();
+        renderMantraSelector();
+      }
+    }
+
+    function resetJaap() {
+      mantraCounts[activeMantraId] = 0;
+      localStorage.setItem('srb_mantra_counts', JSON.stringify(mantraCounts));
+      updateJaapUI();
+      renderMantraSelector();
+      showToast("काउंटर 0 पर रीसेट किया गया।");
+    }
+
+    /* =====================================================================
+       9. ADVANCED VOICE & TONE CONTROLS + WEB AUDIO SYNTH
+       ===================================================================== */
+    function initVoiceControls() {
+      document.getElementById('pitch-slider').value = voiceSettings.pitch;
+      document.getElementById('rate-slider').value = voiceSettings.rate;
+      document.getElementById('music-vol-slider').value = voiceSettings.musicVol;
+      document.getElementById('pitch-val-label').textContent = Number(voiceSettings.pitch).toFixed(2);
+      document.getElementById('rate-val-label').textContent = Number(voiceSettings.rate).toFixed(2) + 'x';
+
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function populateVoices() {
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById('voice-select');
+      if (!select) return;
+      const sorted = [...availableVoices].sort((a, b) => {
+        const aHi = a.lang.toLowerCase().includes('hi') ? -1 : 1;
+        const bHi = b.lang.toLowerCase().includes('hi') ? -1 : 1;
+        return aHi - bHi;
+      });
+      if (sorted.length === 0) {
+        select.innerHTML = `<option value="">सिस्टम डिफ़ॉल्ट आवाज़</option>`;
+        return;
+      }
+      select.innerHTML = sorted.map(v => {
+        const isSel = v.name === voiceSettings.voiceName ? 'selected' : '';
+        const tag = v.lang.toLowerCase().includes('hi') ? '🇮🇳 ' : '';
+        return `<option value="${v.name}" ${isSel}>${tag}${v.name} (${v.lang})</option>`;
+      }).join('');
+    }
+
+    function toggleVoicePanel() {
+      document.getElementById('voice-panel').classList.toggle('hidden');
+    }
+
+    function updateVoiceSliders() {
+      voiceSettings.pitch = parseFloat(document.getElementById('pitch-slider').value);
+      voiceSettings.rate = parseFloat(document.getElementById('rate-slider').value);
+      document.getElementById('pitch-val-label').textContent = voiceSettings.pitch.toFixed(2);
+      document.getElementById('rate-val-label').textContent = voiceSettings.rate.toFixed(2) + 'x';
+      saveVoiceSettings();
+    }
+
+    function applyTonePreset(pitch, rate, label) {
+      document.getElementById('pitch-slider').value = pitch;
+      document.getElementById('rate-slider').value = rate;
+      updateVoiceSliders();
+      showToast(`स्वर प्रीसेट: "${label}" लागू हुआ।`);
+    }
+
+    function saveVoiceSettings() {
+      const sel = document.getElementById('voice-select');
+      if (sel && sel.value) voiceSettings.voiceName = sel.value;
+      localStorage.setItem('srb_voice_settings', JSON.stringify(voiceSettings));
+    }
+
+    function updateMusicVolume() {
+      voiceSettings.musicVol = parseFloat(document.getElementById('music-vol-slider').value);
+      saveVoiceSettings();
+      if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(Math.max(0.0001, voiceSettings.musicVol * 0.14), audioCtx.currentTime, 0.15);
+      }
+    }
+
+    function testVoice() {
+      speakText("जय श्री राम। जय हनुमान। आपकी चुनी हुई आवाज़ और टोन अब तैयार है।", "आवाज़ परीक्षण");
+    }
+
+    // Web Audio API: Tanpura / Om Drone, Temple Bell, Shankh
+    let audioCtx = null, droneGain = null, droneOscillators = [], isDronePlaying = false, droneEnabled = true;
+
+    function initAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function startDroneMusic() {
+      if (!droneEnabled || isDronePlaying) return;
+      try {
+        initAudioCtx();
+        droneGain = audioCtx.createGain();
+        const targetVol = Math.max(0.001, voiceSettings.musicVol * 0.14);
+        droneGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        droneGain.gain.exponentialRampToValueAtTime(targetVol, audioCtx.currentTime + 1.2);
+        droneGain.connect(audioCtx.destination);
+        const freqs = [138.59, 207.65, 277.18];
+        droneOscillators = freqs.map((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+          osc.connect(filter); filter.connect(droneGain);
+          osc.start();
+          return osc;
+        });
+        isDronePlaying = true;
+      } catch (e) {}
+    }
+
+    function stopDroneMusic() {
+      if (!isDronePlaying) return;
+      try {
+        if (droneGain && audioCtx) droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        setTimeout(() => {
+          droneOscillators.forEach(o => { try { o.stop(); } catch (e) {} });
+          droneOscillators = [];
+          isDronePlaying = false;
+        }, 400);
+      } catch (e) {}
+    }
+
+    function toggleDroneMusic() {
+      droneEnabled = !droneEnabled;
+      document.getElementById('music-toggle-btn').textContent = droneEnabled ? "🎶 चालू" : "🔇 बंद";
+      document.getElementById('panel-music-btn').textContent = droneEnabled ? "🎶 तानपुरा/ॐ: चालू" : "🔇 तानपुरा/ॐ: बंद";
+      if (droneEnabled && window.speechSynthesis.speaking) startDroneMusic();
+      else stopDroneMusic();
+    }
+
+    function playTempleBellChime() {
+      try {
+        initAudioCtx();
+        const now = audioCtx.currentTime;
+        [528, 1056].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(i === 0 ? 0.28 : 0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (i === 0 ? 2.4 : 1.5));
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 2.5);
+        });
+      } catch (e) {}
+    }
+
+    function playShankhSound() {
+      try {
+        initAudioCtx();
+        const now = audioCtx.currentTime;
+        const duration = 3.8;
+
+        // Subtle room echo / delay tail for authentic temple resonance
+        const delay = audioCtx.createDelay();
+        delay.delayTime.setValueAtTime(0.28, now);
+        const feedback = audioCtx.createGain();
+        feedback.gain.setValueAtTime(0.38, now);
+        const wetFilter = audioCtx.createBiquadFilter();
+        wetFilter.type = 'lowpass';
+        wetFilter.frequency.setValueAtTime(900, now);
+
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(0.36, now + 0.55);
+        masterGain.gain.setValueAtTime(0.34, now + 2.6);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        // Breath-like lowpass + resonant bandpass filter
+        const bandpass = audioCtx.createBiquadFilter();
+        bandpass.type = 'bandpass';
+        bandpass.frequency.setValueAtTime(410, now);
+        bandpass.Q.setValueAtTime(2.6, now);
+
+        const lowpass = audioCtx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.setValueAtTime(1150, now);
+
+        // Subtle vibrato LFO for realistic human conch blowing
+        const vibrato = audioCtx.createOscillator();
+        const vibratoGain = audioCtx.createGain();
+        vibrato.frequency.setValueAtTime(4.8, now);
+        vibratoGain.gain.setValueAtTime(2.8, now);
+        vibrato.connect(vibratoGain);
+        vibrato.start(now);
+        vibrato.stop(now + duration + 0.1);
+
+        // Layered fundamental + harmonic overtones (~190Hz -> 218Hz swell)
+        [1, 2, 3].forEach((mult, idx) => {
+          const osc = audioCtx.createOscillator();
+          const oGain = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(185 * mult, now);
+          osc.frequency.exponentialRampToValueAtTime(218 * mult, now + 0.7);
+          osc.frequency.setValueAtTime(218 * mult, now + 2.8);
+          osc.frequency.exponentialRampToValueAtTime(202 * mult, now + duration);
+          vibratoGain.connect(osc.frequency);
+          oGain.gain.setValueAtTime(idx === 0 ? 0.65 : (idx === 1 ? 0.25 : 0.12), now);
+          osc.connect(oGain);
+          oGain.connect(bandpass);
+          osc.start(now);
+          osc.stop(now + duration + 0.1);
+        });
+
+        bandpass.connect(lowpass);
+        lowpass.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(delay);
+        delay.connect(wetFilter);
+        wetFilter.connect(feedback);
+        feedback.connect(delay);
+        wetFilter.connect(audioCtx.destination);
+
+        showToast("🐚 दिव्य शंखनाद की पावन ध्वनि गूँज रही है...");
+      } catch (e) {}
+    }
+
+    function speakText(text, title, onProgress) {
+      if (!('speechSynthesis' in window)) {
+        showToast("आपके ब्राउज़र में वॉइस रीडर समर्थित नहीं है।");
+        return;
+      }
+      stopAllAudio();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'hi-IN';
+      utter.rate = voiceSettings.rate || 0.84;
+      utter.pitch = voiceSettings.pitch || 0.95;
+
+      const voices = window.speechSynthesis.getVoices();
+      const selectedVoice = voices.find(v => v.name === voiceSettings.voiceName) || voices.find(v => v.lang.includes('hi'));
+      if (selectedVoice) utter.voice = selectedVoice;
+
+      document.getElementById('audio-bar').classList.remove('hidden');
+      document.getElementById('audio-title').textContent = title;
+      document.getElementById('pause-resume-btn').textContent = "⏸️ रुकें";
+      startDroneMusic();
+
+      utter.onboundary = (e) => {
+        if (onProgress && text.length > 0) onProgress(Math.min(100, Math.round((e.charIndex / text.length) * 100)));
+      };
+      utter.onend = () => {
+        if (onProgress) onProgress(100);
+        stopDroneMusic();
+        document.getElementById('audio-bar').classList.add('hidden');
+      };
+      utter.onerror = () => stopDroneMusic();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSingleText(idx, type) {
+      const list = type === 'ramcharit' ? ramcharitChaupais : jobChaupais;
+      const item = list[idx];
+      speakText(`${item.text.replace(/\n/g, ' ')} । अर्थ: ${item.meaning}`, item.category);
+    }
+
+    function playSectionAudio(section) {
+      if (section === 'ramcharit-all') {
+        speakText(ramcharitChaupais.map(c => `${c.category}। ${c.text.replace(/\n/g, ' ')}`).join(' । '), "रामचरितमानस सिद्ध चौपाइयाँ");
+      } else if (section === 'chalisa') {
+        speakText(hanumanChalisaLines.join(' । ').replace(/\n/g, ' '), "श्री हनुमान चालीसा", (pct) => {
+          document.getElementById('chalisa-progress-bar').style.width = `${pct}%`;
+          document.getElementById('chalisa-progress-text').textContent = `${pct}%`;
+        });
+      } else if (section === 'ashtak') {
+        speakText(hanumanAshtakVerses.join(' । ').replace(/\n/g, ' '), "संकट मोचन हनुमानाष्टक");
+      }
+    }
+
+    function pauseResumeAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        document.getElementById('pause-resume-btn').textContent = "⏸️ रुकें";
+        startDroneMusic();
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        document.getElementById('pause-resume-btn').textContent = "▶️ चालू करें";
+        stopDroneMusic();
+      }
+    }
+
+    function stopAllAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopDroneMusic();
+      document.getElementById('audio-bar').classList.add('hidden');
+    }
+
+    /* =====================================================================
+       10. PROFILE, DAILY AI & HABITS
+       ===================================================================== */
+    function loadProfileUI() {
+      document.getElementById('view-name').textContent = userProfile.name;
+      document.getElementById('view-dob').textContent = userProfile.dob;
+      document.getElementById('view-tob').textContent = userProfile.tob;
+      document.getElementById('view-pob').textContent = userProfile.pob;
+      document.getElementById('view-goal').textContent = userProfile.goal;
+      document.getElementById('input-name').value = userProfile.name;
+      document.getElementById('input-dob').value = userProfile.dob;
+      document.getElementById('input-tob').value = userProfile.tob;
+      document.getElementById('input-pob').value = userProfile.pob;
+      document.getElementById('input-goal').value = userProfile.goal;
+    }
+
+    function toggleProfileEdit() {
+      document.getElementById('profile-edit').classList.toggle('hidden');
+    }
+
+    function saveProfile() {
+      userProfile = {
+        name: document.getElementById('input-name').value.trim() || "Rakesh Kumar Sahu",
+        dob: document.getElementById('input-dob').value.trim() || "17 March 1992",
+        tob: document.getElementById('input-tob').value.trim() || "10:00 PM",
+        pob: document.getElementById('input-pob').value.trim() || "Gram Kosa, Nawagarh, Janjgir-Champa",
+        goal: document.getElementById('input-goal').value.trim() || "IT / EUC / IAM Senior Role"
+      };
+      localStorage.setItem('srb_profile', JSON.stringify(userProfile));
+      loadProfileUI();
+      toggleProfileEdit();
+      showToast("प्रोफ़ाइल सेव हो गई!");
+    }
+
+    function updateDailyAIGuidance() {
+      const days = [
+        { day: "रविवार", mantra: "ॐ आदित्याय नमः", color: "सुनहरा / नारंगी • पूर्व दिशा", aff: "सूर्य देव की तरह मेरा आत्मविश्वास चमक रहा है। 2027 में मुझे उच्च पद प्राप्त होगा।" },
+        { day: "सोमवार", mantra: "ॐ नमः शिवाय", color: "सफ़ेद / क्रीम • उत्तर-पूर्व दिशा", aff: "मेरा मन शांत और एकाग्र है। आज मैं अपने तकनीकी ज्ञान को आगे बढ़ा रहा हूँ।" },
+        { day: "मंगलवार", mantra: "ॐ हनुमते नमः", color: "केसरिया / लाल • दक्षिण-पूर्व दिशा", aff: "प्रभु हनुमान की कृपा से मेरे करियर की हर बाधा दूर हो रही है।" },
+        { day: "बुधवार", mantra: "ॐ गं गणपतये नमः", color: "हरा / पीला • उत्तर दिशा", aff: "मेरी बुद्धि और संवाद कौशल उत्कृष्ट हैं। हर इंटरव्यू में सफलता मिल रही है।" },
+        { day: "गुरुवार", mantra: "ॐ बृं बृहस्पतये नमः", color: "पीला / गोल्ड • पूर्व दिशा", aff: "गुरु कृपा से मुझे सही मार्गदर्शन और सम्मानजनक अवसर प्राप्त हो रहे हैं।" },
+        { day: "शुक्रवार", mantra: "ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः", color: "सफ़ेद / गुलाबी • पूर्व दिशा", aff: "मेरे परिवार के जीवन में धन, शांति और निरंतर समृद्धि का आगमन हो रहा है।" },
+        { day: "शनिवार", mantra: "ॐ हनुमते नमः", color: "केसरिया / नीला • पश्चिम दिशा", aff: "धैर्य और अनुशासन मेरी सबसे बड़ी शक्ति हैं। 2027 में सफलता निश्चित है।" }
+      ];
+      const now = new Date();
+      const info = days[now.getDay()];
+      document.getElementById('today-date-label').textContent = `${info.day}, ${now.toLocaleDateString('hi-IN')}`;
+      document.getElementById('ai-today-mantra').textContent = info.mantra;
+      document.getElementById('ai-lucky-note').textContent = info.color;
+      document.getElementById('ai-affirmation').textContent = info.aff;
+    }
+
+    function initHabits() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (habitState.date !== todayKey) {
+        habitState.date = todayKey;
+        habitState.items = {};
+        habitState.countedToday = false;
+        localStorage.setItem('srb_habits', JSON.stringify(habitState));
+      }
+      document.querySelectorAll('#habit-list input[type="checkbox"]').forEach(cb => {
+        cb.checked = !!habitState.items[cb.getAttribute('data-habit')];
+      });
+      document.getElementById('habit-streak').textContent = habitState.streak || 0;
+    }
+
+    function updateHabits() {
+      const boxes = document.querySelectorAll('#habit-list input[type="checkbox"]');
+      let checked = 0;
+      boxes.forEach(cb => {
+        habitState.items[cb.getAttribute('data-habit')] = cb.checked;
+        if (cb.checked) checked++;
+      });
+      if (checked === boxes.length && !habitState.countedToday) {
+        habitState.streak = (habitState.streak || 0) + 1;
+        habitState.countedToday = true;
+        playTempleBellChime();
+        triggerFlowerShower();
+        showToast("🎉 शाबाश! आज के सभी अभ्यास पूर्ण हुए!");
+      }
+      localStorage.setItem('srb_habits', JSON.stringify(habitState));
+      document.getElementById('habit-streak').textContent = habitState.streak || 0;
+    }
+
+    function exportUserData() {
+      const data = { profile: userProfile, mantraCounts, malaCount, totalLifetimeJaap, habits: habitState, voiceSettings, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = "shree_ram_bhakti_2027_backup.json"; a.click();
+      URL.revokeObjectURL(url);
+      showToast("बैकअप फ़ाइल डाउनलोड हो गई!");
+    }
+
+    function resetAllAppData() {
+      localStorage.clear();
+      location.reload();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
