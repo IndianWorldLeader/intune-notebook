@@ -13,111 +13,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 
   <style>
-    /* सूर्य देव 12 नाम स्टाइल्स */
-.surya-container {
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 20px;
-  background: linear-gradient(135deg, #fffdf7 0%, #f0f7ff 100%);
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(15, 35, 65, 0.08);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1e293b;
-}
-
-.surya-header {
-  text-align: center;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid #fbbf24;
-}
-
-.surya-header h2 {
-  color: #b45309;
-  margin: 0 0 8px 0;
-  font-size: 1.6rem;
-}
-
-.surya-header p {
-  color: #475569;
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-.surya-goal-box {
-  background: #eff6ff;
-  border-left: 5px solid #2563eb;
-  padding: 14px 18px;
-  border-radius: 10px;
-  margin-bottom: 24px;
-}
-
-.surya-goal-box h3 {
-  margin: 0 0 10px 0;
-  color: #1d4ed8;
-  font-size: 1.1rem;
-}
-
-.surya-goal-box ul {
-  margin: 0;
-  padding-left: 20px;
-  line-height: 1.8;
-}
-
-.surya-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-}
-
-.surya-card {
-  position: relative;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.surya-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.15);
-}
-
-.surya-card.highlight-card {
-  background: #fffbeb;
-  border: 1.5px solid #f59e0b;
-}
-
-.surya-num {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #fef3c7;
-  color: #b45309;
-  font-weight: bold;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-}
-
-.surya-card h3 {
-  margin: 0 0 8px 0;
-  color: #0f172a;
-  font-size: 1.15rem;
-}
-
-.surya-card p {
-  margin: 0;
-  color: #475569;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
     :root {
       --bg-deep: #240707;
       --bg-maroon: #3D0C0C;
@@ -199,15 +94,17 @@
 
     /* 3D Pill Tab Navigation */
     .tab-btn {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: #FDE68A;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.4);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
       transition: all 0.22s ease;
     }
     .tab-btn:hover {
-      background: rgba(255, 152, 0, 0.2);
-      border-color: #FFD54F;
+      background: rgba(255, 160, 0, 0.28);
+      border-color: #FFE082;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 160, 0, 0.38);
     }
     .tab-btn.active {
       background: linear-gradient(135deg, #FF6F00 0%, #FFA000 100%);
@@ -256,21 +153,6 @@
     .divine-photo-enhance {
       filter: contrast(1.08) saturate(1.15) brightness(1.05);
       box-shadow: inset 0 0 24px rgba(255, 213, 79, 0.35);
-    }
-
-    /* Tab Hover Lift & Glow */
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FDE68A;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      transition: all 0.22s ease;
-    }
-    .tab-btn:hover {
-      background: rgba(255, 160, 0, 0.28);
-      border-color: #FFE082;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(255, 160, 0, 0.38);
     }
 
     /* Animated Golden Blessing Beam flowing from Lord's Hand to Family Names */
@@ -536,6 +418,9 @@
         <button data-tab="ashtak" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           🔱 हनुमानाष्टक
         </button>
+        <button data-tab="surya12" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          ☀️ सूर्य देव 12 नाम
+        </button>
         <button data-tab="jaap" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           📿 108 जाप काउंटर
         </button>
@@ -548,13 +433,9 @@
         <button data-tab="ai2027" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           🤖 2027 करियर AI
         </button>
-         <button data-tab="sandhya" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
-          🌸 सूर्य देव के 12 नाम 
-        </button>
         <button data-tab="sandhya" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           🌸 संध्या व 2027
         </button>
-       
       </div>
     </nav>
   </header>
@@ -795,6 +676,137 @@
       <div id="ashtak-text-container" class="sacred-3d-card p-5 space-y-5 text-center font-devanagari leading-relaxed text-base sm:text-lg text-amber-50"></div>
     </section>
 
+    <!-- ==================== NEW TAB: SURYA DEV 12 NAAM ==================== -->
+    <section id="tab-surya12" class="tab-content hidden space-y-4">
+      <div class="sacred-3d-card p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-yatra gold-text">☀️ श्री सूर्य देव के 12 नाम (द्वादश नाम)</h2>
+            <p class="text-xs text-amber-200/80">मानस पूजा: सुबह स्नान के बाद सूर्य देव की ओर मुख करके मन ही मन जल अर्पित करने की भावना के साथ इन नामों का स्मरण करें।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="playSectionAudio('surya12')" class="bg-gradient-to-r from-orange-500 to-amber-400 text-[#240707] text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow flex items-center gap-1.5">
+              <span>🔊</span> 12 नाम सुनें
+            </button>
+            <button onclick="stopAllAudio()" class="bg-white/10 border border-amber-400/50 text-amber-200 text-xs font-semibold px-3 py-2 rounded-full">
+              ⏹️ रोकें
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlight Box for Career, Promotion & Property -->
+      <div class="sacred-3d-card p-4 border-2 border-amber-400/60 space-y-2">
+        <h3 class="text-sm sm:text-base font-bold text-amber-300 flex items-center gap-1.5">
+          <span>🎯</span> विशेष लक्ष्य हेतु मुख्य मंत्र
+        </h3>
+        <ul class="text-xs sm:text-sm text-amber-50 space-y-1.5 font-devanagari list-disc pl-5">
+          <li><strong class="text-amber-300">जॉब सर्च और नई शुरुआत के लिए:</strong> ॐ सवित्रे नमः &nbsp;|&nbsp; ॐ खगाय नमः</li>
+          <li><strong class="text-amber-300">प्रमोशन, नेतृत्व और मान-सम्मान के लिए:</strong> ॐ आदित्याय नमः &nbsp;|&nbsp; ॐ भास्कराय नमः</li>
+          <li><strong class="text-amber-300">धन, समृद्धि और संपत्ति (Property) के लिए:</strong> ॐ हिरण्यगर्भाय नमः</li>
+        </ul>
+      </div>
+
+      <!-- 12 Names Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ मित्राय नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">अच्छे संबंध, मित्रता और कार्यक्षेत्र में टीम/सहयोगियों का साथ पाने के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ रवये नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">2</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">नई ऊर्जा, तेज और उत्तम स्वास्थ्य (आँखों व हृदय) के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ सूर्याय नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">3</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">नकारात्मकता दूर करने, आत्मविश्वास बढ़ाने और सफलता की दिशा पाने के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ भानवे नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">4</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">जीवन में प्रकाश, ज्ञान और सकारात्मक ऊर्जा के संचार के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5 border-2 border-amber-300/70">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ खगाय नमः</h3>
+            <span class="text-xs font-bold bg-amber-300 text-[#240707] px-2.5 py-0.5 rounded-full">5 ★</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/90">रुके हुए कामों (जॉब प्रोसेस/इंटरव्यू) में गति लाने और स्थान परिवर्तन में सफलता के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ पूष्णे नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">6</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">मानसिक व शारीरिक शक्ति, पोषण और धैर्य बढ़ाने के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5 border-2 border-amber-300/70">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ हिरण्यगर्भाय नमः</h3>
+            <span class="text-xs font-bold bg-amber-300 text-[#240707] px-2.5 py-0.5 rounded-full">7 ★</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/90">बौद्धिक क्षमता, सुख-समृद्धि, धन और संपत्ति (प्रॉपर्टी) निर्माण के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ मरीचये नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">8</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">भ्रम व मानसिक तनाव दूर कर स्पष्ट निर्णय लेने की क्षमता बढ़ाने के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5 border-2 border-amber-300/70">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ आदित्याय नमः</h3>
+            <span class="text-xs font-bold bg-amber-300 text-[#240707] px-2.5 py-0.5 rounded-full">9 ★</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/90">कार्यक्षेत्र में प्रसिद्धि, नेतृत्व क्षमता, प्रमोशन और उच्च पद प्राप्ति के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5 border-2 border-amber-300/70">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ सवित्रे नमः</h3>
+            <span class="text-xs font-bold bg-amber-300 text-[#240707] px-2.5 py-0.5 rounded-full">10 ★</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/90">जीवन में नया बदलाव, नई शुरुआत और नए करियर अवसरों को आकर्षित करने के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ अर्काय नमः</h3>
+            <span class="text-xs font-bold bg-amber-500/25 text-amber-200 px-2.5 py-0.5 rounded-full">11</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/85">गंभीर बाधाओं को दूर करने, शत्रुओं पर विजय और रोगों से मुक्ति के लिए।</p>
+        </div>
+
+        <div class="sacred-3d-card p-4 space-y-1.5 border-2 border-amber-300/70">
+          <div class="flex items-center justify-between">
+            <h3 class="font-devanagari text-lg font-bold gold-text">ॐ भास्कराय नमः</h3>
+            <span class="text-xs font-bold bg-amber-300 text-[#240707] px-2.5 py-0.5 rounded-full">12 ★</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/90">समाज में मान-सम्मान, यश और अपनी मेहनत का सही फल/पहचान पाने के लिए।</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: 108 JAAP COUNTER ==================== -->
     <section id="tab-jaap" class="tab-content hidden space-y-4">
       <div class="sacred-3d-card p-5 text-center">
@@ -839,7 +851,7 @@
 
       <div class="sacred-3d-card p-4">
         <h3 class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-1.5">
-          <span>✨</span> शीघ्र नौकरी व सफलता के 5 विशेष मंत्र (चुनने के लिए टैप करें)
+          <span>✨</span> शीघ्र नौकरी, सफलता व सूर्य देव के 12 मंत्र (चुनने के लिए टैप करें)
         </h3>
         <div id="mantra-selector-list" class="space-y-2.5"></div>
       </div>
@@ -976,90 +988,8 @@
         </div>
       </div>
     </section>
-        <!-- ==================== TAB 9: <!-- सूर्य देव के 12 नाम सेक्शन --> ==================== -->
-    <!-- सूर्य देव के 12 नाम सेक्शन -->
-<div id="surya-12-naam" class="tab-content surya-container" style="display: none;">
-  <div class="surya-header">
-    <h2>☀️ श्री सूर्य देव के 12 नाम (द्वादश नाम)</h2>
-    <p>मानस पूजा: सुबह स्नान के बाद सूर्य देव की ओर मुख करके मन ही मन जल अर्पित करने की भावना के साथ इन नामों का स्मरण करें।</p>
-  </div>
 
-  <!-- आपके विशेष लक्ष्यों के लिए हाइलाइट बॉक्स -->
-  <div class="surya-goal-box">
-    <h3>🎯 विशेष लक्ष्य हेतु मुख्य मंत्र</h3>
-    <ul>
-      <li><strong>जॉब सर्च और नई शुरुआत के लिए:</strong> ॐ सवित्रे नमः &nbsp;|&nbsp; ॐ खगाय नमः</li>
-      <li><strong>प्रमोशन, नेतृत्व और मान-सम्मान के लिए:</strong> ॐ आदित्याय नमः &nbsp;|&nbsp; ॐ भास्कराय नमः</li>
-      <li><strong>धन, समृद्धि और संपत्ति (Property) के लिए:</strong> ॐ हिरण्यगर्भाय नमः</li>
-    </ul>
-  </div>
-
-  <!-- 12 नामों की लिस्ट (कार्ड ग्रिड) -->
-  <div class="surya-grid">
-    <div class="surya-card">
-      <span class="surya-num">1</span>
-      <h3>ॐ मित्राय नमः</h3>
-      <p>अच्छे संबंध, मित्रता और कार्यक्षेत्र में टीम/सहयोगियों का साथ पाने के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">2</span>
-      <h3>ॐ रवये नमः</h3>
-      <p>नई ऊर्जा, तेज और उत्तम स्वास्थ्य (आँखों व हृदय) के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">3</span>
-      <h3>ॐ सूर्याय नमः</h3>
-      <p>नकारात्मकता दूर करने, आत्मविश्वास बढ़ाने और सफलता की दिशा पाने के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">4</span>
-      <h3>ॐ भानवे नमः</h3>
-      <p>जीवन में प्रकाश, ज्ञान और सकारात्मक ऊर्जा के संचार के लिए।</p>
-    </div>
-    <div class="surya-card highlight-card">
-      <span class="surya-num">5</span>
-      <h3>ॐ खगाय नमः</h3>
-      <p>रुके हुए कामों (जॉब प्रोसेस/इंटरव्यू) में गति लाने और स्थान परिवर्तन में सफलता के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">6</span>
-      <h3>ॐ पूष्णे नमः</h3>
-      <p>मानसिक व शारीरिक शक्ति, पोषण और धैर्य बढ़ाने के लिए।</p>
-    </div>
-    <div class="surya-card highlight-card">
-      <span class="surya-num">7</span>
-      <h3>ॐ हिरण्यगर्भाय नमः</h3>
-      <p>बौद्धिक क्षमता, सुख-समृद्धि, धन और संपत्ति (प्रॉपर्टी) निर्माण के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">8</span>
-      <h3>ॐ मरीचये नमः</h3>
-      <p>भ्रम व मानसिक तनाव दूर कर स्पष्ट निर्णय लेने की क्षमता बढ़ाने के लिए।</p>
-    </div>
-    <div class="surya-card highlight-card">
-      <span class="surya-num">9</span>
-      <h3>ॐ आदित्याय नमः</h3>
-      <p>कार्यक्षेत्र में प्रसिद्धि, नेतृत्व क्षमता, प्रमोशन और उच्च पद प्राप्ति के लिए।</p>
-    </div>
-    <div class="surya-card highlight-card">
-      <span class="surya-num">10</span>
-      <h3>ॐ सवित्रे नमः</h3>
-      <p>जीवन में नया बदलाव, नई शुरुआत और नए करियर अवसरों को आकर्षित करने के लिए।</p>
-    </div>
-    <div class="surya-card">
-      <span class="surya-num">11</span>
-      <h3>ॐ अर्काय नमः</h3>
-      <p>गंभीर बाधाओं को दूर करने, शत्रुओं पर विजय और रोगों से मुक्ति के लिए।</p>
-    </div>
-    <div class="surya-card highlight-card">
-      <span class="surya-num">12</span>
-      <h3>ॐ भास्कराय नमः</h3>
-      <p>समाज में मान-सम्मान, यश और अपनी मेहनत का सही फल/पहचान पाने के लिए।</p>
-    </div>
-  </div>
-</div>
-
-    <!-- ==================== TAB 10: SANDHYA & 2027 ==================== -->
+    <!-- ==================== TAB 9: SANDHYA & 2027 ==================== -->
     <section id="tab-sandhya" class="tab-content hidden space-y-4">
       <div class="sacred-3d-card p-5">
         <h2 class="text-xl font-yatra gold-text">🌸 संध्या साहू — शांति, परिवार कल्याण एवं करियर प्रार्थना</h2>
@@ -1258,7 +1188,35 @@
       { id: "ganesh", text: "ॐ गं गणपतये नमः", benefit: "नए कार्य की शुभ शुरुआत और इंटरव्यू सफलता हेतु" },
       { id: "kripasindhu", text: "ॐ क्लीं कृपासिंधु नमः", benefit: "प्रभु की विशेष कृपा और अचानक शुभ अवसर के लिए" },
       { id: "lakshmi", text: "ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः", benefit: "धन, अच्छी सैलरी और आर्थिक स्थिरता हेतु" },
-      { id: "shiva", text: "ॐ नमः शिवाय", benefit: "मानसिक शांति, एकाग्रता और सही निर्णय के लिए" }
+      { id: "shiva", text: "ॐ नमः शिवाय", benefit: "मानसिक शांति, एकाग्रता और सही निर्णय के लिए" },
+      // सूर्य देव के 12 नाम
+      { id: "surya1", text: "ॐ मित्राय नमः", benefit: "सूर्य 1/12: अच्छे संबंध और कार्यक्षेत्र में टीम का साथ पाने के लिए" },
+      { id: "surya2", text: "ॐ रवये नमः", benefit: "सूर्य 2/12: नई ऊर्जा, तेज और उत्तम स्वास्थ्य के लिए" },
+      { id: "surya3", text: "ॐ सूर्याय नमः", benefit: "सूर्य 3/12: आत्मविश्वास बढ़ाने और सफलता की दिशा पाने के लिए" },
+      { id: "surya4", text: "ॐ भानवे नमः", benefit: "सूर्य 4/12: जीवन में प्रकाश, ज्ञान और सकारात्मक ऊर्जा के लिए" },
+      { id: "surya5", text: "ॐ खगाय नमः", benefit: "सूर्य 5/12 (जॉब सर्च): रुके कामों/इंटरव्यू में गति लाने के लिए" },
+      { id: "surya6", text: "ॐ पूष्णे नमः", benefit: "सूर्य 6/12: मानसिक व शारीरिक शक्ति और धैर्य बढ़ाने के लिए" },
+      { id: "surya7", text: "ॐ हिरण्यगर्भाय नमः", benefit: "सूर्य 7/12 (संपत्ति): सुख-समृद्धि, धन और प्रॉपर्टी निर्माण के लिए" },
+      { id: "surya8", text: "ॐ मरीचये नमः", benefit: "सूर्य 8/12: तनाव दूर कर स्पष्ट निर्णय लेने की क्षमता के लिए" },
+      { id: "surya9", text: "ॐ आदित्याय नमः", benefit: "सूर्य 9/12 (प्रमोशन): नेतृत्व क्षमता, प्रसिद्धि और उच्च पद के लिए" },
+      { id: "surya10", text: "ॐ सवित्रे नमः", benefit: "सूर्य 10/12 (नई शुरुआत): नए करियर अवसरों को आकर्षित करने के लिए" },
+      { id: "surya11", text: "ॐ अर्काय नमः", benefit: "सूर्य 11/12: गंभीर बाधाओं को दूर करने और रोगों से मुक्ति के लिए" },
+      { id: "surya12", text: "ॐ भास्कराय नमः", benefit: "सूर्य 12/12 (मान-सम्मान): यश और मेहनत की सही पहचान पाने के लिए" }
+    ];
+
+    const surya12Lines = [
+      "ॐ मित्राय नमः।",
+      "ॐ रवये नमः।",
+      "ॐ सूर्याय नमः।",
+      "ॐ भानवे नमः।",
+      "ॐ खगाय नमः।",
+      "ॐ पूष्णे नमः।",
+      "ॐ हिरण्यगर्भाय नमः।",
+      "ॐ मरीचये नमः।",
+      "ॐ आदित्याय नमः।",
+      "ॐ सवित्रे नमः।",
+      "ॐ अर्काय नमः।",
+      "ॐ भास्कराय नमः।"
     ];
 
     const hanumanChalisaLines = [
@@ -1270,34 +1228,34 @@
       "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै।\nसंकर सुवन केसरीनंदन। तेज प्रताप महा जग बन्दन॥",
       "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥\nप्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
       "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥\nभीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥",
-      "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥\nरघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+      "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥\nरघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
       "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥\nसनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
       "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥\nतुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
       "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥\nजुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
       "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥\nदुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
       "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥\nसब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
       "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥\nभूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
-      "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥\nसंकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+      "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥\nसंकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
       "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा।\nऔर मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
       "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥\nसाधु-संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
       "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥\nराम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥",
       "तुम्हरे भजन राम को पावै। जनम-जनम के दुख बिसरावै॥\nअन्तकाल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥",
       "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥\nसंकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
       "जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥\nजो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
-      "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥\nतुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥",
+      "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥\nतुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥",
       "॥ दोहा ॥",
       "पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥"
     ];
 
     const hanumanAshtakVerses = [
-      "बाल समय रवि भक्षि लियो तब,\nतीनहुँ लोक भयो अंधियारो।\nताहि सों त्रास भयो जग को,\nयह संकट काहु सों जात न टारो।\nदेवन आनि करी बिनती तब,\nछाड़ि दियो रवि कष्ट निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 1 ॥",
+      "बाल समय रवि भक्षि लियो तब,\nतीनहुँ लोक भयो अंधियारो।\nताहि सों त्रास भयो जग को,\nयह संकट काहु सों जात न टारो।\nदेवन आनि करी बिनती तब,\nछाड़ि दियो रवि कष्ट निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 1 ॥",
       "बालि की त्रास कपीस बसै गिरि,\nजात महाप्रभु पंथ निहारो।\nचौंकि महामुनि साप दियो तब,\nचाहिए कौन बिचार बिचारो।\nकै द्विज रूप लिवाय महाप्रभु,\nसो तुम दास के सोक निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 2 ॥",
       "अंगद के संग लेन गए सिय,\nखोज कपीस यह बैन उचारो।\nजीवत ना बचिहौ हम सो जु,\nबिना सुधि लाए इहाँ पगु धारो।\nहेरी थके तट सिन्धु सबे तब,\nलाए सिया-सुधि प्रान उबारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 3 ॥",
       "रावन त्रास दई सिय को सब,\nराक्षसि सों कहि सोक निवारो।\nताहि समय हनुमान महाप्रभु,\nजाय महा रजनीचर मारो।\nचाहत सीय असोक सों आगि सु,\nदै प्रभुमुद्रिका सोक निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 4 ॥",
       "बान लग्यो उर लछिमन के तब,\nप्रान तजे सुत रावन मारो।\nलै गृह बैद्य सुषेन समेत,\nतबै गिरि द्रोण सु बीर उपारो।\nआनि सजीवन हाथ दई तब,\nलछिमन के तुम प्रान उबारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 5 ॥",
       "रावन जुद्ध अजान कियो तब,\nनाग कि फाँस सबै सिर डारो।\nश्रीरघुनाथ समेत सबै दल,\nमोह भयो यह संकट भारो।\nआनि खगेस तबै हनुमान जु,\nबंधन काटि सुत्रास निवारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 6 ॥",
       "बंधु समेत जबै अहिरावन,\nलै रघुनाथ पताल सिधारो।\nदेबिहिं पूजि भली विधि सों बलि,\nदेउ सबै मिलि मंत्र विचारो।\nजाय सहाय भयो तब ही,\nअहिरावन सैन्य समेत संहारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 7 ॥",
-      "काज किये बड़ देवन के तुम,\nबीर महाप्रभु देखि बिचारो।\nकौन सो संकट मोर गरीब को,\nजो तुमसों नहिं जात है टारो।\nबेगि हरो हनुमान महाप्रभु,\nजो कछु संकट होय हमारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 8 ॥",
+      "काज किये बड़ देवन के तुम,\nबीर महाप्रभु देखि बिचारो।\nकौन सो संकट मोर गरीब को,\nजो तुमसों नहिं जात है टारो।\nबेगि हरो हनुमान महाप्रभु,\nजो कछु संकट होय हमारो।\nको नहिं जानत है जग में कपि,\nसंकटमोचन नाम तिहारो॥ 8 ॥",
       "॥ दोहा ॥\nलाल देह लाली लसे, अरु धरि लाल लंगूर।\nवज्र देह दानव दलन, जय जय जय कपि सूर॥"
     ];
 
@@ -1818,7 +1776,6 @@
         const now = audioCtx.currentTime;
         const duration = 3.8;
 
-        // Subtle room echo / delay tail for authentic temple resonance
         const delay = audioCtx.createDelay();
         delay.delayTime.setValueAtTime(0.28, now);
         const feedback = audioCtx.createGain();
@@ -1833,7 +1790,6 @@
         masterGain.gain.setValueAtTime(0.34, now + 2.6);
         masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
-        // Breath-like lowpass + resonant bandpass filter
         const bandpass = audioCtx.createBiquadFilter();
         bandpass.type = 'bandpass';
         bandpass.frequency.setValueAtTime(410, now);
@@ -1843,7 +1799,6 @@
         lowpass.type = 'lowpass';
         lowpass.frequency.setValueAtTime(1150, now);
 
-        // Subtle vibrato LFO for realistic human conch blowing
         const vibrato = audioCtx.createOscillator();
         const vibratoGain = audioCtx.createGain();
         vibrato.frequency.setValueAtTime(4.8, now);
@@ -1852,7 +1807,6 @@
         vibrato.start(now);
         vibrato.stop(now + duration + 0.1);
 
-        // Layered fundamental + harmonic overtones (~190Hz -> 218Hz swell)
         [1, 2, 3].forEach((mult, idx) => {
           const osc = audioCtx.createOscillator();
           const oGain = audioCtx.createGain();
@@ -1930,6 +1884,8 @@
         });
       } else if (section === 'ashtak') {
         speakText(hanumanAshtakVerses.join(' । ').replace(/\n/g, ' '), "संकट मोचन हनुमानाष्टक");
+      } else if (section === 'surya12') {
+        speakText(surya12Lines.join(' '), "श्री सूर्य देव के 12 नाम");
       }
     }
 
@@ -1951,25 +1907,9 @@
       stopDroneMusic();
       document.getElementById('audio-bar').classList.add('hidden');
     }
-/* =====================================================================
-       10.सूर्य देव 12 नाम स्टाइल्स
-       ===================================================================== */
 
-    function openTab(evt, tabId) {
-  var contents = document.getElementsByClassName("tab-content");
-  for (var i = 0; i < contents.length; i++) {
-    contents[i].style.display = "none";
-  }
-  var buttons = document.getElementsByClassName("tab-btn");
-  for (var i = 0; i < buttons.length; i++) {
-    buttons[i].classList.remove("active");
-  }
-  document.getElementById(tabId).style.display = "block";
-  if (evt && evt.currentTarget) {
-    evt.currentTarget.classList.add("active");
-  }}
     /* =====================================================================
-       11. PROFILE, DAILY AI & HABITS
+       10. PROFILE, DAILY AI & HABITS
        ===================================================================== */
     function loadProfileUI() {
       document.getElementById('view-name').textContent = userProfile.name;
