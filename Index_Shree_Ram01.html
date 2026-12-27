@@ -13,6 +13,111 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 
   <style>
+    /* सूर्य देव 12 नाम स्टाइल्स */
+.surya-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #fffdf7 0%, #f0f7ff 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 35, 65, 0.08);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+}
+
+.surya-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #fbbf24;
+}
+
+.surya-header h2 {
+  color: #b45309;
+  margin: 0 0 8px 0;
+  font-size: 1.6rem;
+}
+
+.surya-header p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.surya-goal-box {
+  background: #eff6ff;
+  border-left: 5px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.surya-goal-box h3 {
+  margin: 0 0 10px 0;
+  color: #1d4ed8;
+  font-size: 1.1rem;
+}
+
+.surya-goal-box ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.surya-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.surya-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surya-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.15);
+}
+
+.surya-card.highlight-card {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+}
+
+.surya-num {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fef3c7;
+  color: #b45309;
+  font-weight: bold;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.surya-card h3 {
+  margin: 0 0 8px 0;
+  color: #0f172a;
+  font-size: 1.15rem;
+}
+
+.surya-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
     :root {
       --bg-deep: #240707;
       --bg-maroon: #3D0C0C;
@@ -443,9 +548,13 @@
         <button data-tab="ai2027" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           🤖 2027 करियर AI
         </button>
+         <button data-tab="sandhya" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+          🌸 सूर्य देव के 12 नाम 
+        </button>
         <button data-tab="sandhya" class="tab-btn whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
           🌸 संध्या व 2027
         </button>
+       
       </div>
     </nav>
   </header>
@@ -867,8 +976,90 @@
         </div>
       </div>
     </section>
+        <!-- ==================== TAB 9: <!-- सूर्य देव के 12 नाम सेक्शन --> ==================== -->
+    <!-- सूर्य देव के 12 नाम सेक्शन -->
+<div id="surya-12-naam" class="tab-content surya-container" style="display: none;">
+  <div class="surya-header">
+    <h2>☀️ श्री सूर्य देव के 12 नाम (द्वादश नाम)</h2>
+    <p>मानस पूजा: सुबह स्नान के बाद सूर्य देव की ओर मुख करके मन ही मन जल अर्पित करने की भावना के साथ इन नामों का स्मरण करें।</p>
+  </div>
 
-    <!-- ==================== TAB 9: SANDHYA & 2027 ==================== -->
+  <!-- आपके विशेष लक्ष्यों के लिए हाइलाइट बॉक्स -->
+  <div class="surya-goal-box">
+    <h3>🎯 विशेष लक्ष्य हेतु मुख्य मंत्र</h3>
+    <ul>
+      <li><strong>जॉब सर्च और नई शुरुआत के लिए:</strong> ॐ सवित्रे नमः &nbsp;|&nbsp; ॐ खगाय नमः</li>
+      <li><strong>प्रमोशन, नेतृत्व और मान-सम्मान के लिए:</strong> ॐ आदित्याय नमः &nbsp;|&nbsp; ॐ भास्कराय नमः</li>
+      <li><strong>धन, समृद्धि और संपत्ति (Property) के लिए:</strong> ॐ हिरण्यगर्भाय नमः</li>
+    </ul>
+  </div>
+
+  <!-- 12 नामों की लिस्ट (कार्ड ग्रिड) -->
+  <div class="surya-grid">
+    <div class="surya-card">
+      <span class="surya-num">1</span>
+      <h3>ॐ मित्राय नमः</h3>
+      <p>अच्छे संबंध, मित्रता और कार्यक्षेत्र में टीम/सहयोगियों का साथ पाने के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">2</span>
+      <h3>ॐ रवये नमः</h3>
+      <p>नई ऊर्जा, तेज और उत्तम स्वास्थ्य (आँखों व हृदय) के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">3</span>
+      <h3>ॐ सूर्याय नमः</h3>
+      <p>नकारात्मकता दूर करने, आत्मविश्वास बढ़ाने और सफलता की दिशा पाने के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">4</span>
+      <h3>ॐ भानवे नमः</h3>
+      <p>जीवन में प्रकाश, ज्ञान और सकारात्मक ऊर्जा के संचार के लिए।</p>
+    </div>
+    <div class="surya-card highlight-card">
+      <span class="surya-num">5</span>
+      <h3>ॐ खगाय नमः</h3>
+      <p>रुके हुए कामों (जॉब प्रोसेस/इंटरव्यू) में गति लाने और स्थान परिवर्तन में सफलता के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">6</span>
+      <h3>ॐ पूष्णे नमः</h3>
+      <p>मानसिक व शारीरिक शक्ति, पोषण और धैर्य बढ़ाने के लिए।</p>
+    </div>
+    <div class="surya-card highlight-card">
+      <span class="surya-num">7</span>
+      <h3>ॐ हिरण्यगर्भाय नमः</h3>
+      <p>बौद्धिक क्षमता, सुख-समृद्धि, धन और संपत्ति (प्रॉपर्टी) निर्माण के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">8</span>
+      <h3>ॐ मरीचये नमः</h3>
+      <p>भ्रम व मानसिक तनाव दूर कर स्पष्ट निर्णय लेने की क्षमता बढ़ाने के लिए।</p>
+    </div>
+    <div class="surya-card highlight-card">
+      <span class="surya-num">9</span>
+      <h3>ॐ आदित्याय नमः</h3>
+      <p>कार्यक्षेत्र में प्रसिद्धि, नेतृत्व क्षमता, प्रमोशन और उच्च पद प्राप्ति के लिए।</p>
+    </div>
+    <div class="surya-card highlight-card">
+      <span class="surya-num">10</span>
+      <h3>ॐ सवित्रे नमः</h3>
+      <p>जीवन में नया बदलाव, नई शुरुआत और नए करियर अवसरों को आकर्षित करने के लिए।</p>
+    </div>
+    <div class="surya-card">
+      <span class="surya-num">11</span>
+      <h3>ॐ अर्काय नमः</h3>
+      <p>गंभीर बाधाओं को दूर करने, शत्रुओं पर विजय और रोगों से मुक्ति के लिए।</p>
+    </div>
+    <div class="surya-card highlight-card">
+      <span class="surya-num">12</span>
+      <h3>ॐ भास्कराय नमः</h3>
+      <p>समाज में मान-सम्मान, यश और अपनी मेहनत का सही फल/पहचान पाने के लिए।</p>
+    </div>
+  </div>
+</div>
+
+    <!-- ==================== TAB 10: SANDHYA & 2027 ==================== -->
     <section id="tab-sandhya" class="tab-content hidden space-y-4">
       <div class="sacred-3d-card p-5">
         <h2 class="text-xl font-yatra gold-text">🌸 संध्या साहू — शांति, परिवार कल्याण एवं करियर प्रार्थना</h2>
@@ -1760,9 +1951,25 @@
       stopDroneMusic();
       document.getElementById('audio-bar').classList.add('hidden');
     }
+/* =====================================================================
+       10.सूर्य देव 12 नाम स्टाइल्स
+       ===================================================================== */
 
+    function openTab(evt, tabId) {
+  var contents = document.getElementsByClassName("tab-content");
+  for (var i = 0; i < contents.length; i++) {
+    contents[i].style.display = "none";
+  }
+  var buttons = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  document.getElementById(tabId).style.display = "block";
+  if (evt && evt.currentTarget) {
+    evt.currentTarget.classList.add("active");
+  }}
     /* =====================================================================
-       10. PROFILE, DAILY AI & HABITS
+       11. PROFILE, DAILY AI & HABITS
        ===================================================================== */
     function loadProfileUI() {
       document.getElementById('view-name').textContent = userProfile.name;
