@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Intune admin center — Interactive Reference</title>
+<style>
+  :root {
+    --topbar-bg: #0f6cbd;
+    --topbar-hover: rgba(255, 255, 255, 0.14);
+    --nav-bg: #f3f2f1;
+    --nav-hover: #e1dfdd;
+    --blade-bg: #faf9f8;
+    --surface: #ffffff;
+    --border: #e1dfdd;
+    --border-strong: #c8c6c4;
+    --text-primary: #201f1e;
+    --text-secondary: #605e5c;
+    --text-muted: #8a8886;
+    --accent: #0078d4;
+    --accent-hover: #106ebe;
+    --accent-light: #eff6fc;
+    --accent-border: #c7e0f4;
+    --success: #107c10;
+    --success-light: #dff6dd;
+    --tip-bg: #eff6fc;
+    --tip-border: #0078d4;
+    --code-bg: #f3f2f1;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.16);
+    --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    background: var(--surface);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Microsoft Fluent Blue Top Bar */
+  .topbar {
+    height: 48px;
+    background: var(--topbar-bg);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 0;
+    flex-shrink: 0;
+    z-index: 50;
+    font-size: 13px;
+    position: relative;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .icon-btn-top {
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.12s;
+    flex-shrink: 0;
+  }
+  .icon-btn-top:hover { background: var(--topbar-hover); }
+
+  .brand-title {
+    font-weight: 600;
+    font-size: 15px;
+    padding: 0 12px 0 4px;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .topbar-search-wrap {
+    flex: 1;
+    max-width: 440px;
+    margin: 0 14px;
+    position: relative;
+  }
+
+  .topbar-search {
+    width: 100%;
+    height: 30px;
+    border-radius: 3px;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    color: #201f1e;
+    padding: 0 10px 0 32px;
+    font-size: 12.5px;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .topbar-search::placeholder { color: #605e5c; }
+  .topbar-search:focus {
+    background: #ffffff;
+    box-shadow: 0 0 0 2px #004578;
+  }
+
+  .search-icon-svg {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #605e5c;
+  }
+
+  .search-dropdown {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    border-radius: 2px;
+    max-height: 360px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+  }
+  .search-dropdown.open { display: block; }
+
+  .search-result-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--nav-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .search-result-item:hover { background: var(--accent-light); }
+  .search-result-title { font-weight: 600; font-size: 13px; color: var(--accent); }
+  .search-result-path { font-size: 11px; color: var(--text-secondary); }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 2px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .user-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 10px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    text-align: right;
+  }
+  .user-profile-btn:hover { background: var(--topbar-hover); }
+
+  .user-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 11px;
+  }
+  .user-email { font-weight: 600; font-size: 12px; }
+  .user-tenant { color: rgba(255,255,255,0.88); font-size: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .blur-privacy {
+    filter: blur(4px);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #004578;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.65);
+  }
+
+  /* 9-Dot App Launcher Popup */
+  .launcher-menu {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 320px;
+    background: #fff;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 16px;
+    display: none;
+    z-index: 200;
+  }
+  .launcher-menu.open { display: block; }
+  .launcher-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .launcher-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .launcher-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.12s;
+  }
+  .launcher-item:hover {
+    background: #f3f2f1;
+    border-color: #d2d0ce;
+  }
+  .launcher-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Profile Dropdown Popup (Non-redirecting authentic look) */
+  .profile-menu {
+    position: absolute;
+    top: 48px;
+    right: 4px;
+    width: 320px;
+    background: #fff;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: none;
+    z-index: 200;
+  }
+  .profile-menu.open { display: block; }
+  .pm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .pm-signout {
+    color: var(--text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+  .pm-signout:hover { background: #f3f2f1; text-decoration: underline; }
+  .pm-body {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    align-items: center;
+  }
+  .pm-avatar-lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #004578;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .pm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .pm-link {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .pm-link:hover { text-decoration: underline; }
+  .pm-actions {
+    border-top: 1px solid var(--border);
+    padding: 6px 0;
+  }
+  .pm-action-item {
+    display: block;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .pm-action-item:hover { background: #f3f2f1; text-decoration: underline; }
+  .pm-note {
+    padding: 8px 16px;
+    background: #faf9f8;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Main Workspace */
+  .workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Left Primary Navigation Rail */
+  .primary-nav {
+    width: 215px;
+    background: var(--nav-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    transition: width 0.18s ease;
+    z-index: 20;
+  }
+  .primary-nav.collapsed { width: 48px; }
+
+  .nav-collapse-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .primary-nav.collapsed .nav-collapse-row { justify-content: center; }
+
+  .collapse-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .collapse-btn:hover { background: var(--nav-hover); color: var(--text-primary); }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    border-left: 3px solid transparent;
+    transition: background 0.1s;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .nav-item:hover { background: var(--nav-hover); }
+  .nav-item.active {
+    background: var(--surface);
+    border-left-color: var(--accent);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+
+  .primary-nav.collapsed .nav-label,
+  .primary-nav.collapsed .nav-badge,
+  .primary-nav.collapsed .nav-progress-footer { display: none; }
+  .primary-nav.collapsed .nav-item { justify-content: center; padding: 10px 0; }
+
+  .nav-badge {
+    font-size: 10px;
+    color: var(--text-secondary);
+    background: #e1dfdd;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .nav-item.active .nav-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .nav-progress-footer {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: #edebe9;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .progress-bar-bg {
+    height: 6px;
+    background: #d2d0ce;
+    border-radius: 3px;
+    margin: 6px 0 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Secondary Sub-Navigation Blade */
+  .secondary-blade {
+    width: 240px;
+    background: var(--blade-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    z-index: 15;
+  }
+  .secondary-blade.hidden { display: none; }
+
+  .blade-header {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .blade-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .blade-group-label {
+    padding: 12px 14px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+
+  .sub-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background 0.1s;
+  }
+  .sub-item:hover { background: var(--nav-hover); }
+  .sub-item.active {
+    background: var(--accent-light);
+    border-left-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .sub-check {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+    color: transparent;
+  }
+  .sub-check.done {
+    background: var(--success-light);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  /* Main Content Area */
+  .content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .breadcrumb-bar {
+    padding: 10px 24px 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #f3f2f1;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .breadcrumb-link { color: var(--accent); cursor: pointer; text-decoration: none; }
+  .breadcrumb-link:hover { text-decoration: underline; }
+  .breadcrumb-sep { color: var(--text-muted); }
+
+  .content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 28px 40px;
+  }
+
+  .detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .detail-title-group { display: flex; align-items: flex-start; gap: 14px; }
+
+  .detail-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .detail-title { font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
+  .detail-subtitle { font-size: 13.5px; color: var(--text-secondary); margin-top: 3px; }
+
+  .detail-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.12s;
+  }
+  .btn:hover { background: var(--nav-bg); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-reviewed { background: var(--success-light); color: var(--success); border-color: #9fd89f; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+    max-width: 1120px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    grid-column: span 12;
+  }
+  .card.half { grid-column: span 6; }
+  @media (max-width: 1024px) { .card.half { grid-column: span 12; } }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title-bar { width: 3px; height: 14px; background: var(--accent); border-radius: 2px; }
+  .card p { font-size: 13.5px; line-height: 1.6; color: #323130; }
+
+  .action-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .action-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+    color: #323130;
+  }
+  .action-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .tip-box {
+    background: var(--tip-bg);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--tip-border);
+    border-radius: 2px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #201f1e;
+  }
+  .tip-label {
+    font-weight: 700;
+    color: #004578;
+    margin-bottom: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .url-box {
+    background: #faf9f8;
+    border: 1px dashed #c8c6c4;
+    border-radius: 2px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .url-box a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .url-box a:hover { text-decoration: underline; }
+
+  .code-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .code-chip {
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--border-strong);
+    padding: 4px 9px;
+    border-radius: 2px;
+    color: #201f1e;
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .sub-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 12px 14px;
+    background: var(--blade-bg);
+    cursor: pointer;
+    transition: all 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sub-card:hover { border-color: var(--accent); background: var(--accent-light); }
+  .sub-card-title { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sub-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 24px;
+    background: #201f1e;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .user-meta, .brand-title { display: none; }
+    .primary-nav {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .primary-nav.mobile-open { transform: translateX(0); }
+    .secondary-blade {
+      position: absolute;
+      top: 0; bottom: 0; left: 48px;
+      box-shadow: var(--shadow-md);
+    }
+    .content-scroll { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Microsoft Fluent Blue Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn-top" id="launcherBtn" title="Microsoft 365 App Launcher" aria-label="App Launcher">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <circle cx="4" cy="4" r="1.65"/><circle cx="10" cy="4" r="1.65"/><circle cx="16" cy="4" r="1.65"/>
+          <circle cx="4" cy="10" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="16" cy="10" r="1.65"/>
+          <circle cx="4" cy="16" r="1.65"/><circle cx="10" cy="16" r="1.65"/><circle cx="16" cy="16" r="1.65"/>
+        </svg>
+      </button>
+      <span class="brand-title">Microsoft Intune admin center</span>
+    </div>
+
+    <div class="topbar-search-wrap">
+      <input type="text" id="globalSearch" class="topbar-search" placeholder="Search sections, blades, policies, or Microsoft Learn docs..." autocomplete="off">
+      <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+      </svg>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn-top" title="Notifications" onclick="showToast('No new tenant alerts (Simulation mode)')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <button class="icon-btn-top" title="Settings" onclick="selectNav('tenant', 'ten_custom')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+      <a class="icon-btn-top" href="https://learn.microsoft.com/en-us/mem/intune/" target="_blank" rel="noopener" title="Microsoft Intune Learn Docs">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </a>
+
+      <!-- Profile Button (Blurred email & tenant for privacy) -->
+      <button class="user-profile-btn" id="profileBtn" title="Account manager">
+        <div class="user-meta">
+          <span class="user-email blur-privacy">user@contoso-demo</span>
+          <span class="user-tenant blur-privacy">IT DEMO TENANT</span>
+        </div>
+        <div class="user-avatar">RK</div>
+      </button>
+    </div>
+
+    <!-- 9-Dot App Launcher Popup (4 Core Microsoft Cloud Portals) -->
+    <div class="launcher-menu" id="launcherMenu">
+      <div class="launcher-title">Microsoft Cloud Portals</div>
+      <div class="launcher-grid">
+        <a class="launcher-item" href="https://intune.microsoft.com" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" flex-shrink="0">
+            <rect width="24" height="24" rx="4" fill="#0078D4"/>
+            <rect x="4.5" y="6" width="15" height="9.5" rx="1.2" fill="#ffffff" opacity="0.95"/>
+            <rect x="8.5" y="17" width="7" height="2" rx="1" fill="#50E6FF"/>
+          </svg>
+          <span>Microsoft Intune</span>
+        </a>
+        <a class="launcher-item" href="https://security.microsoft.com" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 2L4 5v6.2c0 5.4 3.7 10.4 8 11.8 4.3-1.4 8-6.4 8-11.8V5l-8-3z" fill="#0078D4"/>
+            <path d="M12 2v21c4.3-1.4 8-6.4 8-11.8V5l-8-3z" fill="#50E6FF" opacity="0.9"/>
+            <path d="M12 6.2l-4.6 1.7v3.4c0 3.1 2 6 4.6 6.9V6.2z" fill="#ffffff" opacity="0.85"/>
+          </svg>
+          <span>Microsoft Defender</span>
+        </a>
+        <a class="launcher-item" href="https://entra.microsoft.com" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 2L2 18.2 12 22l10-3.8L12 2z" fill="#0078D4"/>
+            <path d="M12 2v20l10-3.8L12 2z" fill="#50E6FF"/>
+            <path d="M12 8.2L7.2 16l4.8 1.9 4.8-1.9L12 8.2z" fill="#ffffff" opacity="0.92"/>
+          </svg>
+          <span>Microsoft Entra ID</span>
+        </a>
+        <a class="launcher-item" href="https://admin.microsoft.com" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="9.2" height="9.2" fill="#F25022"/>
+            <rect x="12.8" y="2" width="9.2" height="9.2" fill="#7FBA00"/>
+            <rect x="2" y="12.8" width="9.2" height="9.2" fill="#00A4EF"/>
+            <rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#FFB900"/>
+          </svg>
+          <span>Microsoft 365</span>
+        </a>
+      </div>
+      <div class="launcher-footer">Click any portal above to open the official Microsoft sign-in page in a new tab.</div>
+    </div>
+
+    <!-- Profile Dropdown Menu (Blurred identity, non-redirecting authentic links) -->
+    <div class="profile-menu" id="profileMenu">
+      <div class="pm-header">
+        <span class="blur-privacy" style="font-weight:600;">IT DEMO TENANT</span>
+        <span class="pm-signout" onclick="showToast('Sign out clicked (Simulation only — no redirect)')">Sign out</span>
+      </div>
+      <div class="pm-body">
+        <div class="pm-avatar-lg">RK</div>
+        <div class="pm-info">
+          <strong class="blur-privacy">R. K. Demo Admin</strong>
+          <span class="blur-privacy" style="font-size:12px; color:var(--text-secondary);">user@contoso-demo</span>
+          <span class="pm-link" onclick="showToast('View account clicked (Simulation only — no redirect)')">View account</span>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <span class="pm-action-item" onclick="showToast('Switch directory clicked (Simulation only — no redirect)')">Switch directory</span>
+        <span class="pm-action-item" onclick="showToast('Sign in with a different account clicked (Simulation only — no redirect)')">Sign in with a different account</span>
+      </div>
+      <div class="pm-note">Identity &amp; tenant details are blurred for privacy. Account links are simulated and do not redirect.</div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <nav class="primary-nav" id="primaryNav">
+      <div class="nav-collapse-row">
+        <button class="collapse-btn" id="collapseNavBtn" title="Collapse/Expand sidebar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M10 3L5 8l5 5"/>
+          </svg>
+        </button>
+      </div>
+      <div id="primaryNavItems"></div>
+      <div class="nav-progress-footer">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Study Progress</span>
+          <strong id="progressText">0 / 0</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <span style="font-size:10px; color:#605e5c;">Saved locally in browser</span>
+      </div>
+    </nav>
+
+    <aside class="secondary-blade hidden" id="secondaryBlade">
+      <div class="blade-header">
+        <span class="blade-header-title" id="bladeHeaderTitle">Devices</span>
+      </div>
+      <div id="secondaryBladeItems"></div>
+    </aside>
+
+    <main class="content-area">
+      <div class="breadcrumb-bar" id="breadcrumbBar"></div>
+      <div class="content-scroll" id="contentScroll"></div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Fluent-style SVG icons */
+const ICONS = {
+  home: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>`,
+  dashboard: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+  allservices: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+  explorer: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6264A7" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+  devices: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  apps: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>`,
+  security: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#107C10" stroke-width="2"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
+  agents: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8764B8" stroke-width="2"><path d="M12 2l2.4 6.1L20.5 10.5l-6.1 2.4L12 19l-2.4-6.1L3.5 10.5l6.1-2.4L12 2z"/></svg>`,
+  reports: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  users: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  groups: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  tenant: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>`,
+  support: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D13438" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+};
+
+/* Complete Intune Knowledge Base with direct Microsoft Learn URLs */
+const INTUNE_DATA = [
+  {
+    id: "home",
+    label: "Home",
+    icon: "home",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/what-is-intune",
+    summary: "Default landing page displaying tenant health snapshots, recent alerts, and quick links.",
+    definition: "The Home blade is the entry point of the Microsoft Intune admin center. It provides an instant pulse check on your tenant, showing total enrolled devices, recent configuration errors, service health advisories, and shortcuts to guided setup scenarios.",
+    actions: [
+      "View quick-launch cards for enrolling devices, deploying apps, and configuring security.",
+      "Review recent Intune service health messages and critical alerts.",
+      "Jump directly into Microsoft Learn documentation and guided scenarios."
+    ],
+    tip: "As an Intune Engineer, start every morning here or in Tenant Status to catch overnight service advisories before tackling Service Desk escalations.",
+    logs: ["Microsoft 365 Message Center", "Service Health Dashboard"],
+    groups: []
+  },
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: "dashboard",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/reports",
+    summary: "Customizable tile-based monitoring workspace for your endpoint team.",
+    definition: "Dashboard lets you build, customize, and share live metric tiles covering device compliance, OS distribution, app install failures, and enrollment trends.",
+    actions: [
+      "Create new custom dashboards tailored to L1/L2 support or management.",
+      "Edit, resize, and rearrange monitoring tiles (compliance, updates, app status).",
+      "Share and publish dashboards with specific Entra ID teams or RBAC roles."
+    ],
+    tip: "Separate Pilot Ring health from Production Ring health on your custom dashboard so regressions show up immediately.",
+    logs: ["Intune Monitor Tiles", "Power BI Data Warehouse"],
+    groups: []
+  },
+  {
+    id: "allservices",
+    label: "All services",
+    icon: "allservices",
+    url: "https://learn.microsoft.com/en-us/mem/intune/",
+    summary: "Searchable catalog of every blade and feature available in the Intune portal.",
+    definition: "All services provides a single alphabetically organized directory of every Intune capability—ideal when you need to jump directly to a specific policy blade.",
+    actions: [
+      "Search across all Intune services by keyword (e.g., 'Autopilot', 'BitLocker', 'LAPS').",
+      "Favorite frequently used blades to pin shortcuts quickly.",
+      "Discover newly released preview features across the tenant."
+    ],
+    tip: "Microsoft updates Intune navigation periodically. Using All services (or the top search bar) is the fastest way to locate relocated settings.",
+    logs: ["Portal Feature Catalog"],
+    groups: []
+  },
+  {
+    id: "explorer",
+    label: "Explorer",
+    icon: "explorer",
+    url: "https://learn.microsoft.com/en-us/mem/intune/copilot/copilot-intune-overview",
+    summary: "AI / Copilot-powered natural language query interface for your endpoints.",
+    definition: "Explorer uses Security Copilot integration to let administrators ask plain-English questions about device inventory, compliance posture, policy conflicts, and app failures.",
+    actions: [
+      "Run natural-language queries (e.g., 'Show Windows 11 devices missing BitLocker').",
+      "Summarize device properties, recent sync failures, and policy assignments.",
+      "Speed up root-cause triage for escalated L3 tickets."
+    ],
+    tip: "Knowing how to run equivalent queries via Microsoft Graph PowerShell is a huge L3 interview advantage even in tenants without Copilot licenses.",
+    logs: ["Security Copilot", "Microsoft Graph API"],
+    groups: []
+  },
+  {
+    id: "devices",
+    label: "Devices",
+    icon: "devices",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/manage-devices",
+    summary: "Core workspace to manage, enroll, configure, patch, and troubleshoot Windows, macOS, iOS, and Android devices.",
+    definition: "The Devices blade is where an Intune Engineer spends most of their day. It centralizes device inventory, remote actions, Configuration Profiles, Compliance Policies, Windows Autopilot enrollment, Update Rings, and Deployment Monitoring.",
+    actions: [
+      "Manage corporate and BYOD devices across Windows, macOS, iOS/iPadOS, Android, and Linux.",
+      "Execute remote actions like Wipe, Retire, Fresh Start, Autopilot Reset, Sync, and Restart.",
+      "Deploy Settings Catalog policies, PowerShell scripts, and Proactive Remediations."
+    ],
+    tip: "Always know the difference between Wipe (factory reset for leavers), Fresh Start (clean OS without OEM bloatware), and Retire (removes corporate data only).",
+    logs: ["IntuneManagementExtension.log", "dsregcmd /status", "MDMDiagReport.html"],
+    groups: [
+      {
+        label: "Inventory",
+        items: [
+          {
+            id: "dev_overview",
+            label: "Overview",
+            url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/manage-devices",
+            subtitle: "Cross-platform device health and enrollment snapshot",
+            definition: "Shows total enrolled devices broken down by platform, compliance state, configuration profile status, and software update alerts.",
+            actions: [
+              "View counts of Windows, iOS, Android, and macOS devices.",
+              "Spot sudden spikes in non-compliant devices or enrollment errors."
+            ],
+            tip: "Check this screen every morning for abnormal drops in compliant devices.",
+            logs: ["Device overview alerts"]
+          },
+          {
+            id: "dev_all",
+            label: "All devices",
+            url: "https://learn.microsoft.com/en-us/mem/intune/remote-actions/devices-wipe",
+            subtitle: "Complete searchable inventory with remote device actions",
+            definition: "Displays every device enrolled in Intune along with OS version, ownership (Corporate/Personal), compliance status, primary user, and last check-in timestamp.",
+            actions: [
+              "Wipe: Full factory reset back to OOBE (standard when an employee leaves; keeps Autopilot hash intact).",
+              "Retire: Removes managed corporate data/apps without wiping personal photos (best for BYOD).",
+              "Fresh Start: Reinstalls clean Windows without OEM bloatware.",
+              "Sync / Restart / Collect diagnostics / Rotate BitLocker key."
+            ],
+            tip: "Never delete the Autopilot Hardware Hash from Devices > Enrollment when rebuilding a laptop for a new user—just trigger a Wipe from All devices.",
+            logs: ["Collect diagnostics (.zip)", "Event ID 76", "reagentc /info"]
+          }
+        ]
+      },
+      {
+        label: "Manage devices",
+        items: [
+          {
+            id: "dev_config",
+            label: "Configuration",
+            url: "https://learn.microsoft.com/en-us/mem/intune/configuration/device-profile-create",
+            subtitle: "Settings Catalog, Templates, Wi-Fi, VPN & Certificates",
+            definition: "Replaces traditional Active Directory Group Policies (GPOs) in the cloud. Used to configure OS behavior, browsers, Wi-Fi, VPN, SCEP/PKCS certificates, and custom OMA-URI settings.",
+            actions: [
+              "Create Settings Catalog policies for granular Windows/macOS settings.",
+              "Deploy Trusted Root, Intermediate, and SCEP/PKCS certificates.",
+              "Check Per-setting status to resolve policy conflicts."
+            ],
+            tip: "If two profiles configure the same setting differently, Intune marks both as 'Conflict'. Always check Per-setting status.",
+            logs: ["DeviceManagement-Enterprise-Diagnostics-Provider/Admin", "mdmdiagnosticstool.exe"]
+          },
+          {
+            id: "dev_compliance",
+            label: "Compliance",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/device-compliance-get-started",
+            subtitle: "Security health rules tied to Entra ID Conditional Access",
+            definition: "Defines the minimum security bar a device must meet (BitLocker encrypted, Firewall on, minimum OS build, password complexity) before Conditional Access lets it open Outlook or Teams.",
+            actions: [
+              "Create OS-specific compliance policies with custom grace periods.",
+              "Configure Actions for noncompliance (email alert, mark non-compliant, retire).",
+              "Pair compliance status directly with Entra ID Conditional Access."
+            ],
+            tip: "When a user is blocked from Teams/Outlook, check Devices > [Device] > Device compliance first.",
+            logs: ["dsregcmd /status", "Company Portal > Check Status"]
+          },
+          {
+            id: "dev_scripts",
+            label: "Scripts and remediations",
+            url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/remediations",
+            subtitle: "PowerShell scripts & Proactive Remediations",
+            definition: "Runs PowerShell scripts on Windows devices (and shell scripts on macOS). Remediations pair a Detection script with a Remediation script to automatically detect and self-heal issues.",
+            actions: [
+              "Deploy one-time PowerShell scripts as SYSTEM or logged-on user.",
+              "Schedule Proactive Remediations to auto-fix recurring issues.",
+              "Track exit codes (0 = compliant/fixed, 1 = issue detected)."
+            ],
+            tip: "Proactive Remediations eliminate recurring Service Desk tickets—highlight them in L3 interviews.",
+            logs: ["IntuneManagementExtension.log", "AgentExecutor.log"]
+          }
+        ]
+      },
+      {
+        label: "Device onboarding",
+        items: [
+          {
+            id: "dev_enrollment",
+            label: "Enrollment (Autopilot & ESP)",
+            url: "https://learn.microsoft.com/en-us/autopilot/overview",
+            subtitle: "Windows Autopilot, Hardware Hashes, ESP, Apple ADE & Android Enterprise",
+            definition: "Controls how new devices join Intune. Includes Windows Autopilot deployment profiles, hardware hash registration, Enrollment Status Page (ESP), and enrollment restrictions.",
+            actions: [
+              "Import vendor CSV hardware hashes & assign Group Tags (e.g., HR-Laptops).",
+              "Create Autopilot Deployment Profiles (User-Driven vs. Self-Deploying).",
+              "Configure ESP blocking apps, timeouts, and 'Allow users to collect logs'."
+            ],
+            tip: "For 1,000 laptops split across 3 teams, bulk-update Group Tags via PowerShell Graph API (Set-AutopilotDevice) and target Dynamic Device Groups using [OrderID]:Tag.",
+            logs: ["ModernDeployment-Diagnostics-Provider/Autopilot", "Error 0x800705b4"]
+          }
+        ]
+      },
+      {
+        label: "Manage updates",
+        items: [
+          {
+            id: "dev_updates",
+            label: "Update rings & Feature updates",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/windows-10-update-rings",
+            subtitle: "Windows Update for Business & mobile OS patching",
+            definition: "Manages patching across Windows 10/11, macOS, and iOS using phased rollout rings (Pilot → Broad → Production).",
+            actions: [
+              "Update rings: Configure deferral days, active hours, and deadline/reboot behavior.",
+              "Feature updates: Lock or upgrade devices to a specific Windows build.",
+              "Quality updates: Push expedited emergency patches for critical CVEs."
+            ],
+            tip: "Always maintain a 5–10% Pilot Ring with 0–3 day deferrals before Production.",
+            logs: ["Windows Update Reports", "WindowsUpdateClient Event Log"]
+          }
+        ]
+      },
+      {
+        label: "Monitor",
+        items: [
+          {
+            id: "dev_mon_autopilot",
+            label: "Autopilot deployments & Failures",
+            url: "https://learn.microsoft.com/en-us/autopilot/troubleshooting-faq",
+            subtitle: "Live 30-day tracker for Autopilot & ESP deployments",
+            definition: "Shows every recent Autopilot enrollment with Serial number, Device name, User, Autopilot profile, Enrollment state, and elapsed deployment time.",
+            actions: [
+              "Filter deployments by Enrollment state or ESP state to track batches.",
+              "Click any failed device row to inspect or download Device diagnostics.",
+              "Export the live deployment report to CSV for management."
+            ],
+            tip: "If the same serial number fails repeatedly in this report, clean up the stale failed Intune/Entra device objects before retrying.",
+            logs: ["Device diagnostics (.zip)", "Get-AutopilotDiagnostics"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "apps",
+    label: "Apps",
+    icon: "apps",
+    url: "https://learn.microsoft.com/en-us/mem/intune/apps/app-management",
+    summary: "Software packaging, deployment, updates, and Mobile Application Management (MAM).",
+    definition: "The Apps blade handles the entire software lifecycle across corporate and personal devices—from packaging Win32 (.intunewin) desktop installers to protecting corporate email data on BYOD phones.",
+    actions: [
+      "Deploy Win32 (.intunewin), Microsoft Store (Winget), M365 Apps, LOB, and Web apps.",
+      "Configure Detection Rules, Requirements, Dependencies, and Supersedence.",
+      "Protect corporate data on BYOD devices with App Protection Policies (MAM)."
+    ],
+    tip: "Never mix Line-of-Business (LOB) apps and Win32 apps as blocking apps in Autopilot ESP.",
+    logs: ["IntuneManagementExtension.log", "AppWorkload.log"],
+    groups: [
+      {
+        label: "Deploy",
+        items: [
+          {
+            id: "apps_all",
+            label: "All apps",
+            url: "https://learn.microsoft.com/en-us/mem/intune/apps/apps-win32-add",
+            subtitle: "Deploy Win32, Store, M365 Apps, macOS & mobile apps",
+            definition: "Central catalog of every application deployed through Intune with install/uninstall commands, assignments, and live install status.",
+            actions: [
+              "Upload Win32 (.intunewin) apps wrapped with IntuneWinAppUtil.exe.",
+              "Define silent install commands, return codes (0, 3010), and detection rules."
+            ],
+            tip: "Test every Win32 app locally under SYSTEM context using 'PsExec.exe -i -s cmd.exe' before deploying.",
+            logs: ["Exit codes: 0, 1603, 3010"]
+          }
+        ]
+      },
+      {
+        label: "Policy",
+        items: [
+          {
+            id: "apps_mam",
+            label: "App protection policies (MAM)",
+            url: "https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy",
+            subtitle: "Protect corporate data inside Outlook, Teams & Edge (BYOD)",
+            definition: "Secures company data inside mobile apps without requiring full device enrollment. Prevents copy/paste, screenshots, or Save As to personal cloud storage.",
+            actions: [
+              "Block copy/cut/paste and 'Save As' to unmanaged personal apps.",
+              "Require app-level PIN or FaceID/biometrics to open Outlook/Teams."
+            ],
+            tip: "Ideal for personal (BYOD) phones—users keep privacy while IT secures company data.",
+            logs: ["App protection status report"]
+          },
+          {
+            id: "apps_config",
+            label: "App configuration policies",
+            url: "https://learn.microsoft.com/en-us/mem/intune/apps/app-configuration-policies-overview",
+            subtitle: "Pre-configure app settings before first launch",
+            definition: "Pushes settings (like server URLs, email profiles, or Edge bookmarks) directly into apps so users don't configure them manually.",
+            actions: ["Configure managed devices (MDM) or managed apps (MAM)."],
+            tip: "Reduces Day-1 Help Desk calls by eliminating manual app setup.",
+            logs: ["App configuration status"]
+          },
+          {
+            id: "apps_wipe",
+            label: "App selective wipe",
+            url: "https://learn.microsoft.com/en-us/mem/intune/apps/apps-selective-wipe",
+            subtitle: "Erase corporate data from a user's app without wiping the phone",
+            definition: "Removes only company account data inside MAM-protected apps when a BYOD user leaves or loses a phone.",
+            actions: ["Create a selective wipe request targeting a user and device."],
+            tip: "Always use App selective wipe for personal phones instead of device Wipe.",
+            logs: ["App selective wipe log"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "security",
+    label: "Endpoint security",
+    icon: "security",
+    url: "https://learn.microsoft.com/en-us/mem/intune/protect/endpoint-security",
+    summary: "Dedicated security hardening hub: BitLocker, Defender, Firewall, ASR, LAPS & EPM.",
+    definition: "Endpoint security groups all security-focused policies in one place so cybersecurity and endpoint engineers can harden devices without digging through general Device Configuration profiles.",
+    actions: [
+      "Enforce BitLocker (Windows) and FileVault (macOS) disk encryption.",
+      "Deploy Security Baselines, Antivirus, Firewall, and Attack Surface Reduction rules.",
+      "Manage Windows LAPS and Endpoint Privilege Management (EPM)."
+    ],
+    tip: "Endpoint encryption (BitLocker) lives here under Disk encryption.",
+    logs: ["BitLocker-API/Management", "Defender Operational Log"],
+    groups: [
+      {
+        label: "Manage",
+        items: [
+          {
+            id: "sec_baselines",
+            label: "Security baselines",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/security-baselines",
+            subtitle: "Pre-built Microsoft recommended hardening templates",
+            definition: "Curated bundles of security settings (Windows, Edge, Defender for Endpoint) aligned with Microsoft best practices.",
+            actions: ["Deploy versioned baselines and compare changes between releases."],
+            tip: "Test new Security Baseline versions in a Pilot group first.",
+            logs: ["Baseline conflict report"]
+          },
+          {
+            id: "sec_encryption",
+            label: "Disk encryption (BitLocker / FileVault)",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/encrypt-devices",
+            subtitle: "BitLocker & Personal Data Encryption (Windows), FileVault (macOS)",
+            definition: "Controls full-disk encryption across corporate endpoints and automatically backs up recovery keys into Microsoft Entra ID.",
+            actions: [
+              "Enable silent BitLocker encryption on Windows OS/fixed drives.",
+              "Force escrow of BitLocker recovery keys to Entra ID."
+            ],
+            tip: "For silent Autopilot BitLocker encryption, ensure 'Hide prompt about third-party encryption' is set to Yes.",
+            logs: ["BitLocker-API/Management", "manage-bde -status"]
+          },
+          {
+            id: "sec_av",
+            label: "Antivirus & Firewall",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/antivirus-microsoft-defender-settings-windows",
+            subtitle: "Microsoft Defender Antivirus scans, exclusions & firewall rules",
+            definition: "Manages real-time protection, cloud-delivered protection, scheduled scans, and Windows/macOS firewall profiles.",
+            actions: ["Configure real-time protection and PUA blocking.", "Push inbound/outbound firewall rules."],
+            tip: "Minimize exclusions and document business justification for audits.",
+            logs: ["Windows Defender Operational Log"]
+          },
+          {
+            id: "sec_account",
+            label: "Account protection (Windows LAPS)",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-overview",
+            subtitle: "Windows LAPS, Windows Hello for Business & Local Groups",
+            definition: "Automatically rotates local Administrator passwords (Windows LAPS) and enables passwordless sign-in (Windows Hello for Business).",
+            actions: ["Back up rotated local admin passwords to Entra ID."],
+            tip: "Windows LAPS + Standard user accounts replaces shared local admin passwords.",
+            logs: ["LAPS Operational Event Log"]
+          },
+          {
+            id: "sec_epm",
+            label: "Endpoint Privilege Management (EPM)",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/epm-overview",
+            subtitle: "Just-in-time admin elevation for standard users",
+            definition: "Lets standard (non-admin) users run approved applications or tasks with temporary elevated privileges.",
+            actions: ["Create elevation rules and approve pending requests."],
+            tip: "Eliminates permanent local admin rights for developers and VIPs.",
+            logs: ["EPM Elevation Report"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "agents",
+    label: "Agents",
+    icon: "agents",
+    url: "https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot",
+    summary: "AI Agents and automated remediation assistants integrated with Intune.",
+    definition: "A newer Intune admin center hub for configuring, monitoring, and governing AI-driven endpoint management agents that automate diagnostics, compliance triage, and security remediation.",
+    actions: ["View available AI agents and review automated recommendations."],
+    tip: "Great talking point to show you stay current with modern autonomous endpoint management.",
+    logs: ["Agent Activity & Audit Logs"],
+    groups: []
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    icon: "reports",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/reports",
+    summary: "Centralized reporting hub for audits, Endpoint analytics, and Power BI exports.",
+    definition: "Provides exportable operational, security, and performance reports across the entire fleet for compliance audits and proactive troubleshooting.",
+    actions: [
+      "Export CSV reports for device compliance, encryption, and Windows updates.",
+      "Monitor Endpoint analytics (Startup performance, App reliability, Battery health)."
+    ],
+    tip: "Endpoint analytics is great to mention in interviews for proactive IT support.",
+    logs: ["Diagnostic settings", "Data warehouse OData feed"],
+    groups: [
+      {
+        label: "Monitoring",
+        items: [
+          {
+            id: "rep_core",
+            label: "Compliance & Encryption reports",
+            url: "https://learn.microsoft.com/en-us/mem/intune/protect/encryption-monitor",
+            subtitle: "Audit-ready CSV reports for operational & BitLocker status",
+            definition: "Shows compliant vs. non-compliant devices and BitLocker/FileVault encryption posture across all endpoints.",
+            actions: ["Export monthly audit CSVs filtered by OS or status."],
+            tip: "Check this report whenever a device unexpectedly shows non-compliant for BitLocker.",
+            logs: ["CSV Exports"]
+          },
+          {
+            id: "rep_analytics",
+            label: "Endpoint analytics",
+            url: "https://learn.microsoft.com/en-us/mem/analytics/overview",
+            subtitle: "Startup performance, App reliability & Work from anywhere",
+            definition: "Measures real end-user experience—boot times, BSODs, app crashes, and Windows 11 hardware readiness.",
+            actions: ["Identify slow-booting laptops before users submit tickets."],
+            tip: "Turns IT from reactive ticket-takers into proactive experience engineers.",
+            logs: ["Endpoint analytics scores"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "users",
+    label: "Users",
+    icon: "users",
+    url: "https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-users",
+    summary: "Direct view of Microsoft Entra ID user accounts synced into Intune.",
+    definition: "Gives Intune Engineers quick access to user profiles, assigned devices, licenses, group memberships, and sign-in logs without leaving the Intune admin center.",
+    actions: ["Inspect user devices, verify Intune licenses, and check group memberships."],
+    tip: "When enrollment fails for one user, checking their Licenses tab here is Step #1.",
+    logs: ["Entra ID Sign-in logs"],
+    groups: []
+  },
+  {
+    id: "groups",
+    label: "Groups",
+    icon: "groups",
+    url: "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership",
+    summary: "Entra ID Assigned (Static) and Dynamic groups for targeting Intune policies & apps.",
+    definition: "Groups are the targeting engine of Intune. Every Autopilot profile, ESP setting, app, and configuration profile is assigned to a User Group or Device Group.",
+    actions: [
+      "Create Dynamic Device Groups for Autopilot ([ZTDid] or [OrderID]:GroupTag).",
+      "Create Assigned (Static) groups for Pilot rings."
+    ],
+    tip: "Dynamic rule for HR Autopilot tag: (device.devicePhysicalIds -any (_ -eq \"[OrderID]:HR-Laptops\"))",
+    logs: ["Dynamic membership status"],
+    groups: []
+  },
+  {
+    id: "tenant",
+    label: "Tenant administration",
+    icon: "tenant",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/tenant-administration",
+    summary: "Global tenant health, connectors/tokens, RBAC roles, Filters, Audit logs & MAA.",
+    definition: "Controls global settings for the entire Intune environment—including third-party connectors, RBAC permissions, Company Portal branding, and change auditing.",
+    actions: [
+      "Monitor Tenant status, Service health, and Connector heartbeats.",
+      "Configure RBAC roles, Scope Tags, Filters, and Multi Admin Approval (MAA)."
+    ],
+    tip: "Set calendar reminders 30 days before your Apple APNs certificate expires.",
+    logs: ["Audit logs", "Connector health"],
+    groups: [
+      {
+        label: "Connectors",
+        items: [
+          {
+            id: "ten_connectors",
+            label: "Connectors and tokens",
+            url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/microsoft-intune-connectors",
+            subtitle: "Apple APNs/ADE/VPP, Google Play, SCEP/PKCS & Defender",
+            definition: "Manages external integrations required for cross-platform MDM, certificate issuance, and security telemetry.",
+            actions: ["Monitor Certificate Connector heartbeat and renew Apple tokens."],
+            tip: "If SCEP Wi-Fi certs stop issuing company-wide, check Connector status here immediately.",
+            logs: ["Certificate connector heartbeat"]
+          }
+        ]
+      },
+      {
+        label: "Governance",
+        items: [
+          {
+            id: "ten_roles",
+            label: "Roles (RBAC) & Audit logs",
+            url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control",
+            subtitle: "Least-privilege admin permissions & change tracking",
+            definition: "Defines who can do what inside Intune and logs every policy creation, modification, or deletion.",
+            actions: ["Assign Help Desk Operator / Endpoint Security Manager roles.", "Check who changed a policy overnight."],
+            tip: "Never give L1 Help Desk global Intune Administrator access.",
+            logs: ["Activity logs"]
+          },
+          {
+            id: "ten_custom",
+            label: "Customization",
+            url: "https://learn.microsoft.com/en-us/mem/intune/apps/company-portal-app",
+            subtitle: "Company Portal branding, logo & IT support info",
+            definition: "Customizes the branding and contact information users see inside the Company Portal app.",
+            actions: ["Upload company logo, brand color, and IT Help Desk contact info."],
+            tip: "Branded Company Portal builds user trust during BYOD enrollment.",
+            logs: ["Company Portal config"]
+          },
+          {
+            id: "ten_filters",
+            label: "Filters",
+            url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/filters",
+            subtitle: "Lightweight targeting rules paired with groups",
+            definition: "Evaluates locally during policy assignment so you can include/exclude subsets like 'Only Virtual Machines'.",
+            actions: ["Create device or app filters to pair with broad Entra ID groups."],
+            tip: "Microsoft recommends Filters over huge nested Dynamic Groups.",
+            logs: ["Filter evaluation report"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "support",
+    label: "Troubleshooting + support",
+    icon: "support",
+    url: "https://learn.microsoft.com/en-us/mem/intune/fundamentals/help-desk-operators",
+    summary: "Single-pane user troubleshooting view and direct Microsoft Support tickets.",
+    definition: "The fastest diagnostic tool in Intune for Service Desk and L2/L3 engineers. Search one user to inspect every device, compliance error, app install failure, and assigned policy simultaneously.",
+    actions: [
+      "Select a user to inspect licenses, device check-in, compliance, and app errors in one screen.",
+      "Open and track support cases directly with Microsoft Support."
+    ],
+    tip: "In interviews, mention Troubleshooting + support as the fastest starting point for a single-user ticket.",
+    logs: ["User troubleshooting summary", "Correlation ID"],
+    groups: []
+  }
+];
+
+/* Application State */
+const STORAGE_KEY = "intune_ref_reviewed_v2";
+let reviewedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let activeSectionId = "devices";
+let activeSubId = "dev_all";
+
+function getAllItems() {
+  const list = [];
+  INTUNE_DATA.forEach(sec => {
+    if (!sec.groups || sec.groups.length === 0) {
+      list.push({ sec, item: sec, groupLabel: null, uniqueKey: sec.id });
+    } else {
+      sec.groups.forEach(g => {
+        g.items.forEach(it => {
+          list.push({ sec, item: it, groupLabel: g.label, uniqueKey: it.id });
+        });
+      });
+    }
+  });
+  return list;
+}
+
+function updateProgress() {
+  const all = getAllItems();
+  const done = all.filter(x => reviewedSet.has(x.uniqueKey)).length;
+  document.getElementById("progressText").textContent = `${done} / ${all.length}`;
+  document.getElementById("progressBar").style.width = (all.length ? Math.round((done / all.length) * 100) : 0) + "%";
+}
+
+function renderPrimaryNav() {
+  const container = document.getElementById("primaryNavItems");
+  container.innerHTML = INTUNE_DATA.map(sec => {
+    const subCount = (sec.groups || []).reduce((acc, g) => acc + g.items.length, 0);
+    return `
+      <button class="nav-item ${sec.id === activeSectionId ? "active" : ""}" onclick="selectNav('${sec.id}')">
+        <span class="nav-icon">${ICONS[sec.icon]}</span>
+        <span class="nav-label">${sec.label}</span>
+        ${subCount > 0 ? `<span class="nav-badge">${subCount}</span>` : ""}
+      </button>
+    `;
+  }).join("");
+}
+
+function renderSecondaryBlade(sec) {
+  const blade = document.getElementById("secondaryBlade");
+  const titleEl = document.getElementById("bladeHeaderTitle");
+  const itemsEl = document.getElementById("secondaryBladeItems");
+
+  if (!sec.groups || sec.groups.length === 0) {
+    blade.classList.add("hidden");
+    return;
+  }
+
+  blade.classList.remove("hidden");
+  titleEl.textContent = sec.label;
+
+  itemsEl.innerHTML = sec.groups.map(g => `
+    <div class="blade-group-label">${g.label}</div>
+    ${g.items.map(it => {
+      const isDone = reviewedSet.has(it.id);
+      return `
+        <button class="sub-item ${it.id === activeSubId ? "active" : ""}" onclick="selectNav('${sec.id}', '${it.id}')">
+          <span>${it.label}</span>
+          <span class="sub-check ${isDone ? "done" : ""}" title="${isDone ? "Reviewed" : ""}">✓</span>
+        </button>
+      `;
+    }).join("")}
+  `).join("");
+}
+
+function renderContent() {
+  const sec = INTUNE_DATA.find(s => s.id === activeSectionId);
+  if (!sec) return;
+
+  let item = sec;
+  let groupLabel = null;
+  let uniqueKey = sec.id;
+
+  if (sec.groups && sec.groups.length > 0) {
+    for (const g of sec.groups) {
+      const found = g.items.find(i => i.id === activeSubId);
+      if (found) {
+        item = found;
+        groupLabel = g.label;
+        uniqueKey = found.id;
+        break;
+      }
+    }
+    if (item === sec) {
+      item = sec.groups[0].items[0];
+      activeSubId = item.id;
+      groupLabel = sec.groups[0].label;
+      uniqueKey = item.id;
+    }
+  }
+
+  const isReviewed = reviewedSet.has(uniqueKey);
+  const learnUrl = item.url || sec.url || "https://learn.microsoft.com/en-us/mem/intune/";
+
+  document.getElementById("breadcrumbBar").innerHTML = `
+    <span class="breadcrumb-link" onclick="selectNav('home')">Home</span>
+    ${sec.id !== "home" ? `<span class="breadcrumb-sep">›</span><span class="breadcrumb-link" onclick="selectNav('${sec.id}')">${sec.label}</span>` : ""}
+    ${groupLabel ? `<span class="breadcrumb-sep">›</span><span>${groupLabel}</span>` : ""}
+    ${item.id !== sec.id ? `<span class="breadcrumb-sep">›</span><strong>${item.label}</strong>` : ""}
+  `;
+
+  const logsHtml = (item.logs && item.logs.length)
+    ? `<div class="card">
+         <div class="card-title"><span class="card-title-bar"></span>Key Logs, Commands &amp; Error Codes</div>
+         <div class="code-tags">${item.logs.map(l => `<span class="code-chip">${escapeHtml(l)}</span>`).join("")}</div>
+       </div>`
+    : "";
+
+  let extraGridHtml = "";
+  if (sec.id === "allservices" || sec.id === "home") {
+    extraGridHtml = `
+      <div class="card">
+        <div class="card-title"><span class="card-title-bar"></span>Quick Portal Directory (Click any section to explore)</div>
+        <div class="sub-grid">
+          ${INTUNE_DATA.filter(s => s.id !== "home").map(s => `
+            <div class="sub-card" onclick="selectNav('${s.id}')">
+              <div class="sub-card-title">${s.label}</div>
+              <div class="sub-card-desc">${escapeHtml(s.summary)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("contentScroll").innerHTML = `
+    <div class="detail-header">
+      <div class="detail-title-group">
+        <div class="detail-icon-box">${ICONS[sec.icon]}</div>
+        <div>
+          <h1 class="detail-title">${escapeHtml(item.label)}</h1>
+          <div class="detail-subtitle">${escapeHtml(item.subtitle || sec.summary)}</div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <a class="btn btn-primary" href="${learnUrl}" target="_blank" rel="noopener">
+          Open Microsoft Learn ↗
+        </a>
+        <button class="btn" onclick="copyCurrentNotes('${uniqueKey}')">Copy Notes</button>
+        <button class="btn ${isReviewed ? "btn-reviewed" : ""}" onclick="toggleReviewed('${uniqueKey}')">
+          ${isReviewed ? "✓ Reviewed" : "Mark as Reviewed"}
+        </button>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="card half">
+        <div class="card-title"><span class="card-title-bar"></span>What It Does</div>
+        <p>${escapeHtml(item.definition)}</p>
+      </div>
+
+      <div class="card half">
+        <div class="card-title"><span class="card-title-bar"></span>Common Admin Actions</div>
+        <ul class="action-list">
+          ${(item.actions || []).map(a => `<li>${escapeHtml(a)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="card" style="padding:0; border:none; box-shadow:none;">
+        <div class="tip-box">
+          <div class="tip-label">💡 Engineer / Interview Tip</div>
+          ${escapeHtml(item.tip || sec.tip || "")}
+        </div>
+      </div>
+
+      ${logsHtml}
+
+      <div class="card" style="padding:0; border:none; box-shadow:none;">
+        <div class="url-box">
+          <span><strong>Official Microsoft Learn Documentation:</strong></span>
+          <a href="${learnUrl}" target="_blank" rel="noopener">${learnUrl}</a>
+        </div>
+      </div>
+
+      ${extraGridHtml}
+    </div>
+  `;
+}
+
+function selectNav(sectionId, subId = null) {
+  activeSectionId = sectionId;
+  const sec = INTUNE_DATA.find(s => s.id === sectionId);
+  if (subId) {
+    activeSubId = subId;
+  } else if (sec && sec.groups && sec.groups.length > 0) {
+    activeSubId = sec.groups[0].items[0].id;
+  } else {
+    activeSubId = null;
+  }
+  renderPrimaryNav();
+  renderSecondaryBlade(sec);
+  renderContent();
+  updateProgress();
+  document.getElementById("searchDropdown").classList.remove("open");
+  document.getElementById("primaryNav").classList.remove("mobile-open");
+}
+
+function toggleReviewed(key) {
+  if (reviewedSet.has(key)) {
+    reviewedSet.delete(key);
+    showToast("Removed from reviewed items");
+  } else {
+    reviewedSet.add(key);
+    showToast("Marked as reviewed! Progress saved.");
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...reviewedSet]));
+  renderSecondaryBlade(INTUNE_DATA.find(s => s.id === activeSectionId));
+  renderContent();
+  updateProgress();
+}
+
+function copyCurrentNotes(uniqueKey) {
+  const found = getAllItems().find(x => x.uniqueKey === uniqueKey);
+  if (!found) return;
+  const { sec, item } = found;
+  const text = [
+    `Microsoft Intune — ${sec.label} > ${item.label}`,
+    `What It Does: ${item.definition}`,
+    ``,
+    `Common Admin Actions:`,
+    ...(item.actions || []).map(a => `- ${a}`),
+    ``,
+    `Engineer / Interview Tip: ${item.tip || sec.tip || ""}`,
+    `Microsoft Learn: ${item.url || sec.url}`
+  ].join("\n");
+
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast("Notes copied to clipboard!");
+}
+
+/* Global Search */
+const searchInput = document.getElementById("globalSearch");
+const searchDropdown = document.getElementById("searchDropdown");
+
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) { searchDropdown.classList.remove("open"); return; }
+  const matches = getAllItems().filter(({ sec, item }) => {
+    const hay = `${sec.label} ${item.label} ${item.subtitle || ""} ${item.definition} ${(item.actions || []).join(" ")} ${(item.logs || []).join(" ")}`.toLowerCase();
+    return hay.includes(q);
+  }).slice(0, 14);
+
+  searchDropdown.innerHTML = matches.length === 0
+    ? `<div class="search-result-item"><span class="search-result-path">No matching Intune blades found for "${escapeHtml(q)}"</span></div>`
+    : matches.map(({ sec, item, groupLabel }) => `
+        <div class="search-result-item" onclick="selectNav('${sec.id}', '${item.id !== sec.id ? item.id : ""}')">
+          <span class="search-result-title">${escapeHtml(item.label)}</span>
+          <span class="search-result-path">${escapeHtml(sec.label)}${groupLabel ? " › " + escapeHtml(groupLabel) : ""}</span>
+        </div>
+      `).join("");
+  searchDropdown.classList.add("open");
+});
+
+/* Launcher & Profile Popups */
+const launcherBtn = document.getElementById("launcherBtn");
+const launcherMenu = document.getElementById("launcherMenu");
+const profileBtn = document.getElementById("profileBtn");
+const profileMenu = document.getElementById("profileMenu");
+
+launcherBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  launcherMenu.classList.toggle("open");
+  profileMenu.classList.remove("open");
+});
+
+profileBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  profileMenu.classList.toggle("open");
+  launcherMenu.classList.remove("open");
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".topbar-search-wrap")) searchDropdown.classList.remove("open");
+  launcherMenu.classList.remove("open");
+  profileMenu.classList.remove("open");
+});
+
+document.getElementById("collapseNavBtn").addEventListener("click", () => {
+  document.getElementById("primaryNav").classList.toggle("collapsed");
+});
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+selectNav("devices", "dev_all");
+</script>
+</body>
+</html>
